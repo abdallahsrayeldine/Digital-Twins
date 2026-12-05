@@ -4,7 +4,7 @@
 #
 # One command to rebuild results.
 #   bash reproduce.sh demo     synthetic data only: tests and the single-patient demo (about a minute)
-#   bash reproduce.sh          main experiments on the three datasets that download without an account (75 minutes on 2 CPU cores)
+#   bash reproduce.sh          main experiments on the three datasets that download without an account (about two hours on 2 CPU cores)
 #   bash reproduce.sh all      all seven datasets; first place the Kaggle files as described in SOURCES.md
 # Saved results in results/ are never overwritten: re-runs happen in build/run/ and are compared with them.
 set -euo pipefail
@@ -56,6 +56,8 @@ if [ "$MODE" = all ]; then
   python experiments/e16_joint.py homecredit 5 20 bin
 fi
 for d in $SETS; do python experiments/e18_readable_column.py "$d" 3 20; done
+for d in $SETS; do python experiments/e19_layouts.py "$d" attack 3 20; python experiments/e19_layouts.py "$d" hide 10; done
+python experiments/e19_recheck.py
 python experiments/e12_baseline.py 20
 python experiments/e15_tag_finder.py retail 5
 python experiments/e15_tag_finder.py tpch 5

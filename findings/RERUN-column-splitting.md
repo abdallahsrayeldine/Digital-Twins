@@ -20,6 +20,25 @@ Of 51 result files compared with the saved ones, 47 were identical (timing colum
 
 The `e18` files were produced for this release, so their match shows repeatability, not agreement with an earlier run.
 
+## Added later on 5 December: `e19_layouts.py`
+
+Three share columns against one masked column carrying the same value table, conditions, key and non-PRF randomness, on the three datasets above.
+
+| Question | Three share columns | One masked column |
+|---|---|---|
+| Seed-space values under the true seed | identical in every repetition (checked for every secret attribute) | identical |
+| Guessed seed confirmed in 3 of 3 repetitions against 20 wrong seeds, column assignment unknown, right column singled out | 6 of 7 row-level attributes (not TPC-H `l_quantity`) | the same 6 of 7 |
+| Column finder, hits on row-level attributes, 70 trials (expected if picking at random among row-level columns) | 2 (8.3) | 0 (3.4) |
+| Column finder, hits on context-level attributes, 30 trials (expected likewise) | 6 (15.0) | 8 (7.5) |
+| Detectors, row shares against row covers (6 tests, 60 label permutations) | none below p = 0.05 | two below 0.05 (retail logistic regression 0.049, Diabetes gradient boosting 0.033); with 499 permutations (`e19_recheck.py`) 0.072 and 0.052 |
+| Detectors, shares and covers against ordinary columns | separable (AUC 0.91 to 1.00) | separable (AUC 0.98 to 1.00) |
+| Storage per attribute in whole-byte columns | 6 bytes | 5 bytes |
+
+Limits: three datasets; context-level attributes were not guess-tested; the finder has only 10 trials per attribute; the one-column detector tests have two or
+three positive columns per repetition and little power. These runs were made directly with the script, not through `reproduce.sh`, which has not been run
+end to end since the `e19` lines were added. A first run of the finder broke ties between identical signatures in favour of the stored columns; the
+script now visits candidates in random order and the saved finder files come from that version.
+
 ## Rests on saved result files only
 
 - Everything on Olist, Instacart, Rossmann and Home Credit: they need a Kaggle account.
@@ -34,7 +53,7 @@ The `e18` files were produced for this release, so their match shows repeatabili
 2. **Bucketed conditioning weakens the dependence cue on Diabetes but does not clearly remove it.** The AUC of the statistic is 0.74 in the
    saved summary and 0.77 in the re-run, against 0.5 for chance.
 3. **The masked-column baseline (`e12`) has no value table.** It does not show what three share columns add over one masked column carrying the same
-   table encoding. That comparison has not been run.
+   table encoding. That comparison was run afterwards (`e19`, below) and found no advantage for three columns.
 4. Earlier notes name pandas 3.0; this release pins pandas 3.1.2.
 
 ## The one-command rebuild

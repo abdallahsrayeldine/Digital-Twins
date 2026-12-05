@@ -1,0 +1,5 @@
+dataset,layout,secret,reps,wrong_seeds,candidates,reps_confirmed,reps_confirmed_and_column_found,true_score_mean,wrong_score_max,best_readable
+retail,spread3,Quantity,3,20,36,3,3,50.7,4.0,inv_size
+retail,spread3,Price,3,20,36,3,3,79.0,3.7,InvoiceDate
+retail,spread1,Quantity,3,20,30,3,3,50.7,4.0,inv_size
+retail,spread1,Price,3,20,30,3,3,79.0,3.7,InvoiceDate

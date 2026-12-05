@@ -11,7 +11,7 @@ step that the grant application asks to fund.
 |---|---|
 | `proposal/` | draft proposal and form answers (PDF export and plain text) |
 | `application/` | eligibility, budget and compliance report; video script, day plan, grants office steps and draft reply |
-| `findings/` | findings summary, open issues and re-run records |
+| `findings/` | findings summary, open issues, proposed paper corrections and re-run records |
 | `code/` | both parts of the code with one rebuild command, saved and regenerated results |
 | `papers/column-splitting/`, `papers/vertex-splitting/` | paper sources, unchanged; read the findings before sharing the first |
 | `run-logs/` | logs and result comparisons of the re-runs |

@@ -1,0 +1,16 @@
+dataset,rep,attr,same_seedspace
+tpch,0,l_quantity,True
+tpch,0,l_extendedprice,True
+tpch,0,o_custkey,True
+tpch,0,rejoin:spread3,True
+tpch,0,rejoin:spread1,True
+tpch,1,l_quantity,True
+tpch,1,l_extendedprice,True
+tpch,1,o_custkey,True
+tpch,1,rejoin:spread3,True
+tpch,1,rejoin:spread1,True
+tpch,2,l_quantity,True
+tpch,2,l_extendedprice,True
+tpch,2,o_custkey,True
+tpch,2,rejoin:spread3,True
+tpch,2,rejoin:spread1,True

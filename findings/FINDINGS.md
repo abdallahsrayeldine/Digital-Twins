@@ -11,15 +11,16 @@
 1. A guessed seed can be confirmed, without the value table, from one split attribute plus a readable column that depends on it (experiment `e18`;
    Online Retail II, TPC-H, Diabetes 130-US). The attacker is given the column assignment. Statements that one split attribute cannot be used to
    confirm a guess do not hold in that setting.
-2. The masked-column baseline (`e12`) has no value table, so what three share columns add over one masked column carrying the same table encoding
-   is unshown.
+2. Compared afterwards (`e19`): three share columns showed no advantage over one masked column carrying the same value table. The thief also does
+   not need to know which columns hold an attribute: 6 of 7 row-level attributes were confirmed on three datasets, identically in both layouts.
+   Proposed paper wording: `CORRECTIONS-column-paper.md` (awaiting approval; the paper is unchanged).
 3. Bucketed conditioning weakens but does not clearly remove the dependence cue on Diabetes (AUC 0.74 saved, 0.77 re-run).
 
 ## Open issues
 | Issue | Who |
 |---|---|
 | Correct the single-attribute claim in the column-splitting paper | Abdallah, Dr. Faisal |
-| Run the masked column with the same value table against the three share columns | Abdallah |
+| Approve the proposed paper corrections, and decide whether to keep three columns | Abdallah, Dr. Faisal |
 | Decide patent and publication timing before any repository goes public | Dr. Faisal, grants office |
 | Grants office form (proposal, budget, external list) by 8 December | Dr. Faisal |
 | Confirm pay rates, employer charges, unpaid supervision and scholarship rules for student pay | Dr. Faisal, Abdallah, LAU |

@@ -30,11 +30,11 @@ offline. Watched queries, two snapshots, a compromised client device, side chann
 |---|---|
 | Under a strong (high-entropy) key, share columns cannot be told from random columns | up to the security of the pseudorandom function; proof sketch |
 | Trained detectors did not tell share columns from cover columns apart beyond chance | tested on seven public datasets, with one marginal exception in 28 comparisons; as a group, both stand out from ordinary columns |
-| A guessed seed can be confirmed, without the value table, from one split attribute and a readable column that depends on it | **known failure**, found on all three datasets tried (`experiments/e18_readable_column.py`) |
+| A guessed seed can be confirmed, without the value table, from one split attribute and a readable column that depends on it, without knowing which stored columns hold the attribute | **known failure**: 6 of 7 row-level attributes on all three datasets tried, and the right column was singled out (`experiments/e18_readable_column.py`, `experiments/e19_layouts.py`) |
 | In a synthetic control with no readable dependence, our test did not confirm a guessed seed | tested in the demo; relies on the secret value table, and a failed test is not a proof |
 | A guessed seed can be confirmed from two dependent split attributes, without the table | **known failure**, six of seven datasets (`experiments/e16_joint.py`) |
 | A single keyed mask per column plus covers, without a value table, was as hard for the column finder under a strong key, and cheaper | measured on Online Retail II (`experiments/e12_baseline.py`) |
-| Three share columns hide more than one masked column carrying the same value table | **not shown**; this comparison has not been run |
+| Three share columns protect more than one masked column carrying the same value table | **no advantage found** (`experiments/e19_layouts.py`, three datasets): under the true seed both give identical seed-space values, guesses were confirmed for the same attributes, the column finder and the detectors showed no clear difference, and one column takes 5 bytes per attribute in whole-byte columns against 6 |
 | Readable columns reveal nothing about hidden values | **not claimed**; they may predict them |
 | Splitting rows or patient identifiers | **not implemented here** and untested |
 
@@ -43,7 +43,7 @@ offline. Watched queries, two snapshots, a compromised client device, side chann
 | Command | Data | What it rebuilds |
 |---|---|---|
 | `bash reproduce.sh demo` | synthetic only | tests and demo |
-| `bash reproduce.sh` | Online Retail II (downloaded and checksummed), TPC-H (generated), Diabetes 130-US (fetched) | main experiments on three of the seven datasets, then a comparison with the saved results in `build/comparison.md` |
+| `bash reproduce.sh` | Online Retail II (downloaded and checksummed), TPC-H (generated), Diabetes 130-US (fetched) | main experiments on three of the seven datasets (about two hours on 2 cores), then a comparison with the saved results in `build/comparison.md` |
 | `bash reproduce.sh all` | the above plus four Kaggle datasets that you place in `data/raw/` (see `SOURCES.md`) | all seven datasets and the summary table rows |
 
 Requirements: Linux (tested; macOS has not been tried), `bash`, Python 3.13, network access for packages and datasets. No paid software. `requirements.txt` pins every version.
@@ -85,6 +85,8 @@ Three families of splitting functions, keyed by a secret seed and a stored row i
 | `e16_joint.py <dataset> <reps> <wrong seeds> [bin]` | seed verification without the table from the joint structure of two secrets | `e16_*.csv` |
 | `e18_readable_column.py <dataset> <reps> <wrong seeds>` | seed verification without the table from one split attribute and one readable column | `e18_*.csv` |
 | `e17_ks_check.py` | fresh-seed repeat of the Diabetes uniformity test | `e17_*.csv` |
+| `e19_layouts.py <dataset> attack\|hide` | three share columns against one masked column with the same value table: guess testing with the column assignment unknown, column finder, detectors, cost | `e19_*.csv` |
+| `e19_recheck.py` | the two one-column detector results below p = 0.05, repeated with 499 label permutations | `e19_recheck.csv` |
 | `e12_baseline.py` | PRF-mask baseline: column finder, distance from auxiliary marginals, known rows, cost | `e12_*.csv` |
 | `e15_tag_finder.py` | column finder against the equality tag column | `e15_*.csv` |
 | `e14.py retail known\|inserts` | known rows with an attacker-fitted table; inserts and drift | `e14_*.csv` |
@@ -93,7 +95,7 @@ Three families of splitting functions, keyed by a secret seed and a stored row i
 
 ## Notes on the saved results
 
-- The single-attribute uniformity tests (`g_*_t2_*`) look at one attribute's values on their own. They do not test it against readable columns; `e18` does, and finds the failure above. The column assignment is given to the attacker.
+- The single-attribute uniformity tests (`g_*_t2_*`) look at one attribute's values on their own. They do not test it against readable columns; `e18` does, and finds the failure above. `e18` gives the attacker the column assignment; `e19` does not and reaches the same verdicts.
 - Results of the Online Retail II experiments dated 20 November 2026 come from an earlier version of this code; those dated 26 November 2026 were produced with this code.
 - The conditioning rule's candidate limit (100 distinct values) was reconstructed; with 1,000 the rule would condition Diabetes `diag_1` on `diag_2`.
 - The Chinook/Northwind schema scan has no script in this repository.

@@ -1,0 +1,3 @@
+dataset,layout,task,detector,AUC,permutations,perm_p95,perm_p_value
+retail,spread1,row shares vs row covers,logistic regression,0.636,499,0.65,0.072
+diabetes,spread1,row shares vs row covers,gradient boosting,0.612,499,0.611,0.052

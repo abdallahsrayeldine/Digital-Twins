@@ -1,0 +1,16 @@
+dataset,rep,attr,same_seedspace
+retail,0,Quantity,True
+retail,0,Price,True
+retail,0,Customer ID,True
+retail,0,rejoin:spread3,True
+retail,0,rejoin:spread1,True
+retail,1,Quantity,True
+retail,1,Price,True
+retail,1,Customer ID,True
+retail,1,rejoin:spread3,True
+retail,1,rejoin:spread1,True
+retail,2,Quantity,True
+retail,2,Price,True
+retail,2,Customer ID,True
+retail,2,rejoin:spread3,True
+retail,2,rejoin:spread1,True

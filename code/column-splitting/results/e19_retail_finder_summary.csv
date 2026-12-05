@@ -1,0 +1,5 @@
+dataset,layout,level,hit,chance,chance_within_level
+retail,spread1,ctx,0.4,0.042,0.25
+retail,spread1,row,0.0,0.042,0.05
+retail,spread3,ctx,0.6,0.1,0.5
+retail,spread3,row,0.0,0.1,0.125

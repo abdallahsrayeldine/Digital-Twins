@@ -30,7 +30,7 @@ demo uses one synthetic random graph.
 | Command | Column splitting | Vertex splitting |
 |---|---|---|
 | `bash reproduce.sh demo` | tests and single-patient demo | tests and synthetic example |
-| `bash reproduce.sh` | main experiments on three datasets that download without an account (about 75 minutes on 2 cores) | all tables, downloading four networks (more than an hour) |
+| `bash reproduce.sh` | main experiments on three datasets that download without an account (about two hours on 2 cores) | all tables, downloading four networks (more than an hour) |
 | `bash reproduce.sh all` | all seven datasets (four Kaggle files placed by hand) | as above |
 
 Requirements: Linux (tested; macOS has not been tried), `bash`, Python 3.13 and network access for packages and datasets.
