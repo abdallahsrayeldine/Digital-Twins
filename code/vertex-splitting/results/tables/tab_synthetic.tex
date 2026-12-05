@@ -1,0 +1,25 @@
+\begin{table}[htb!]
+\centering
+\caption{Averages over the 33 random graphs per density ($n=100$, $k=5$). Operations: splits for the splitting methods, edge additions and deletions for Liu and Terzi.}
+\label{tab:graph_comparison}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Density & Algorithm & Fail & Time (s) & Avg error & Prec.\ error & Operations \\
+\midrule
+$p=0.10$ & Lexicographic & 0 & 0.150 & 0.143 & 0.661 & 7.09 \\
+ & Greedy & 0 & 0.002 & 0.212 & 0.827 & 13.97 \\
+ & Liu \& Terzi & 0 & 0.013 & 0.086 & 0.803 & 45.18 \\
+\midrule
+$p=0.04$ & Lexicographic & 0 & 0.044 & 0.051 & 0.364 & 3.12 \\
+ & Greedy & 0 & 0.002 & 0.100 & 0.469 & 3.70 \\
+ & Liu \& Terzi & 0 & 0.020 & 0.221$^{\dagger}$ & 0.691 & 48.01 \\
+\midrule
+$p=0.01$ & Lexicographic & 0 & 0.008 & 0.056 & 0.139 & 2.27 \\
+ & Greedy & 0 & 0.000 & 0.055 & 0.142 & 2.58 \\
+ & Liu \& Terzi & 0 & 0.010 & 0.150$^{\dagger}$ & 0.553 & 31.78 \\
+\bottomrule
+\multicolumn{7}{p{0.95\linewidth}}{\small $^{\dagger}$ Liu and Terzi, $p=0.04$: 2 graphs with algebraic connectivity overflow excluded; $p=0.01$: 20 graphs with algebraic connectivity overflow excluded.}\\
+\end{tabular}
+\end{table}

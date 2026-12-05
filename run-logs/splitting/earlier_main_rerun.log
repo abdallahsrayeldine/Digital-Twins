@@ -1,0 +1,548 @@
+=== experiments/g_run.py retail 20  Sat Dec  5 16:24:51 EET 2026
+retail 805549 rows; secrets ['Quantity', 'Price', 'Customer ID'] conditions {'Quantity': ('StockCode',), 'Price': ('StockCode', 'Quantity'), 'Customer ID': ('Country', 'inv_size')}
+0 30
+1 60
+2 90
+3 120
+4 151
+5 181
+6 212
+7 242
+8 272
+9 302
+10 333
+11 362
+12 393
+13 423
+14 452
+15 483
+16 513
+17 544
+18 574
+19 603
+              test   AUC  mean_true  mean_wrong
+    ks:Customer ID 0.517     0.8732      0.8772
+          ks:Price 0.555     0.9237      0.8697
+       ks:Quantity 0.650     0.7916      0.9118
+rho:Quantity|Price 0.436     0.0008      0.0009
+T3: {'rep': 9.5, 'median_log10_far_row': -3.806, 'p10': -4.953, 'p90': -2.439, 'seeds_left_30bit_k2': 24.086}
+cost: {'rep': 9.5, 'bytes_per_row_shares': 18.0, 'split_s_per_100k': 0.376}
+                                task                    detector   AUC  perm_mean  perm_p05  perm_p95
+         T1 row shares vs row covers             single: entropy 0.511        NaN       NaN       NaN
+         T1 row shares vs row covers            single: distinct 0.500        NaN       NaN       NaN
+         T1 row shares vs row covers          single: ks_uniform 0.514        NaN       NaN       NaN
+         T1 row shares vs row covers                single: lag1 0.548        NaN       NaN       NaN
+         T1 row shares vs row covers                single: zlib 0.545        NaN       NaN       NaN
+         T1 row shares vs row covers           single: ctx_const 0.517        NaN       NaN       NaN
+         T1 row shares vs row covers             single: max_nmi 0.510        NaN       NaN       NaN
+         T1 row shares vs row covers logistic regression LORO-CV 0.544      0.499     0.438     0.555
+         T1 row shares vs row covers   gradient boosting LORO-CV 0.533      0.494     0.415     0.555
+T1c context shares vs context covers             single: entropy 0.504        NaN       NaN       NaN
+T1c context shares vs context covers            single: distinct 0.500        NaN       NaN       NaN
+T1c context shares vs context covers          single: ks_uniform 0.554        NaN       NaN       NaN
+T1c context shares vs context covers                single: lag1 0.533        NaN       NaN       NaN
+T1c context shares vs context covers                single: zlib 0.520        NaN       NaN       NaN
+T1c context shares vs context covers           single: ctx_const 0.500        NaN       NaN       NaN
+T1c context shares vs context covers             single: max_nmi 0.511        NaN       NaN       NaN
+T1c context shares vs context covers logistic regression LORO-CV 0.422      0.495     0.383     0.611
+T1c context shares vs context covers   gradient boosting LORO-CV 0.453      0.495     0.383     0.593
+=== experiments/g_run.py tpch 20  Sat Dec  5 16:37:23 EET 2026
+l_quantity H=3.91 nats top: [('c_nationkey', 2.0040617155284445e-05), ('o_orderpriority', 1.6169545050115963e-05), ('o_orderstatus', 7.9650873973766e-06), ('l_linestatus', -1.9395978988209226e-06)] -> no conditioning
+l_extendedprice H=11.35 nats top: [('l_quantity', 0.07220385962287748), ('c_mktsegment', 0.00013375011802193654), ('l_tax', 0.00012526142908752687), ('l_shipmode', 3.620895399174245e-05)] -> no conditioning
+o_custkey H=8.43 nats top: [('c_nationkey', 0.2846905468710326), ('c_mktsegment', 0.1732353906122154), ('l_tax', 0.00018926486857430265), ('l_returnflag', 0.0001436673162193631)] -> [('c_nationkey', 'c_mktsegment'), ('c_nationkey',), ()]
+tpch 600572 rows; secrets ['l_quantity', 'l_extendedprice', 'o_custkey'] conditions {'o_custkey': ('c_nationkey', 'c_mktsegment')}
+0 31
+1 63
+2 93
+3 125
+4 159
+5 193
+6 227
+7 259
+8 291
+9 325
+10 361
+11 402
+12 435
+13 465
+14 494
+15 538
+16 572
+17 623
+18 655
+19 687
+                          test   AUC  mean_true  mean_wrong
+            ks:l_extendedprice 0.532     0.8891      0.8586
+                 ks:l_quantity 0.557     0.8274      0.8834
+                  ks:o_custkey 0.508     0.8793      0.8770
+rho:l_quantity|l_extendedprice 0.865     0.0027      0.0010
+T3: {'rep': 9.5, 'median_log10_far_row': -8.618, 'p10': -9.183, 'p90': -8.214, 'seeds_left_30bit_k2': 0.0}
+cost: {'rep': 9.5, 'bytes_per_row_shares': 18.0, 'split_s_per_100k': 0.264}
+                                task                    detector   AUC  perm_mean  perm_p05  perm_p95
+         T1 row shares vs row covers             single: entropy 0.528        NaN       NaN       NaN
+         T1 row shares vs row covers            single: distinct 0.500        NaN       NaN       NaN
+         T1 row shares vs row covers          single: ks_uniform 0.530        NaN       NaN       NaN
+         T1 row shares vs row covers                single: lag1 0.507        NaN       NaN       NaN
+         T1 row shares vs row covers                single: zlib 0.533        NaN       NaN       NaN
+         T1 row shares vs row covers           single: ctx_const 0.518        NaN       NaN       NaN
+         T1 row shares vs row covers             single: max_nmi 0.504        NaN       NaN       NaN
+         T1 row shares vs row covers logistic regression LORO-CV 0.460      0.501     0.421     0.563
+         T1 row shares vs row covers   gradient boosting LORO-CV 0.597      0.494     0.419     0.582
+T1c context shares vs context covers             single: entropy 0.540        NaN       NaN       NaN
+T1c context shares vs context covers            single: distinct 0.500        NaN       NaN       NaN
+T1c context shares vs context covers          single: ks_uniform 0.548        NaN       NaN       NaN
+T1c context shares vs context covers                single: lag1 0.531        NaN       NaN       NaN
+T1c context shares vs context covers                single: zlib 0.504        NaN       NaN       NaN
+T1c context shares vs context covers           single: ctx_const 0.500        NaN       NaN       NaN
+T1c context shares vs context covers             single: max_nmi 0.542        NaN       NaN       NaN
+T1c context shares vs context covers logistic regression LORO-CV 0.428      0.487     0.333     0.634
+T1c context shares vs context covers   gradient boosting LORO-CV 0.492      0.491     0.388     0.617
+=== experiments/g_run.py diabetes 20  Sat Dec  5 16:51:17 EET 2026
+num_lab_procedures H=4.29 nats top: [('admission_source_id', 0.023680226926013556), ('admission_type_id', 0.020641676123874235), ('max_glu_serum', 0.015779200072501158), ('time_in_hospital', 0.01571674691480643)] -> no conditioning
+num_medications H=3.41 nats top: [('time_in_hospital', 0.038725558171090815), ('num_procedures', 0.024730507719814693), ('number_diagnoses', 0.014546449158282222), ('change', 0.010766997513766493)] -> no conditioning
+diag_1 H=4.74 nats top: [('medical_specialty', 0.06855009052859959), ('num_procedures', 0.05394192274332698), ('age', 0.031928894198573296), ('admission_source_id', 0.029188112623204095)] -> no conditioning
+race H=0.81 nats top: [('age', 0.022061862610269677), ('payer_code', 0.020702815653147133), ('medical_specialty', 0.019755502861010632), ('admission_source_id', 0.01889439774815044)] -> no conditioning
+diabetes 101766 rows; secrets ['num_lab_procedures', 'num_medications', 'diag_1', 'race'] conditions {}
+0 56
+1 111
+2 166
+3 223
+4 279
+5 341
+6 399
+7 454
+8 516
+9 593
+10 672
+11 729
+12 785
+13 842
+14 898
+15 952
+16 1010
+17 1067
+18 1123
+19 1179
+                                  test   AUC  mean_true  mean_wrong
+                             ks:diag_1 0.692     0.7217      0.8851
+                 ks:num_lab_procedures 0.558     0.7999      0.8621
+                    ks:num_medications 0.577     0.9285      0.8427
+                               ks:race 0.584     0.9176      0.8534
+rho:num_lab_procedures|num_medications 0.469     0.0024      0.0025
+T3: {'rep': 9.5, 'median_log10_far_row': -5.606, 'p10': -7.013, 'p90': -4.664, 'seeds_left_30bit_k2': 0.005}
+cost: {'rep': 9.5, 'bytes_per_row_shares': 24.0, 'split_s_per_100k': 0.239}
+                                task                    detector   AUC  perm_mean  perm_p05  perm_p95
+         T1 row shares vs row covers             single: entropy 0.516        NaN       NaN       NaN
+         T1 row shares vs row covers            single: distinct 0.500        NaN       NaN       NaN
+         T1 row shares vs row covers          single: ks_uniform 0.504        NaN       NaN       NaN
+         T1 row shares vs row covers                single: lag1 0.523        NaN       NaN       NaN
+         T1 row shares vs row covers                single: zlib 0.541        NaN       NaN       NaN
+         T1 row shares vs row covers           single: ctx_const 0.509        NaN       NaN       NaN
+         T1 row shares vs row covers             single: max_nmi 0.515        NaN       NaN       NaN
+         T1 row shares vs row covers logistic regression LORO-CV 0.506      0.497     0.446     0.537
+         T1 row shares vs row covers   gradient boosting LORO-CV 0.477      0.500     0.435     0.555
+T1c context shares vs context covers             single: entropy 0.525        NaN       NaN       NaN
+T1c context shares vs context covers            single: distinct 0.500        NaN       NaN       NaN
+T1c context shares vs context covers          single: ks_uniform 0.504        NaN       NaN       NaN
+T1c context shares vs context covers                single: lag1 0.576        NaN       NaN       NaN
+T1c context shares vs context covers                single: zlib 0.516        NaN       NaN       NaN
+T1c context shares vs context covers           single: ctx_const 0.500        NaN       NaN       NaN
+T1c context shares vs context covers             single: max_nmi 0.524        NaN       NaN       NaN
+T1c context shares vs context covers logistic regression LORO-CV 0.439      0.512     0.411     0.628
+T1c context shares vs context covers   gradient boosting LORO-CV 0.561      0.492     0.372     0.612
+=== experiments/e16_joint.py retail 5 20  Sat Dec  5 17:13:56 EET 2026
+0
+1
+2
+3
+4
+dataset                                   retail
+n                                         805549
+pair                              Quantity|Price
+reps                                           5
+auc_rho                                     0.44
+auc_abs_rho                                 0.38
+auc_chi2                                   0.546
+true_abs_rho_mean                         0.0007
+wrong_abs_rho_mean                         0.001
+median_p_rho_true                       0.704112
+median_p_chi2_true                      0.371648
+median_seeds_left_30bit_rho     756034183.500717
+median_seeds_left_30bit_chi2    399054486.562328
+share_reps_lt1_seed_rho                      0.0
+share_reps_lt1_seed_chi2                     0.0
+=== experiments/e16_joint.py tpch 10 20  Sat Dec  5 17:15:03 EET 2026
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+dataset                                               tpch
+n                                                   600572
+pair                            l_quantity|l_extendedprice
+reps                                                    10
+auc_rho                                              0.599
+auc_abs_rho                                          0.796
+auc_chi2                                               1.0
+true_abs_rho_mean                                   0.0024
+wrong_abs_rho_mean                                   0.001
+median_p_rho_true                                 0.112745
+median_p_chi2_true                                     0.0
+median_seeds_left_30bit_rho               121059227.727521
+median_seeds_left_30bit_chi2                           0.0
+share_reps_lt1_seed_rho                                0.0
+share_reps_lt1_seed_chi2                               1.0
+=== experiments/e16_joint.py diabetes 10 20  Sat Dec  5 17:16:32 EET 2026
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+dataset                                                   diabetes
+n                                                           101766
+pair                            num_lab_procedures|num_medications
+reps                                                            10
+auc_rho                                                      0.402
+auc_abs_rho                                                  0.351
+auc_chi2                                                       1.0
+true_abs_rho_mean                                           0.0017
+wrong_abs_rho_mean                                          0.0027
+median_p_rho_true                                         0.754053
+median_p_chi2_true                                             0.0
+median_seeds_left_30bit_rho                        809658229.59383
+median_seeds_left_30bit_chi2                                   0.0
+share_reps_lt1_seed_rho                                        0.0
+share_reps_lt1_seed_chi2                                       0.8
+=== experiments/e16_joint.py tpch 10 20 bin  Sat Dec  5 17:16:50 EET 2026
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+dataset                                           tpch_bin
+n                                                   600572
+pair                            l_quantity|l_extendedprice
+reps                                                    10
+auc_rho                                              0.517
+auc_abs_rho                                           0.61
+auc_chi2                                               1.0
+true_abs_rho_mean                                   0.0017
+wrong_abs_rho_mean                                   0.001
+median_p_rho_true                                 0.289537
+median_p_chi2_true                                     0.0
+median_seeds_left_30bit_rho               310887866.959906
+median_seeds_left_30bit_chi2                           0.0
+share_reps_lt1_seed_rho                                0.0
+share_reps_lt1_seed_chi2                               1.0
+=== experiments/e16_joint.py diabetes 10 20 bin  Sat Dec  5 17:18:33 EET 2026
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+dataset                                               diabetes_bin
+n                                                           101766
+pair                            num_lab_procedures|num_medications
+reps                                                            10
+auc_rho                                                        0.5
+auc_abs_rho                                                  0.471
+auc_chi2                                                     0.771
+true_abs_rho_mean                                           0.0023
+wrong_abs_rho_mean                                          0.0023
+median_p_rho_true                                         0.417983
+median_p_chi2_true                                        0.092861
+median_seeds_left_30bit_rho                       448806329.176869
+median_seeds_left_30bit_chi2                       99708995.427456
+share_reps_lt1_seed_rho                                        0.0
+share_reps_lt1_seed_chi2                                       0.0
+=== experiments/e12_baseline.py 20  Sat Dec  5 17:18:51 EET 2026
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+            hit_any_share  hit_right  chance_any
+variant K                                       
+B1      9           1.000      1.000       0.250
+        18          1.000      1.000       0.143
+        36          1.000      1.000       0.077
+B2      9           0.283      0.167       0.250
+        18          0.117      0.067       0.143
+        36          0.050      0.017       0.077
+attr      key  
+Price     true     0.029
+          wrong    0.885
+Quantity  true     0.037
+          wrong    0.922
+wrong key as close as true: 0.0
+domain sizes {'Quantity': 437, 'Price': 665, 'Customer ID': 5878} log10 FAR per known row -9.23 bytes per row 6
+=== experiments/e15_tag_finder.py retail 5  Sat Dec  5 17:20:32 EET 2026
+0
+1
+2
+3
+4
+                       hit  rank_tag  n_cand  d_tag  d_other  chance
+finder   dist   b  M                                                
+informed naive  1  0   1.0       1.0      26  0.029    0.930   0.038
+                2  0   1.0       1.0      26  0.006    1.435   0.038
+                4  0   1.0       1.0      26  0.036    0.692   0.038
+                   3   0.0       2.8      29  0.036    0.035   0.034
+                   9   0.0       5.6      35  0.036    0.035   0.029
+                   18  0.0      10.2      44  0.036    0.034   0.023
+                8  0   0.0       3.0      26  0.092    0.037   0.038
+                16 0   1.0       1.0      26  0.180    0.673   0.038
+naive    d_only 1  0   1.0       1.0      26  0.025    0.791   0.038
+                2  0   1.0       1.0      26  0.695    0.791   0.038
+                4  0   0.0      19.0      26  1.352    0.791   0.038
+                   3   0.0      20.2      29  1.352    0.791   0.034
+                   9   0.0      23.0      35  1.352    0.791   0.029
+                   18  0.0      27.4      44  1.352    0.791   0.023
+                8  0   0.0      19.0      26  1.988    0.791   0.038
+                16 0   0.0      21.0      26  2.594    0.791   0.038
+         naive  1  0   1.0       1.0      26  0.029    0.930   0.038
+                2  0   1.0       1.0      26  0.769    0.930   0.038
+                4  0   0.0      19.0      26  1.475    0.930   0.038
+                   3   0.0      20.2      29  1.475    0.930   0.034
+                   9   0.0      23.0      35  1.475    0.930   0.029
+                   18  0.0      27.4      44  1.475    0.930   0.023
+                8  0   0.0      19.0      26  2.140    0.930   0.038
+                16 0   0.0      21.0      26  2.762    0.930   0.038
+         p_only 1  0   1.0       1.0      26  0.004    0.140   0.038
+                2  0   1.0       1.0      26  0.074    0.140   0.038
+                4  0   1.0       1.0      26  0.123    0.140   0.038
+                   3   0.2       2.0      29  0.123    0.123   0.034
+                   9   0.2       3.6      35  0.123    0.123   0.029
+                   18  0.0       7.2      44  0.123    0.123   0.023
+                8  0   0.0      19.0      26  0.152    0.140   0.038
+                16 0   0.0      21.0      26  0.168    0.140   0.038
+=== experiments/e15_tag_finder.py tpch 5  Sat Dec  5 17:22:50 EET 2026
+0
+1
+2
+3
+4
+                       hit  rank_tag  n_cand  d_tag  d_other  chance
+finder   dist   b  M                                                
+informed naive  1  0   1.0       1.0      31  0.001    2.023   0.032
+                2  0   1.0       1.0      31  0.000    1.325   0.032
+                4  0   1.0       1.0      31  0.001    0.630   0.032
+                   3   0.4       2.4      34  0.001    0.001   0.029
+                   9   0.2       4.8      40  0.001    0.001   0.025
+                   18  0.2       9.2      49  0.001    0.001   0.020
+                8  0   1.0       1.0      31  0.025    0.065   0.032
+                16 0   1.0       1.0      31  0.167    0.758   0.032
+naive    d_only 1  0   1.0       1.0      31  0.000    2.015   0.032
+                2  0   1.0       1.0      31  0.693    2.015   0.032
+                4  0   1.0       1.0      31  1.386    2.015   0.032
+                   3   0.2       2.9      34  1.386    1.386   0.029
+                   9   0.0       6.5      40  1.386    1.386   0.025
+                   18  0.0      11.3      49  1.386    1.386   0.020
+                8  0   0.0       2.0      31  2.056    2.015   0.032
+                16 0   0.0      20.0      31  2.606    2.015   0.032
+         naive  1  0   1.0       1.0      31  0.001    2.023   0.032
+                2  0   1.0       1.0      31  0.698    2.023   0.032
+                4  0   1.0       1.0      31  1.392    2.023   0.032
+                   3   0.4       2.6      34  1.392    1.392   0.029
+                   9   0.0       6.2      40  1.392    1.392   0.025
+                   18  0.0      10.8      49  1.392    1.392   0.020
+                8  0   0.0       2.0      31  2.063    2.023   0.032
+                16 0   0.0      20.0      31  2.614    2.023   0.032
+         p_only 1  0   1.0       1.0      31  0.001    0.008   0.032
+                2  0   1.0       1.0      31  0.004    0.008   0.032
+                4  0   1.0       1.0      31  0.006    0.008   0.032
+                   3   0.4       2.1      34  0.006    0.006   0.029
+                   9   0.0       4.8      40  0.006    0.006   0.025
+                   18  0.0       9.3      49  0.006    0.006   0.020
+                8  0   1.0       1.0      31  0.007    0.008   0.032
+                16 0   1.0       1.0      31  0.008    0.008   0.032
+=== experiments/e14.py retail known 20  Sat Dec  5 17:24:42 EET 2026
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+       per_row_power  median_log10_far_row  k5_power  k5_seeds_left_H30  k2_seeds_left_H30
+delta                                                                                     
+0.00          0.2967               -0.7106    0.0037       6.352868e+04       2.865249e+07
+0.02          0.3322               -0.6271    0.0053       4.378500e+05       5.161400e+07
+0.05          0.3804               -0.5256    0.0085       2.102443e+06       9.084346e+07
+0.10          0.4529               -0.3958    0.0210       1.162470e+07       1.762687e+08
+0.20          0.5762               -0.2128    0.0675       9.950741e+07       4.264822e+08
+                  split     pairs  power  median_log10_far
+tolerance_factor                                          
+1                   9.5  21400.55  0.835            -0.782
+2                   9.5  21400.55  0.930            -0.481
+3                   9.5  21400.55  0.957            -0.305
+=== experiments/e14.py retail inserts 20  Sat Dec  5 17:27:07 EET 2026
+0 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.752, 'D_true_Price': 1.064, 'D_true_Customer ID': 0.849}
+0 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.862, 'D_true_Price': 1.235, 'D_true_Customer ID': 0.497}
+0 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 1.009, 'D_true_Price': 1.685, 'D_true_Customer ID': 0.694}
+0 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 3.816, 'D_true_Price': 3.02, 'D_true_Customer ID': 0.721}
+1 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.586, 'D_true_Price': 1.064, 'D_true_Customer ID': 0.457}
+1 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.644, 'D_true_Price': 0.63, 'D_true_Customer ID': 0.717}
+1 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 1.18, 'D_true_Price': 1.946, 'D_true_Customer ID': 1.034}
+1 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 3.285, 'D_true_Price': 2.904, 'D_true_Customer ID': 0.606}
+2 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.744, 'D_true_Price': 0.708, 'D_true_Customer ID': 1.306}
+2 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.687, 'D_true_Price': 1.245, 'D_true_Customer ID': 1.683}
+2 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 0.654, 'D_true_Price': 1.995, 'D_true_Customer ID': 0.802}
+2 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 2.684, 'D_true_Price': 3.747, 'D_true_Customer ID': 0.781}
+3 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.812, 'D_true_Price': 1.381, 'D_true_Customer ID': 1.647}
+3 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.69, 'D_true_Price': 1.704, 'D_true_Customer ID': 1.136}
+3 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 0.842, 'D_true_Price': 2.531, 'D_true_Customer ID': 0.718}
+3 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 3.039, 'D_true_Price': 3.047, 'D_true_Customer ID': 0.816}
+4 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.729, 'D_true_Price': 1.031, 'D_true_Customer ID': 0.708}
+4 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.961, 'D_true_Price': 0.991, 'D_true_Customer ID': 0.725}
+4 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 1.71, 'D_true_Price': 2.398, 'D_true_Customer ID': 0.715}
+4 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 2.328, 'D_true_Price': 3.19, 'D_true_Customer ID': 1.116}
+5 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.923, 'D_true_Price': 0.501, 'D_true_Customer ID': 0.946}
+5 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 1.092, 'D_true_Price': 1.422, 'D_true_Customer ID': 1.19}
+5 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 1.634, 'D_true_Price': 2.327, 'D_true_Customer ID': 0.888}
+5 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 2.943, 'D_true_Price': 2.774, 'D_true_Customer ID': 0.542}
+6 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.792, 'D_true_Price': 0.724, 'D_true_Customer ID': 0.6}
+6 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.623, 'D_true_Price': 0.861, 'D_true_Customer ID': 0.721}
+6 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 0.951, 'D_true_Price': 2.13, 'D_true_Customer ID': 0.884}
+6 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 3.675, 'D_true_Price': 3.192, 'D_true_Customer ID': 1.047}
+7 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.787, 'D_true_Price': 0.79, 'D_true_Customer ID': 0.608}
+7 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.715, 'D_true_Price': 1.202, 'D_true_Customer ID': 1.01}
+7 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 1.524, 'D_true_Price': 2.261, 'D_true_Customer ID': 1.058}
+7 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 2.961, 'D_true_Price': 3.903, 'D_true_Customer ID': 0.991}
+8 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.597, 'D_true_Price': 0.514, 'D_true_Customer ID': 0.693}
+8 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.52, 'D_true_Price': 0.91, 'D_true_Customer ID': 0.699}
+8 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 1.021, 'D_true_Price': 1.954, 'D_true_Customer ID': 1.062}
+8 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 4.154, 'D_true_Price': 4.214, 'D_true_Customer ID': 0.666}
+9 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.564, 'D_true_Price': 0.857, 'D_true_Customer ID': 1.23}
+9 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.937, 'D_true_Price': 1.804, 'D_true_Customer ID': 0.707}
+9 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 0.93, 'D_true_Price': 2.113, 'D_true_Customer ID': 0.906}
+9 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 3.649, 'D_true_Price': 3.734, 'D_true_Customer ID': 0.863}
+10 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 1.359, 'D_true_Price': 0.99, 'D_true_Customer ID': 1.057}
+10 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.88, 'D_true_Price': 0.695, 'D_true_Customer ID': 0.895}
+10 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 1.819, 'D_true_Price': 1.868, 'D_true_Customer ID': 0.772}
+10 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 4.72, 'D_true_Price': 2.557, 'D_true_Customer ID': 0.687}
+11 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.55, 'D_true_Price': 0.875, 'D_true_Customer ID': 0.602}
+11 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 1.143, 'D_true_Price': 0.958, 'D_true_Customer ID': 0.576}
+11 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 1.302, 'D_true_Price': 1.756, 'D_true_Customer ID': 1.055}
+11 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 3.222, 'D_true_Price': 3.005, 'D_true_Customer ID': 0.909}
+12 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 1.112, 'D_true_Price': 0.667, 'D_true_Customer ID': 0.442}
+12 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.855, 'D_true_Price': 0.999, 'D_true_Customer ID': 0.781}
+12 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 1.117, 'D_true_Price': 1.788, 'D_true_Customer ID': 0.84}
+12 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 2.638, 'D_true_Price': 1.895, 'D_true_Customer ID': 1.03}
+13 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.787, 'D_true_Price': 0.865, 'D_true_Customer ID': 0.506}
+13 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.401, 'D_true_Price': 1.101, 'D_true_Customer ID': 0.863}
+13 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 0.894, 'D_true_Price': 2.113, 'D_true_Customer ID': 1.131}
+13 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 2.842, 'D_true_Price': 1.624, 'D_true_Customer ID': 0.789}
+14 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.958, 'D_true_Price': 0.963, 'D_true_Customer ID': 0.794}
+14 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 1.106, 'D_true_Price': 1.389, 'D_true_Customer ID': 0.982}
+14 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 1.298, 'D_true_Price': 2.355, 'D_true_Customer ID': 0.564}
+14 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 3.526, 'D_true_Price': 3.875, 'D_true_Customer ID': 1.709}
+15 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 1.31, 'D_true_Price': 0.747, 'D_true_Customer ID': 0.908}
+15 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 1.116, 'D_true_Price': 0.836, 'D_true_Customer ID': 0.655}
+15 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 1.357, 'D_true_Price': 1.885, 'D_true_Customer ID': 0.964}
+15 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 3.47, 'D_true_Price': 3.473, 'D_true_Customer ID': 1.293}
+16 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.596, 'D_true_Price': 0.592, 'D_true_Customer ID': 1.024}
+16 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.818, 'D_true_Price': 0.881, 'D_true_Customer ID': 0.748}
+16 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 1.123, 'D_true_Price': 1.871, 'D_true_Customer ID': 1.044}
+16 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 4.462, 'D_true_Price': 2.866, 'D_true_Customer ID': 1.494}
+17 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.579, 'D_true_Price': 1.598, 'D_true_Customer ID': 1.15}
+17 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.987, 'D_true_Price': 1.413, 'D_true_Customer ID': 1.802}
+17 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 0.863, 'D_true_Price': 2.672, 'D_true_Customer ID': 0.818}
+17 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 4.503, 'D_true_Price': 3.228, 'D_true_Customer ID': 0.564}
+18 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.643, 'D_true_Price': 1.281, 'D_true_Customer ID': 1.107}
+18 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.567, 'D_true_Price': 1.603, 'D_true_Customer ID': 1.03}
+18 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 0.915, 'D_true_Price': 2.376, 'D_true_Customer ID': 1.451}
+18 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 4.224, 'D_true_Price': 3.453, 'D_true_Customer ID': 0.846}
+19 0.0 {'miss_rows_any': 0, 'miss_Quantity': 0, 'miss_Price': 0, 'miss_Customer ID': 0, 'D_true_Quantity': 0.651, 'D_true_Price': 1.26, 'D_true_Customer ID': 0.829}
+19 0.05 {'miss_rows_any': 13467, 'miss_Quantity': 1211, 'miss_Price': 3692, 'miss_Customer ID': 9909, 'D_true_Quantity': 0.737, 'D_true_Price': 1.379, 'D_true_Customer ID': 0.708}
+19 0.1 {'miss_rows_any': 30549, 'miss_Quantity': 2884, 'miss_Price': 5579, 'miss_Customer ID': 24599, 'D_true_Quantity': 1.068, 'D_true_Price': 1.975, 'D_true_Customer ID': 0.874}
+19 0.25 {'miss_rows_any': 98726, 'miss_Quantity': 7974, 'miss_Price': 33625, 'miss_Customer ID': 77055, 'D_true_Quantity': 3.496, 'D_true_Price': 4.797, 'D_true_Customer ID': 1.052}
+                              0             1             2              3
+insert_frac              0.0000      0.050000      0.100000       0.250000
+reps                    20.0000     20.000000     20.000000      20.000000
+mean_rows_new            0.0000  43828.000000  88780.000000  215839.000000
+miss_rows_share          0.0000      0.307269      0.344098       0.457406
+Quantity_true            0.7916      0.817000      1.160600       3.481900
+Quantity_wrong_mean      0.8744      0.858100      0.876200       0.874500
+Quantity_z              -0.3100     -0.160000      1.180000       9.820000
+Price_true               0.9237      1.163000      2.100000       3.224900
+Price_wrong_mean         0.8533      0.875200      0.889900       0.866800
+Price_z                  0.2900      1.140000      4.570000       9.590000
+Customer ID_true         0.8732      0.906300      0.913900       0.926000
+Customer ID_wrong_mean   0.8783      0.860800      0.869900       0.856600
+Customer ID_z           -0.0200      0.180000      0.180000       0.270000
+=== experiments/e17_ks_check.py diabetes 20 10 9000  Sat Dec  5 17:40:07 EET 2026
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+ dataset               attr  auc_true_larger  mean_true  mean_wrong        p
+diabetes             diag_1            0.452      0.811       0.860 0.478174
+diabetes num_lab_procedures            0.501      0.850       0.854 0.989711
+diabetes    num_medications            0.704      0.985       0.833 0.002627
+diabetes               race            0.469      0.840       0.862 0.646446
+ALL DONE Sat Dec  5 17:40:22 EET 2026

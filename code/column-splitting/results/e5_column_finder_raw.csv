@@ -1,0 +1,481 @@
+rep,config,attr,kind,hit,group_hit
+0,plain,Quantity,sensitive,True,
+0,plain,Price,sensitive,True,
+0,plain,Customer ID,sensitive,True,
+0,plain,Invoice,ordinary,True,
+0,plain,StockCode,ordinary,True,
+0,plain,Description,ordinary,True,
+0,plain,InvoiceDate,ordinary,True,
+0,plain,Country,ordinary,True,
+0,SKAS K=0,Quantity,sensitive,False,False
+0,SKAS K=0,Price,sensitive,False,False
+0,SKAS K=0,Customer ID,sensitive,False,False
+0,SKAS K=0,Invoice,ordinary,True,
+0,SKAS K=0,StockCode,ordinary,True,
+0,SKAS K=0,Description,ordinary,True,
+0,SKAS K=0,InvoiceDate,ordinary,True,
+0,SKAS K=0,Country,ordinary,True,
+0,SKAS K=9,Quantity,sensitive,False,False
+0,SKAS K=9,Price,sensitive,False,False
+0,SKAS K=9,Customer ID,sensitive,False,False
+0,SKAS K=9,Invoice,ordinary,True,
+0,SKAS K=9,StockCode,ordinary,True,
+0,SKAS K=9,Description,ordinary,True,
+0,SKAS K=9,InvoiceDate,ordinary,True,
+0,SKAS K=9,Country,ordinary,True,
+0,SKAS K=18,Quantity,sensitive,False,False
+0,SKAS K=18,Price,sensitive,False,False
+0,SKAS K=18,Customer ID,sensitive,False,False
+0,SKAS K=18,Invoice,ordinary,True,
+0,SKAS K=18,StockCode,ordinary,True,
+0,SKAS K=18,Description,ordinary,True,
+0,SKAS K=18,InvoiceDate,ordinary,True,
+0,SKAS K=18,Country,ordinary,True,
+0,SKAS K=36,Quantity,sensitive,False,False
+0,SKAS K=36,Price,sensitive,False,False
+0,SKAS K=36,Customer ID,sensitive,False,False
+0,SKAS K=36,Invoice,ordinary,True,
+0,SKAS K=36,StockCode,ordinary,True,
+0,SKAS K=36,Description,ordinary,True,
+0,SKAS K=36,InvoiceDate,ordinary,True,
+0,SKAS K=36,Country,ordinary,True,
+1,plain,Quantity,sensitive,True,
+1,plain,Price,sensitive,True,
+1,plain,Customer ID,sensitive,True,
+1,plain,Invoice,ordinary,False,
+1,plain,StockCode,ordinary,True,
+1,plain,Description,ordinary,True,
+1,plain,InvoiceDate,ordinary,True,
+1,plain,Country,ordinary,True,
+1,SKAS K=0,Quantity,sensitive,False,False
+1,SKAS K=0,Price,sensitive,True,True
+1,SKAS K=0,Customer ID,sensitive,False,False
+1,SKAS K=0,Invoice,ordinary,False,
+1,SKAS K=0,StockCode,ordinary,True,
+1,SKAS K=0,Description,ordinary,True,
+1,SKAS K=0,InvoiceDate,ordinary,True,
+1,SKAS K=0,Country,ordinary,True,
+1,SKAS K=9,Quantity,sensitive,False,False
+1,SKAS K=9,Price,sensitive,True,True
+1,SKAS K=9,Customer ID,sensitive,False,False
+1,SKAS K=9,Invoice,ordinary,False,
+1,SKAS K=9,StockCode,ordinary,True,
+1,SKAS K=9,Description,ordinary,True,
+1,SKAS K=9,InvoiceDate,ordinary,True,
+1,SKAS K=9,Country,ordinary,True,
+1,SKAS K=18,Quantity,sensitive,False,False
+1,SKAS K=18,Price,sensitive,False,False
+1,SKAS K=18,Customer ID,sensitive,False,False
+1,SKAS K=18,Invoice,ordinary,False,
+1,SKAS K=18,StockCode,ordinary,True,
+1,SKAS K=18,Description,ordinary,True,
+1,SKAS K=18,InvoiceDate,ordinary,True,
+1,SKAS K=18,Country,ordinary,True,
+1,SKAS K=36,Quantity,sensitive,False,False
+1,SKAS K=36,Price,sensitive,False,False
+1,SKAS K=36,Customer ID,sensitive,False,False
+1,SKAS K=36,Invoice,ordinary,False,
+1,SKAS K=36,StockCode,ordinary,True,
+1,SKAS K=36,Description,ordinary,True,
+1,SKAS K=36,InvoiceDate,ordinary,True,
+1,SKAS K=36,Country,ordinary,True,
+2,plain,Quantity,sensitive,True,
+2,plain,Price,sensitive,True,
+2,plain,Customer ID,sensitive,True,
+2,plain,Invoice,ordinary,True,
+2,plain,StockCode,ordinary,True,
+2,plain,Description,ordinary,True,
+2,plain,InvoiceDate,ordinary,True,
+2,plain,Country,ordinary,True,
+2,SKAS K=0,Quantity,sensitive,False,False
+2,SKAS K=0,Price,sensitive,True,True
+2,SKAS K=0,Customer ID,sensitive,False,False
+2,SKAS K=0,Invoice,ordinary,True,
+2,SKAS K=0,StockCode,ordinary,True,
+2,SKAS K=0,Description,ordinary,True,
+2,SKAS K=0,InvoiceDate,ordinary,True,
+2,SKAS K=0,Country,ordinary,True,
+2,SKAS K=9,Quantity,sensitive,False,False
+2,SKAS K=9,Price,sensitive,True,True
+2,SKAS K=9,Customer ID,sensitive,False,False
+2,SKAS K=9,Invoice,ordinary,True,
+2,SKAS K=9,StockCode,ordinary,True,
+2,SKAS K=9,Description,ordinary,True,
+2,SKAS K=9,InvoiceDate,ordinary,True,
+2,SKAS K=9,Country,ordinary,True,
+2,SKAS K=18,Quantity,sensitive,False,False
+2,SKAS K=18,Price,sensitive,False,False
+2,SKAS K=18,Customer ID,sensitive,False,False
+2,SKAS K=18,Invoice,ordinary,True,
+2,SKAS K=18,StockCode,ordinary,True,
+2,SKAS K=18,Description,ordinary,True,
+2,SKAS K=18,InvoiceDate,ordinary,True,
+2,SKAS K=18,Country,ordinary,True,
+2,SKAS K=36,Quantity,sensitive,False,False
+2,SKAS K=36,Price,sensitive,False,False
+2,SKAS K=36,Customer ID,sensitive,False,False
+2,SKAS K=36,Invoice,ordinary,True,
+2,SKAS K=36,StockCode,ordinary,True,
+2,SKAS K=36,Description,ordinary,True,
+2,SKAS K=36,InvoiceDate,ordinary,True,
+2,SKAS K=36,Country,ordinary,True,
+3,plain,Quantity,sensitive,True,
+3,plain,Price,sensitive,True,
+3,plain,Customer ID,sensitive,True,
+3,plain,Invoice,ordinary,True,
+3,plain,StockCode,ordinary,True,
+3,plain,Description,ordinary,True,
+3,plain,InvoiceDate,ordinary,True,
+3,plain,Country,ordinary,True,
+3,SKAS K=0,Quantity,sensitive,False,False
+3,SKAS K=0,Price,sensitive,False,False
+3,SKAS K=0,Customer ID,sensitive,False,True
+3,SKAS K=0,Invoice,ordinary,True,
+3,SKAS K=0,StockCode,ordinary,True,
+3,SKAS K=0,Description,ordinary,True,
+3,SKAS K=0,InvoiceDate,ordinary,True,
+3,SKAS K=0,Country,ordinary,True,
+3,SKAS K=9,Quantity,sensitive,False,False
+3,SKAS K=9,Price,sensitive,False,False
+3,SKAS K=9,Customer ID,sensitive,False,True
+3,SKAS K=9,Invoice,ordinary,True,
+3,SKAS K=9,StockCode,ordinary,True,
+3,SKAS K=9,Description,ordinary,True,
+3,SKAS K=9,InvoiceDate,ordinary,True,
+3,SKAS K=9,Country,ordinary,True,
+3,SKAS K=18,Quantity,sensitive,False,False
+3,SKAS K=18,Price,sensitive,False,False
+3,SKAS K=18,Customer ID,sensitive,False,True
+3,SKAS K=18,Invoice,ordinary,True,
+3,SKAS K=18,StockCode,ordinary,True,
+3,SKAS K=18,Description,ordinary,True,
+3,SKAS K=18,InvoiceDate,ordinary,True,
+3,SKAS K=18,Country,ordinary,True,
+3,SKAS K=36,Quantity,sensitive,False,False
+3,SKAS K=36,Price,sensitive,False,False
+3,SKAS K=36,Customer ID,sensitive,False,False
+3,SKAS K=36,Invoice,ordinary,True,
+3,SKAS K=36,StockCode,ordinary,True,
+3,SKAS K=36,Description,ordinary,True,
+3,SKAS K=36,InvoiceDate,ordinary,True,
+3,SKAS K=36,Country,ordinary,True,
+4,plain,Quantity,sensitive,True,
+4,plain,Price,sensitive,True,
+4,plain,Customer ID,sensitive,True,
+4,plain,Invoice,ordinary,False,
+4,plain,StockCode,ordinary,True,
+4,plain,Description,ordinary,True,
+4,plain,InvoiceDate,ordinary,True,
+4,plain,Country,ordinary,True,
+4,SKAS K=0,Quantity,sensitive,False,False
+4,SKAS K=0,Price,sensitive,False,False
+4,SKAS K=0,Customer ID,sensitive,False,True
+4,SKAS K=0,Invoice,ordinary,False,
+4,SKAS K=0,StockCode,ordinary,True,
+4,SKAS K=0,Description,ordinary,True,
+4,SKAS K=0,InvoiceDate,ordinary,True,
+4,SKAS K=0,Country,ordinary,True,
+4,SKAS K=9,Quantity,sensitive,False,False
+4,SKAS K=9,Price,sensitive,False,False
+4,SKAS K=9,Customer ID,sensitive,False,True
+4,SKAS K=9,Invoice,ordinary,False,
+4,SKAS K=9,StockCode,ordinary,True,
+4,SKAS K=9,Description,ordinary,True,
+4,SKAS K=9,InvoiceDate,ordinary,True,
+4,SKAS K=9,Country,ordinary,True,
+4,SKAS K=18,Quantity,sensitive,False,False
+4,SKAS K=18,Price,sensitive,False,False
+4,SKAS K=18,Customer ID,sensitive,False,False
+4,SKAS K=18,Invoice,ordinary,False,
+4,SKAS K=18,StockCode,ordinary,True,
+4,SKAS K=18,Description,ordinary,True,
+4,SKAS K=18,InvoiceDate,ordinary,True,
+4,SKAS K=18,Country,ordinary,True,
+4,SKAS K=36,Quantity,sensitive,False,False
+4,SKAS K=36,Price,sensitive,False,False
+4,SKAS K=36,Customer ID,sensitive,False,True
+4,SKAS K=36,Invoice,ordinary,False,
+4,SKAS K=36,StockCode,ordinary,True,
+4,SKAS K=36,Description,ordinary,True,
+4,SKAS K=36,InvoiceDate,ordinary,True,
+4,SKAS K=36,Country,ordinary,True,
+5,plain,Quantity,sensitive,True,
+5,plain,Price,sensitive,True,
+5,plain,Customer ID,sensitive,True,
+5,plain,Invoice,ordinary,True,
+5,plain,StockCode,ordinary,True,
+5,plain,Description,ordinary,True,
+5,plain,InvoiceDate,ordinary,False,
+5,plain,Country,ordinary,True,
+5,SKAS K=0,Quantity,sensitive,True,True
+5,SKAS K=0,Price,sensitive,True,True
+5,SKAS K=0,Customer ID,sensitive,False,False
+5,SKAS K=0,Invoice,ordinary,True,
+5,SKAS K=0,StockCode,ordinary,True,
+5,SKAS K=0,Description,ordinary,True,
+5,SKAS K=0,InvoiceDate,ordinary,False,
+5,SKAS K=0,Country,ordinary,True,
+5,SKAS K=9,Quantity,sensitive,False,False
+5,SKAS K=9,Price,sensitive,False,False
+5,SKAS K=9,Customer ID,sensitive,False,False
+5,SKAS K=9,Invoice,ordinary,True,
+5,SKAS K=9,StockCode,ordinary,True,
+5,SKAS K=9,Description,ordinary,True,
+5,SKAS K=9,InvoiceDate,ordinary,False,
+5,SKAS K=9,Country,ordinary,True,
+5,SKAS K=18,Quantity,sensitive,False,False
+5,SKAS K=18,Price,sensitive,False,False
+5,SKAS K=18,Customer ID,sensitive,False,False
+5,SKAS K=18,Invoice,ordinary,True,
+5,SKAS K=18,StockCode,ordinary,True,
+5,SKAS K=18,Description,ordinary,True,
+5,SKAS K=18,InvoiceDate,ordinary,False,
+5,SKAS K=18,Country,ordinary,True,
+5,SKAS K=36,Quantity,sensitive,False,False
+5,SKAS K=36,Price,sensitive,False,False
+5,SKAS K=36,Customer ID,sensitive,False,False
+5,SKAS K=36,Invoice,ordinary,True,
+5,SKAS K=36,StockCode,ordinary,True,
+5,SKAS K=36,Description,ordinary,True,
+5,SKAS K=36,InvoiceDate,ordinary,False,
+5,SKAS K=36,Country,ordinary,True,
+6,plain,Quantity,sensitive,True,
+6,plain,Price,sensitive,True,
+6,plain,Customer ID,sensitive,True,
+6,plain,Invoice,ordinary,True,
+6,plain,StockCode,ordinary,True,
+6,plain,Description,ordinary,True,
+6,plain,InvoiceDate,ordinary,False,
+6,plain,Country,ordinary,True,
+6,SKAS K=0,Quantity,sensitive,False,False
+6,SKAS K=0,Price,sensitive,True,True
+6,SKAS K=0,Customer ID,sensitive,False,False
+6,SKAS K=0,Invoice,ordinary,True,
+6,SKAS K=0,StockCode,ordinary,True,
+6,SKAS K=0,Description,ordinary,True,
+6,SKAS K=0,InvoiceDate,ordinary,False,
+6,SKAS K=0,Country,ordinary,True,
+6,SKAS K=9,Quantity,sensitive,False,False
+6,SKAS K=9,Price,sensitive,False,False
+6,SKAS K=9,Customer ID,sensitive,False,False
+6,SKAS K=9,Invoice,ordinary,True,
+6,SKAS K=9,StockCode,ordinary,True,
+6,SKAS K=9,Description,ordinary,True,
+6,SKAS K=9,InvoiceDate,ordinary,False,
+6,SKAS K=9,Country,ordinary,True,
+6,SKAS K=18,Quantity,sensitive,False,False
+6,SKAS K=18,Price,sensitive,False,False
+6,SKAS K=18,Customer ID,sensitive,False,False
+6,SKAS K=18,Invoice,ordinary,True,
+6,SKAS K=18,StockCode,ordinary,True,
+6,SKAS K=18,Description,ordinary,True,
+6,SKAS K=18,InvoiceDate,ordinary,False,
+6,SKAS K=18,Country,ordinary,True,
+6,SKAS K=36,Quantity,sensitive,False,False
+6,SKAS K=36,Price,sensitive,False,False
+6,SKAS K=36,Customer ID,sensitive,False,False
+6,SKAS K=36,Invoice,ordinary,True,
+6,SKAS K=36,StockCode,ordinary,True,
+6,SKAS K=36,Description,ordinary,True,
+6,SKAS K=36,InvoiceDate,ordinary,False,
+6,SKAS K=36,Country,ordinary,True,
+7,plain,Quantity,sensitive,True,
+7,plain,Price,sensitive,True,
+7,plain,Customer ID,sensitive,True,
+7,plain,Invoice,ordinary,True,
+7,plain,StockCode,ordinary,True,
+7,plain,Description,ordinary,True,
+7,plain,InvoiceDate,ordinary,False,
+7,plain,Country,ordinary,True,
+7,SKAS K=0,Quantity,sensitive,False,False
+7,SKAS K=0,Price,sensitive,True,True
+7,SKAS K=0,Customer ID,sensitive,False,False
+7,SKAS K=0,Invoice,ordinary,True,
+7,SKAS K=0,StockCode,ordinary,True,
+7,SKAS K=0,Description,ordinary,True,
+7,SKAS K=0,InvoiceDate,ordinary,False,
+7,SKAS K=0,Country,ordinary,True,
+7,SKAS K=9,Quantity,sensitive,False,False
+7,SKAS K=9,Price,sensitive,True,True
+7,SKAS K=9,Customer ID,sensitive,False,False
+7,SKAS K=9,Invoice,ordinary,True,
+7,SKAS K=9,StockCode,ordinary,True,
+7,SKAS K=9,Description,ordinary,True,
+7,SKAS K=9,InvoiceDate,ordinary,False,
+7,SKAS K=9,Country,ordinary,True,
+7,SKAS K=18,Quantity,sensitive,False,False
+7,SKAS K=18,Price,sensitive,True,True
+7,SKAS K=18,Customer ID,sensitive,False,False
+7,SKAS K=18,Invoice,ordinary,True,
+7,SKAS K=18,StockCode,ordinary,True,
+7,SKAS K=18,Description,ordinary,True,
+7,SKAS K=18,InvoiceDate,ordinary,False,
+7,SKAS K=18,Country,ordinary,True,
+7,SKAS K=36,Quantity,sensitive,False,False
+7,SKAS K=36,Price,sensitive,False,False
+7,SKAS K=36,Customer ID,sensitive,False,False
+7,SKAS K=36,Invoice,ordinary,True,
+7,SKAS K=36,StockCode,ordinary,True,
+7,SKAS K=36,Description,ordinary,True,
+7,SKAS K=36,InvoiceDate,ordinary,False,
+7,SKAS K=36,Country,ordinary,True,
+8,plain,Quantity,sensitive,True,
+8,plain,Price,sensitive,True,
+8,plain,Customer ID,sensitive,True,
+8,plain,Invoice,ordinary,False,
+8,plain,StockCode,ordinary,True,
+8,plain,Description,ordinary,True,
+8,plain,InvoiceDate,ordinary,True,
+8,plain,Country,ordinary,True,
+8,SKAS K=0,Quantity,sensitive,True,True
+8,SKAS K=0,Price,sensitive,False,False
+8,SKAS K=0,Customer ID,sensitive,False,True
+8,SKAS K=0,Invoice,ordinary,False,
+8,SKAS K=0,StockCode,ordinary,True,
+8,SKAS K=0,Description,ordinary,True,
+8,SKAS K=0,InvoiceDate,ordinary,True,
+8,SKAS K=0,Country,ordinary,True,
+8,SKAS K=9,Quantity,sensitive,True,True
+8,SKAS K=9,Price,sensitive,False,False
+8,SKAS K=9,Customer ID,sensitive,False,True
+8,SKAS K=9,Invoice,ordinary,False,
+8,SKAS K=9,StockCode,ordinary,True,
+8,SKAS K=9,Description,ordinary,True,
+8,SKAS K=9,InvoiceDate,ordinary,True,
+8,SKAS K=9,Country,ordinary,True,
+8,SKAS K=18,Quantity,sensitive,True,True
+8,SKAS K=18,Price,sensitive,False,False
+8,SKAS K=18,Customer ID,sensitive,False,True
+8,SKAS K=18,Invoice,ordinary,False,
+8,SKAS K=18,StockCode,ordinary,True,
+8,SKAS K=18,Description,ordinary,True,
+8,SKAS K=18,InvoiceDate,ordinary,True,
+8,SKAS K=18,Country,ordinary,True,
+8,SKAS K=36,Quantity,sensitive,False,False
+8,SKAS K=36,Price,sensitive,False,False
+8,SKAS K=36,Customer ID,sensitive,False,False
+8,SKAS K=36,Invoice,ordinary,False,
+8,SKAS K=36,StockCode,ordinary,True,
+8,SKAS K=36,Description,ordinary,True,
+8,SKAS K=36,InvoiceDate,ordinary,True,
+8,SKAS K=36,Country,ordinary,True,
+9,plain,Quantity,sensitive,True,
+9,plain,Price,sensitive,True,
+9,plain,Customer ID,sensitive,True,
+9,plain,Invoice,ordinary,True,
+9,plain,StockCode,ordinary,True,
+9,plain,Description,ordinary,True,
+9,plain,InvoiceDate,ordinary,False,
+9,plain,Country,ordinary,True,
+9,SKAS K=0,Quantity,sensitive,False,False
+9,SKAS K=0,Price,sensitive,False,False
+9,SKAS K=0,Customer ID,sensitive,False,False
+9,SKAS K=0,Invoice,ordinary,True,
+9,SKAS K=0,StockCode,ordinary,True,
+9,SKAS K=0,Description,ordinary,True,
+9,SKAS K=0,InvoiceDate,ordinary,False,
+9,SKAS K=0,Country,ordinary,True,
+9,SKAS K=9,Quantity,sensitive,False,False
+9,SKAS K=9,Price,sensitive,False,False
+9,SKAS K=9,Customer ID,sensitive,False,False
+9,SKAS K=9,Invoice,ordinary,True,
+9,SKAS K=9,StockCode,ordinary,True,
+9,SKAS K=9,Description,ordinary,True,
+9,SKAS K=9,InvoiceDate,ordinary,False,
+9,SKAS K=9,Country,ordinary,True,
+9,SKAS K=18,Quantity,sensitive,False,False
+9,SKAS K=18,Price,sensitive,False,False
+9,SKAS K=18,Customer ID,sensitive,False,False
+9,SKAS K=18,Invoice,ordinary,True,
+9,SKAS K=18,StockCode,ordinary,True,
+9,SKAS K=18,Description,ordinary,True,
+9,SKAS K=18,InvoiceDate,ordinary,False,
+9,SKAS K=18,Country,ordinary,True,
+9,SKAS K=36,Quantity,sensitive,False,False
+9,SKAS K=36,Price,sensitive,False,False
+9,SKAS K=36,Customer ID,sensitive,False,False
+9,SKAS K=36,Invoice,ordinary,True,
+9,SKAS K=36,StockCode,ordinary,True,
+9,SKAS K=36,Description,ordinary,True,
+9,SKAS K=36,InvoiceDate,ordinary,False,
+9,SKAS K=36,Country,ordinary,True,
+10,plain,Quantity,sensitive,True,
+10,plain,Price,sensitive,True,
+10,plain,Customer ID,sensitive,True,
+10,plain,Invoice,ordinary,True,
+10,plain,StockCode,ordinary,True,
+10,plain,Description,ordinary,True,
+10,plain,InvoiceDate,ordinary,False,
+10,plain,Country,ordinary,True,
+10,SKAS K=0,Quantity,sensitive,False,False
+10,SKAS K=0,Price,sensitive,False,False
+10,SKAS K=0,Customer ID,sensitive,False,False
+10,SKAS K=0,Invoice,ordinary,True,
+10,SKAS K=0,StockCode,ordinary,True,
+10,SKAS K=0,Description,ordinary,True,
+10,SKAS K=0,InvoiceDate,ordinary,False,
+10,SKAS K=0,Country,ordinary,True,
+10,SKAS K=9,Quantity,sensitive,False,False
+10,SKAS K=9,Price,sensitive,False,False
+10,SKAS K=9,Customer ID,sensitive,False,False
+10,SKAS K=9,Invoice,ordinary,True,
+10,SKAS K=9,StockCode,ordinary,True,
+10,SKAS K=9,Description,ordinary,True,
+10,SKAS K=9,InvoiceDate,ordinary,False,
+10,SKAS K=9,Country,ordinary,True,
+10,SKAS K=18,Quantity,sensitive,False,False
+10,SKAS K=18,Price,sensitive,False,False
+10,SKAS K=18,Customer ID,sensitive,False,False
+10,SKAS K=18,Invoice,ordinary,True,
+10,SKAS K=18,StockCode,ordinary,True,
+10,SKAS K=18,Description,ordinary,True,
+10,SKAS K=18,InvoiceDate,ordinary,False,
+10,SKAS K=18,Country,ordinary,True,
+10,SKAS K=36,Quantity,sensitive,False,False
+10,SKAS K=36,Price,sensitive,False,False
+10,SKAS K=36,Customer ID,sensitive,False,False
+10,SKAS K=36,Invoice,ordinary,True,
+10,SKAS K=36,StockCode,ordinary,True,
+10,SKAS K=36,Description,ordinary,True,
+10,SKAS K=36,InvoiceDate,ordinary,False,
+10,SKAS K=36,Country,ordinary,True,
+11,plain,Quantity,sensitive,True,
+11,plain,Price,sensitive,True,
+11,plain,Customer ID,sensitive,True,
+11,plain,Invoice,ordinary,True,
+11,plain,StockCode,ordinary,True,
+11,plain,Description,ordinary,True,
+11,plain,InvoiceDate,ordinary,False,
+11,plain,Country,ordinary,True,
+11,SKAS K=0,Quantity,sensitive,True,True
+11,SKAS K=0,Price,sensitive,True,True
+11,SKAS K=0,Customer ID,sensitive,False,False
+11,SKAS K=0,Invoice,ordinary,True,
+11,SKAS K=0,StockCode,ordinary,True,
+11,SKAS K=0,Description,ordinary,True,
+11,SKAS K=0,InvoiceDate,ordinary,False,
+11,SKAS K=0,Country,ordinary,True,
+11,SKAS K=9,Quantity,sensitive,False,False
+11,SKAS K=9,Price,sensitive,False,False
+11,SKAS K=9,Customer ID,sensitive,False,False
+11,SKAS K=9,Invoice,ordinary,True,
+11,SKAS K=9,StockCode,ordinary,True,
+11,SKAS K=9,Description,ordinary,True,
+11,SKAS K=9,InvoiceDate,ordinary,False,
+11,SKAS K=9,Country,ordinary,True,
+11,SKAS K=18,Quantity,sensitive,False,False
+11,SKAS K=18,Price,sensitive,False,False
+11,SKAS K=18,Customer ID,sensitive,False,False
+11,SKAS K=18,Invoice,ordinary,True,
+11,SKAS K=18,StockCode,ordinary,True,
+11,SKAS K=18,Description,ordinary,True,
+11,SKAS K=18,InvoiceDate,ordinary,False,
+11,SKAS K=18,Country,ordinary,True,
+11,SKAS K=36,Quantity,sensitive,False,False
+11,SKAS K=36,Price,sensitive,False,False
+11,SKAS K=36,Customer ID,sensitive,False,False
+11,SKAS K=36,Invoice,ordinary,True,
+11,SKAS K=36,StockCode,ordinary,True,
+11,SKAS K=36,Description,ordinary,True,
+11,SKAS K=36,InvoiceDate,ordinary,False,
+11,SKAS K=36,Country,ordinary,True,

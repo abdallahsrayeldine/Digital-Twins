@@ -1,0 +1,4 @@
+variant,exact_range_sum,wrong_seed_range_sum_vs_true,wrong_seed_row_values_share_in_true_range,stored_distinct_per_column,chunk_bits,sum_f_of_values,f_of_sum_if_linear_guess,relative_error_of_linear_guess,pieces,values,f_u1_plus_f_u2,f_of_sum,equal
+A unencoded,True,-4.4e+08x,0.0,200000.0,64.0,,,,,,,,
+B piecewise-linear,"only with piece ids in the clear (per-piece sums), otherwise no",,,,64.0,17910575393.0,14834700643.0,0.172,8.0,,,,
+B counterexample,,,,,,,,,,"2499, 30261",152527.0,170020.0,False

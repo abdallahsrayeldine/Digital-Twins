@@ -1,0 +1,19 @@
+task,detector,AUC,perm_mean,perm_p05,perm_p95
+T1 row shares vs row covers,single: entropy,0.525,,,
+T1 row shares vs row covers,single: distinct,0.5,,,
+T1 row shares vs row covers,single: ks_uniform,0.53,,,
+T1 row shares vs row covers,single: lag1,0.501,,,
+T1 row shares vs row covers,single: zlib,0.505,,,
+T1 row shares vs row covers,single: ctx_const,0.521,,,
+T1 row shares vs row covers,single: max_nmi,0.505,,,
+T1 row shares vs row covers,logistic regression LORO-CV,0.457,0.505,0.431,0.561
+T1 row shares vs row covers,gradient boosting LORO-CV,0.499,0.502,0.417,0.572
+T1c context shares vs context covers,single: entropy,0.521,,,
+T1c context shares vs context covers,single: distinct,0.561,,,
+T1c context shares vs context covers,single: ks_uniform,0.512,,,
+T1c context shares vs context covers,single: lag1,0.548,,,
+T1c context shares vs context covers,single: zlib,0.51,,,
+T1c context shares vs context covers,single: ctx_const,0.5,,,
+T1c context shares vs context covers,single: max_nmi,0.551,,,
+T1c context shares vs context covers,logistic regression LORO-CV,0.45,0.506,0.381,0.612
+T1c context shares vs context covers,gradient boosting LORO-CV,0.522,0.505,0.405,0.607

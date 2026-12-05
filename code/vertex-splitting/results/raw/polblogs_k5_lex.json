@@ -1,0 +1,44 @@
+{
+ "graph": "polblogs",
+ "k": 5,
+ "algo": "lex",
+ "seed": null,
+ "success": true,
+ "time": 240.29659247398376,
+ "metadata": {
+  "splits": 73,
+  "planner": "lex",
+  "greedy_splits": 211,
+  "lower_bound": 44,
+  "plan_time": 215.78279829025269,
+  "realize_time": 24.51379132270813,
+  "forced_greedy_steps": 0,
+  "disconnecting_splits": 0
+ },
+ "n0": 1224,
+ "m0": 16715,
+ "nodes_added": 73,
+ "components_before": 2,
+ "components_after": 2,
+ "anonymous": true,
+ "measures": {
+  "largest_eigenvalue": 67.03939122891245,
+  "algebraic_connectivity": 0.0,
+  "avg_shortest_path": 2.9603599625237957,
+  "harmonic_mean_dist": 2.693656324320039,
+  "modularity": 0.442922756432311,
+  "transitivity": 0.23641018760761165,
+  "subgraph_centrality": 1.0045224792598985e+26
+ },
+ "errors": {
+  "largest_eigenvalue": 0.09506527750050121,
+  "algebraic_connectivity": 0.0,
+  "avg_shortest_path": 0.0813983099275797,
+  "harmonic_mean_dist": 0.072542379563525,
+  "modularity": 0.03746352297621736,
+  "transitivity": 0.0462548186550809,
+  "subgraph_centrality": 0.9991752378138744
+ },
+ "avg_error": 0.19027136377668266,
+ "precision_error": 0.2287323452944745
+}

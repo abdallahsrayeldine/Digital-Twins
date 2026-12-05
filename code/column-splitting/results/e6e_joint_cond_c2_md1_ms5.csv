@@ -1,0 +1,4 @@
+statistic,mean_true,mean_wrong,sd_wrong,AUC_abs
+rho_qp,-0.00831,0.00013,0.00161,1.0
+adj_cty,-0.00014,7e-05,0.00114,0.518
+adj_stk,-1e-05,-1e-05,6e-05,0.558

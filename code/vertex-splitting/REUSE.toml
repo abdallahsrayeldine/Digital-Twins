@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The vertex-splitting authors
+# SPDX-License-Identifier: Apache-2.0
+version = 1
+
+[[annotations]]
+path = ["results/**"]
+SPDX-FileCopyrightText = "2026 The vertex-splitting authors"
+SPDX-License-Identifier = "CC0-1.0"

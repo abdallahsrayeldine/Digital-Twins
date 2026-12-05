@@ -1,0 +1,11 @@
+config,kind,top1_hit,isolated_group_hit,chance_in_group
+SKAS K=0,ordinary,0.85,0.333,0.333
+SKAS K=0,sensitive,0.25,0.333,0.333
+SKAS K=18,ordinary,0.85,0.111,0.111
+SKAS K=18,sensitive,0.056,0.111,0.111
+SKAS K=36,ordinary,0.85,0.028,0.067
+SKAS K=36,sensitive,0.0,0.028,0.067
+SKAS K=9,ordinary,0.85,0.194,0.167
+SKAS K=9,sensitive,0.111,0.194,0.167
+plain,ordinary,0.85,,
+plain,sensitive,1.0,,

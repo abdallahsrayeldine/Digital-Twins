@@ -1,0 +1,18 @@
+\begin{table}[htb!]
+  \centering
+  \caption{Number of node splits per anonymity level $k$ for the Lexicographic (L) and Greedy (G) heuristics, with the lower bound LB $=\lceil R/3\rceil$ of Lemma~\ref{lem:lb}. Liu and Terzi (LT): mean number of edge additions and deletions.}
+  \label{tab:splits}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{l|rrrr|rrrr|rrrr}
+    \toprule
+    & \multicolumn{4}{c|}{$k=2$} & \multicolumn{4}{c|}{$k=3$} & \multicolumn{4}{c}{$k=5$} \\
+    \textbf{Dataset} & LB & L & G & LT & LB & L & G & LT & LB & L & G & LT \\
+    \midrule
+    Football & 1 & 2 & 2 & 51 & 1 & 3 & 8 & 51 & 1 & 6 & 12 & 28 \\
+    Polbooks & 2 & 2 & 2 & 11 & 4 & 6 & 9 & 29 & 8 & 14 & 31 & 75 \\
+    Polblogs & 14 & 16 & 25 & 345 & 21 & 37 & 49 & 469 & 44 & 73 & 211 & 1398 \\
+    Erd\H{o}s & 10 & 12 & 258 & 654 & 15 & 28 & 550 & 1003 & 26 & 59 & 408 & 14294 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

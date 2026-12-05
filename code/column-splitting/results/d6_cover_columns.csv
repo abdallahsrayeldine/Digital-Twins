@@ -1,0 +1,6 @@
+K_cover_columns,precision_at_9,chance_precision,AUC_shares_vs_all_others,AUC_shares_vs_covers_only
+0,1.0,1.0,1.0,
+3,0.783,0.75,0.912,0.65
+9,0.667,0.5,0.855,0.709
+18,0.489,0.333,0.799,0.698
+36,0.367,0.2,0.747,0.683

@@ -1,0 +1,2 @@
+dataset,n,pair,reps,auc_rho,auc_abs_rho,auc_chi2,true_abs_rho_mean,wrong_abs_rho_mean,median_p_rho_true,median_p_chi2_true,median_seeds_left_30bit_rho,median_seeds_left_30bit_chi2,share_reps_lt1_seed_rho,share_reps_lt1_seed_chi2
+homecredit_bin,1465325,AMT_CREDIT_SUM|AMT_CREDIT_SUM_DEBT,4,0.0,1.0,1.0,0.0094,0.0006,2.1710439933503266e-13,0.0,0.00023311407374042236,0.0,1.0,1.0

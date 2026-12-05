@@ -1,0 +1,5 @@
+test,AUC,mean_true,mean_wrong
+ks:CompetitionDistance,0.544,0.8325,0.8772
+ks:Customers,0.583,0.8858,0.8466
+ks:Sales,0.52,0.8355,0.8684
+rho:Sales|Customers,0.992,0.1002,0.0008

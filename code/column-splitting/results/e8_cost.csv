@@ -1,0 +1,16 @@
+item,bytes_per_row,note
+"plaintext columns replaced (Quantity, Price, Customer ID, StockId, Amount)",28.0,"int32, float64, int32, int32, int64"
+"spread shares: Quantity, Price, Customer ID (3 columns x 11 bits stored as uint16 each)",18.0,
+eq family: tag (uint32) + 2 shares (33-bit in uint64),20.0,
+sum family: 2 x uint64,16.0,
+row_id (int64),8.0,
+covers: 18 row (uint16) + 3 context (uint16) + 2 wide 33-bit + 2 wide 64-bit,74.0,
+"TOTAL with split, without covers",62.0,2.21x the replaced plaintext
+TOTAL with split and all covers,136.0,4.86x the replaced plaintext
+client table Quantity,,"47,097 intervals in 4,248 groups; arrays 0.8 MB; group indexes 0.3 MB; distinct values 437"
+client table Price,,"49,104 intervals in 35,204 groups; arrays 0.8 MB; group indexes 3.2 MB; distinct values 665"
+client table Customer ID,,"13,897 intervals in 143 groups; arrays 0.3 MB; group indexes 0.0 MB; distinct values 5,878"
+split time per 100k rows (fit + encode + mask),,"0.5 s (total 4 s for 805,549 rows)"
+reconstruct time per 100k rows (all five attributes),,0.1 s (total 1 s); roundtrip exact: True
+sum over 100k rows: server on masked shares vs plaintext,,server 0.11 ms vs plaintext 0.01 ms; client: 2 PRF calls
+equality lookup (full scan): tag column vs plaintext,,server 1.79 ms (4 tags per value) vs plaintext 0.65 ms

@@ -1,0 +1,17 @@
+\begin{table}[htb!]
+  \centering
+  \caption{Average utility error per dataset, averaged over $k\in\{2,3,5\}$. Lower is better.}
+  \label{tab:utility}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Dataset} & \textbf{Lexicographic} & \textbf{Greedy} & \textbf{Liu \& Terzi} \\
+    \midrule
+    Football & 0.066 & 0.143 & \textbf{0.061} \\
+    Polbooks & \textbf{0.128} & 0.182 & 0.195 \\
+    Polblogs & \textbf{0.171} & 0.185 & $\dagger$ \\
+    Erd\H{o}s & \textbf{0.300} & 0.399 & 0.707 \\
+    \bottomrule
+    \multicolumn{4}{l}{\small $\dagger$ algebraic connectivity overflow.}
+  \end{tabular}
+\end{table}

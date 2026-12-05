@@ -1,0 +1,7 @@
+statistic,mean_true,mean_wrong,AUC
+tv_quantity,0.0241,0.0244,0.536
+tv_price,0.0294,0.0301,0.601
+freq_custid,0.0539,0.0583,0.599
+inv_const,1.0,1.0,0.5
+cust_country,0.9977,0.6447,1.0
+stock_price,0.332,0.044,1.0

@@ -1,0 +1,7 @@
+config,detector,AUC_all_shares_vs_covers,AUC_customer_id_shares_vs_covers
+A: 18 row covers,logistic regression,0.669,1.0
+A: 18 row covers,gradient boosting,0.662,0.993
+A: 18 row covers,columns constant within an invoice: fraction that are Customer ID shares (chance = 3/count),1.0,1.0
+B: 9 row + 9 context covers,logistic regression,0.574,0.171
+B: 9 row + 9 context covers,gradient boosting,0.571,0.427
+B: 9 row + 9 context covers,columns constant within an invoice: fraction that are Customer ID shares (chance = 3/count),0.25,0.25

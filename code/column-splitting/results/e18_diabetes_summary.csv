@@ -1,0 +1,4 @@
+dataset,secret,reps,wrong_seeds,readable_columns,confirming_columns,strongest_column,true_chi2,wrong_max_chi2
+diabetes,num_lab_procedures,3,20,41,23,max_glu_serum,3645.3,61.8
+diabetes,num_medications,3,20,41,24,change,1626.6,34.0
+diabetes,diag_1,3,20,41,28,num_procedures,22550.2,112.5

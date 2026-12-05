@@ -1,0 +1,16 @@
+\begin{table}[htb!]
+  \centering
+  \caption{Average precision error per dataset, averaged over $k\in\{2,3,5\}$. Lower is better.}
+  \label{tab:clustering}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Dataset} & \textbf{Lexicographic} & \textbf{Greedy} & \textbf{Liu \& Terzi} \\
+    \midrule
+    Football & 0.185 & \textbf{0.118} & 0.391 \\
+    Polbooks & 0.251 & 0.271 & \textbf{0.182} \\
+    Polblogs & 0.134 & 0.150 & \textbf{0.107} \\
+    Erd\H{o}s & \textbf{0.528} & 0.581 & 0.639 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

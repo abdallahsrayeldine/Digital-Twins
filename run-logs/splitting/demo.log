@@ -1,0 +1,56 @@
+== tests
+........................                                                 [100%]
+24 passed in 5.68s
+== synthetic single-patient demo
+MODE: reproducible test mode (fixed secret; not secure)
+
+[1] Synthetic patient: 2000 entries, 1990 to 2023
+ row_id visit_date     site  dx_code  hba1c_x10  systolic_bp
+      0 1990-01-28   clinic        3         53          145
+      1 1990-02-09 hospital        3         55          147
+      2 1990-02-10   clinic        1         55          116
+      3 1990-02-16   clinic        0         52          118
+      4 1990-02-23      lab        0         52          126
+
+[2] What the host stores: 9 share columns and 9 cover columns, unlabelled
+ row_id visit_date     site  code_x  doc_tag  region_ix  ext_ref  ref_no  adj_amount
+      0 1990-01-28   clinic    1724     1885       1319      270    1962        1439
+      1 1990-02-09 hospital    2011      841        295      187    1036        1265
+      2 1990-02-10   clinic      78     1697       1125     1973    1551         688
+      3 1990-02-16   clinic    2043      448        379     1662    1157        1328
+      4 1990-02-23      lab    2011     1025       1648      328     364         467 
+    ... (full table: demo/out/host_view.csv)
+    Readable and left in the clear: row_id, visit_date, site. Share-like columns stand out from these.
+
+[3] Key holder rejoins the record exactly: True
+
+[4] A wrong secret (thief also holding the value table) decodes plausible, false entries
+ row_id  dx_code  hba1c_x10  systolic_bp
+      0        0         54          115
+      1        0         57          112
+      2        0         63          130
+      3        4         55          113
+      4        1         80          128
+    diagnosis code correct by chance on 23.9% of entries (independent guessing: 23.8%)
+
+[5] Sanity check, single columns against uniform (not the paper's detector battery)
+    smallest p over 9 share columns: 0.186; over 9 covers: 0.027
+
+[6] Thief WITHOUT the value table tests 200 wrong secrets against the true one
+    one attribute, dx_code     : true secret   10.2, typical wrong   14.1, 155/200 wrong secrets as high -> not singled out by this test
+    one attribute, hba1c_x10   : true secret   14.4, typical wrong   14.8, 104/200 wrong secrets as high -> not singled out by this test
+    one attribute, systolic_bp : true secret   13.4, typical wrong   14.6, 118/200 wrong secrets as high -> not singled out by this test
+
+[7] KNOWN FAILURE: the thief knows which columns belong to two DEPENDENT attributes
+    dependence 0.9: true statistic    149.5, typical wrong   49.3, 0/200 wrong secrets as high -> TRUE SECRET SINGLED OUT
+    dependence 0.0: true statistic     38.6, typical wrong   49.0, 174/200 wrong secrets as high -> true secret hidden among wrong ones
+
+[8] Two more years (200 entries, including a first-ever diagnosis on 5): 5 hold a value missing from the value table; they cannot be added without refitting it
+
+[9] Storage per entry for the three split attributes: 18 bytes as 16-bit shares, 36 with covers, against 6 bytes for the plain values stored the same way
+    The person also keeps the secret and a value table over 121 distinct values.
+    Under a strong key, a single keyed mask per column hides values as well and is cheaper.
+
+real	0m18.504s
+user	0m9.871s
+sys	0m0.856s

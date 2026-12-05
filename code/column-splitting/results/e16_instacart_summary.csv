@@ -1,0 +1,2 @@
+dataset,n,pair,reps,auc_rho,auc_abs_rho,auc_chi2,true_abs_rho_mean,wrong_abs_rho_mean,median_p_rho_true,median_p_chi2_true,median_seeds_left_30bit_rho,median_seeds_left_30bit_chi2,share_reps_lt1_seed_rho,share_reps_lt1_seed_chi2
+instacart,619808,add_to_cart_order|product_id,6,0.74,0.796,1.0,0.0032,0.001,0.02637929735724286,1.1703584923674737e-104,28324554.860204328,1.2566628623285413e-95,0.16666666666666666,1.0

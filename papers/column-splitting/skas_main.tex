@@ -1,0 +1,928 @@
+\documentclass{llncs}
+
+% geometry removed: llncs fixes the page layout
+\usepackage{todonotes}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{natbib}
+\setcitestyle{authoryear,round,aysep={,},yysep={,},citesep={,}}
+\renewcommand{\bibsection}{\section*{References}}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{url}
+% Open points are shown in red. To hide them for a clean copy, use
+% \renewcommand{\todo}[1]{} .
+%\newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
+
+\newcommand{\ours}{SKAS}
+
+\title{Stealthy, Breach-Resilient Attribute Splitting for\\ Relational Databases}
+
+\author{Hala El Akhrass \and Abdallah Srayeldine \and Faisal N. Abu-Khzam}
+\institute{Lebanese American University}
+
+\pagestyle{plain}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\todo[inline]{Long abstract...with a proof sketch?! Please amend.}
+A copy of a database that an attacker steals reveals which attributes are sensitive and, if they are only encrypted, offers a target for guessing keys.
+We present seed-keyed attribute splitting (\ours{}), which replaces each sensitive attribute by three columns of pseudorandom-looking chunks derived from a secret seed, a secret value table and a stored row identifier, and lets the administrator add cover columns of the same form.
+Our main question is stealth: do the stored columns reveal which attributes are secret?
+Under the security of the PRF, the share columns are indistinguishable from the covers (a proof sketch), and in experiments on seven public datasets, trained detectors stay inside their permutation nulls, with one marginal exception that is not significant after correcting for the number of comparisons.
+The equality tag column is excluded from this claim: it is identifiable from auxiliary data (stated leakage).
+For a single attribute, a guessed seed cannot be confirmed from the stored relation by an attacker without the secret value table, which then acts as a second key.
+This protection is partial: when two secret attributes depend on each other, the joint distribution of their seed-space values separates the true seed from wrong seeds on the six other datasets, for an attacker who knows which stored columns belong together, and does not on the Retail data, where the encoder conditions one attribute on the other.
+An attacker who also holds the table can confirm a seed from the structure of the whole relation.
+We state these results per attacker class.
+We also state what \ours{} does not give: the share-like columns as a group remain separable from ordinary columns, stealth is no better than a PRF-masked column with matching covers, storage per attribute is three times higher, and the value table must be refitted when data is inserted.
+\end{abstract}
+
+\section{Introduction}\label{Intro}
+
+Organizations keep their most sensitive records, such as customer identities,
+salaries, medical histories and payment data, in relational databases, and an
+increasing share of these databases is hosted or managed by third parties under
+the database-as-a-service model. This makes them one of the most attractive
+targets for attackers. The 2025 edition of the Data Breach Investigations Report
+analysed 12,195 confirmed breaches and found that the share involving a third
+party doubled from 15\% to 30\% in a single year \citep{verizon2025dbir}. In the
+2025 edition of IBM's Cost of a Data Breach report, the global average cost of a
+breach was USD~4.44 million, and a record USD~10.22 million in the United States
+\citep{ibm2025breach}.
+The 2026 editions report a record global average of USD~4.99 million, with
+USD~11.5 million in the United States \citep{ibm2026breach}, and a third-party
+share of 48\% among more than 22,000 confirmed breaches \citep{verizon2026dbir}.
+What makes such breaches so damaging is that they rarely
+leak a single record. An attacker who compromises a database server, a backup or
+an administrator account typically walks away with entire tables, and often
+already knows the true values of some of their rows, for example the attacker's
+own orders or account details. Any protection applied to stored data must
+therefore remain effective when the whole database is in the attacker's hands
+and part of its content is already known.
+
+A large body of research has sought to protect stored attributes while keeping
+them usable. Encrypted database systems such as CryptDB wrap each value in layers
+of deterministic, order-preserving and homomorphic encryption that are peeled
+only as far as the queries require \citep{popa2011cryptdb}. SDB encrypts every
+item under a row-dependent key so that the output of one encrypted operator can
+be fed into another \citep{wong2014sdb}, and SDB+ revisits this goal with a
+formal security proof \citep{sdbplus}. Format-preserving encryption maps a value
+to another value of the same format, so that a credit-card number remains a
+valid credit-card number and legacy schemas need not change
+\citep{bellare2009fpe}. Secret-sharing data outsourcing replaces each value with
+Shamir shares, offering information-theoretic protection and server-side sums
+\citep{hadavi2015,rahmani2022,rahmani2023srsose}, while fragmentation separates
+sensitive associations across non-colluding servers or unlinkable fragments
+\citep{aggarwal2005,ciriani2010,domingo2019}. In parallel, the security community
+has developed tools that confuse rather than block an attacker: honey encryption
+makes decryption under a wrong key return plausible but false data
+\citep{juels2014honey}, honeytokens plant realistic fake records whose use
+reveals a breach \citep{prabhaker2024honeytokens}, and database steganography
+hides information inside ordinary-looking tables \citep{hamer2006stego}. Most
+recently, \citet{rahmani2023a} argued that protecting the \emph{content} of a
+sensitive attribute is not enough and that its very \emph{existence} should be
+hidden, since ciphertexts and shares attract the attention of interceptors.
+
+Despite these advances, existing approaches share three limitations when the
+whole database is stolen. First, they protect what the sensitive values are, but
+not where they are. Ciphertexts look random, format-preserving ciphertexts keep
+the format but not the real distribution of the data \citep{bellare2009fpe}, and
+secret shares form columns with no meaningful structure
+\citep{rahmani2023srsose}. Even when table and column names are anonymized
+\citep{popa2011cryptdb}, the protected column can be located: the inference
+attacks of \citet{naveed2015} begin with exactly this step, matching the number
+of distinct values of each encrypted column against public data, and the one
+scheme we know of that aims to hide the existence of sensitive attributes
+\citep{rahmani2023a} does not, as far as we could determine, evaluate an
+attacker who searches for them. Second, once the column is found, protection often collapses with only a
+few known values or with the ability to order the stored values. The three
+Shamir-based schemes examined by \citet{dautrich2012}, which share their
+evaluation points across rows, lose all their secrets once $k+2$ values are
+known, sorting the stored shares lets even a single server recover
+its secret point \citep{ghasemi2019}, SDB falls to ciphertext-only attacks
+\citep{cao2021,shi2024}, and order- or frequency-preserving columns leak their
+values to public statistics \citep{naveed2015}. Third, an attacker who guesses a
+key can usually confirm the guess, because a wrong key produces obvious garbage.
+Honey encryption removes this signal, but its guarantees hold only for a single
+message, for independently sampled messages or for password vaults
+\citep{juels2014honey,li2021honey,su2026,hou2025vaultguard}, whereas a relational
+table holds many correlated rows under one key, some of which the attacker may
+know.
+
+These limitations point to a problem that, to our knowledge, existing work has
+not addressed as a whole. We consider a relation whose attributes are divided into non-sensitive
+attributes, which are stored as they are, and sensitive attributes, which must be
+protected. An administrator holds a secret seed and applies a transformation that
+replaces each sensitive attribute with a small number of stored columns, from
+which every original value can be rebuilt exactly with the seed. The adversary
+obtains a complete copy of the stored relation, holds public auxiliary
+information such as typical value distributions, may know the true values of
+some rows, and may guess candidate seeds offline. The problem is to design this
+transformation so that the stolen relation is at once \emph{unreadable}, in that
+the adversary cannot recover the values of the rows it does not already know
+beyond what the auxiliary information allows; \emph{unremarkable}, in that the
+adversary cannot tell which stored columns derive from sensitive attributes
+better than by chance; and \emph{unverifiable}, in that, for a low-entropy seed and an attacker who
+knows only a few rows, values rebuilt under a guessed seed cannot be told apart
+from the true ones, as far as single attributes are concerned (we show where this fails). An attacker who knows enough rows can confirm a guess by
+checking whether it reproduces them, and we measure how many rows this takes. These goals must be met
+with only two or three stored columns per sensitive attribute, and any operation
+that remains computable on the stored relation, such as equality matching or
+range sums, must come with an explicit statement of what it leaks.
+
+Solving this problem is of clear practical significance, because the attacker
+who steals a database usually also knows something about it. Consider a customer
+table in which the purchase amounts are protected by Shamir shares with secret
+evaluation points shared by all rows. A malicious customer who knows the amounts
+of $k+2$ of their own orders already holds the known values needed to recover the
+hidden prime and every other amount in the table \citep{dautrich2012}. If the column were instead protected by deterministic or
+order-preserving encryption, a public statistic of typical purchase amounts would
+suffice to recover most values \citep{naveed2015}. If it were encrypted under a
+password-derived key, every guessed password would be immediately confirmed or
+rejected by whether the output looks like real amounts. The cost of this last
+weakness is not hypothetical: password vaults leaked from LastPass in 2022 were
+later cracked by offline guessing of master passwords, leading to a theft of
+about USD~150 million in cryptocurrency in 2024 \citep{hou2025vaultguard}. Hiding
+\emph{which} columns are sensitive adds a layer of defense that, to our knowledge, none of these
+schemes offers, since an attacker who cannot locate the protected attribute
+cannot even begin the column-specific attacks that have broken them.
+
+The problem is equally significant from a research perspective, because it falls
+between two lines of work that have so far developed separately. Techniques that
+keep stored attributes confidential assume that the attacker knows which columns
+to attack and can verify a guessed key, while techniques that hide or disguise
+data have been developed for single messages, fake records or extra hidden
+payloads rather than for the real sensitive attributes of a relational table.
+Moreover, each new scheme in this area has been followed by an attack that
+exploits reused parameters, preserved order or the intermediate results of
+queries \citep{dautrich2012,ghasemi2019,cao2021,shi2024}, which shows that new
+designs must be judged against concrete attacks rather than argued case by case.
+
+In contrast to the approaches above, we propose \emph{seed-keyed attribute
+splitting} (\ours{}), which aims to protect both the values of sensitive
+attributes and the fact that they exist. Building on the idea of algebraic column splitting, each
+sensitive attribute is replaced by two or three stored columns that look like
+ordinary business attributes, such as reference numbers, amounts or timestamps,
+and that show no visible relationship to each other or to the original
+attribute. The columns are produced by reversible functions that take a secret
+seed and the row index as inputs, so that every row is protected by its own
+pseudorandom mask, while the administrator keeps a single seed and can rebuild
+every value exactly. For each attribute, the administrator chooses among several
+families of splitting functions according to the queries the attribute must
+support. The shares are encoded so that
+reconstructing with a wrong seed is intended to return plausible but false
+values, so that an attacker who guesses seeds offline cannot easily tell, from a single attribute, when the
+right one has been found. The contributions of this work can be summarized as follows:
+\begin{itemize}
+    \item We introduce a breach-oriented threat model in which the attacker
+          obtains a full copy of the stored relation, holds public auxiliary
+          data, knows the values of some rows and guesses seeds offline. We
+          define three goals for the stolen database, namely that values are
+          \emph{unreadable}, sensitive columns are \emph{unremarkable} and
+          guessed seeds are \emph{unverifiable}, and we make stealth measurable
+          through a detection game in which the attacker ranks the stored
+          columns and its precision is compared with the chance level given by
+          the share of columns that are sensitive.
+
+    \item We design three families of seed- and row-keyed splitting functions.
+          The spread family cuts an encoded value into three chunks and stores
+          each chunk plus a per-row mask derived from the seed by a pseudorandom
+          function. The equality family adds a keyed tag with bucketed
+          frequency smoothing, so that equal values can be matched at the price of
+          revealing which rows are equal and the per-value bucket counts. The sum family uses telescoping
+          masks $k_i = G(i) - G(i-1)$, so that the sum of any contiguous range of
+          rows is unmasked with only two pseudorandom evaluations. For each
+          family we state what it leaks.
+
+    \item We make the shares stealthy and, for a single attribute, the seed hard to verify. A share is a
+          chunk of the encoded value plus a pseudorandom mask, so under the
+          security of the pseudorandom function it cannot be told from a cover
+          column of the same width (Proposition~\ref{prop:stealth}). Each value
+          is encoded through a secret value table whose intervals are assigned
+          by exact rank and listed in random order, so that the seed-space
+          values of a wrong seed follow the same distribution as the true ones,
+          one attribute at a time (Proposition~\ref{prop:honey}), and decode to values that follow the
+          data. The table acts as a second key; we also report where this fails, namely for pairs of dependent secrets. Because the construction is
+          computational, the information-theoretic guarantees of honey
+          encryption do not carry over; we instead state for four attacker
+          classes which properties hold (Table~\ref{tab:matrix}) and measure how
+          well concrete distinguishers separate right and wrong seeds and how
+          many known rows an attacker needs to confirm a guessed seed.
+
+    \item We evaluate \ours{} on the real Online Retail~II transaction data
+          (805,549 invoice lines from 5,878 customers after removing lines
+          without a customer, cancelled invoices and non-positive quantities or
+          prices)
+          and replicate the stealth and seed-verification experiments on six
+          further public datasets. We test it against statistical and
+          machine-learning column detectors, a column finder in the style of
+          \citet{naveed2015} and wrong-seed distinguishers, and we discuss the
+          applicability of known-value linear attacks \citep{dautrich2012}, GCD
+          attacks \citep{ghasemi2019} and ciphertext-only attacks on SDB
+          \citep{cao2021,shi2024}. We compare it with a PRF-masked and a format-preserving baseline and with existing
+          secret-sharing schemes
+          \citep{rahmani2022,rahmani2023a,rahmani2023srsose}.
+
+    \item We propose four measures for comparing schemes of this kind, which
+          classical anonymisation measures do not cover: stealth advantage,
+          key verification (bits per known row and table-free test advantage,
+          related to the average rank of \citet{hou2025vaultguard}), plaintext
+          exposure under a wrong key, and storage cost. We report them for
+          plain storage, a deterministic permutation, a PRF mask and \ours{} in
+          one scorecard (Section~\ref{sec:measures}).
+\end{itemize}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:lr} reviews
+related work in secret-sharing data outsourcing, attacks on outsourced and
+encrypted databases, splitting and fragmentation, query-aware and
+format-preserving encryption, honey and deniable encryption, and deception and
+information hiding in databases, and identifies the unresolved gaps addressed by
+this study. Section~\ref{sec:model} defines the threat model and the problem,
+Section~\ref{sec:design} presents the construction, Section~\ref{sec:analysis}
+analyses its leakage, Section~\ref{sec:eval} reports the evaluation, and
+Section~\ref{sec:concl} concludes.
+
+
+
+\todo[inline]{VERY long introduction. I didn't read it all yet but very uncommon!}
+
+%==============================================================
+\section{Related Work}\label{sec:lr}
+
+Research on protecting sensitive attributes in stored and outsourced databases
+spans cryptography, database systems and cyber deception. This literature remains
+conceptually fragmented: each community tends to address one property of the
+stored data in isolation, so that advances in one direction, such as making
+decryption under a wrong key plausible, are rarely carried into the schemes that
+actually store relational attributes. This section synthesizes prior work across
+six interconnected strands: (1) secret-sharing data outsourcing; (2) attacks on
+outsourced and encrypted databases; (3) splitting and fragmentation; (4)
+query-aware and format-preserving encryption; (5) honey and deniable encryption;
+and (6) deception and information hiding in databases. The discussion culminates
+in a gap analysis positioning the present work.
+
+\subsection{Secret-Sharing Data Outsourcing}\label{sec:lr-ssdo}
+
+Secret-sharing data outsourcing (SSDO) schemes replace each sensitive value with
+shares stored at one or more service providers. They build on Shamir's $(k,n)$
+scheme, in which a secret is the constant term of a random polynomial of degree
+$k-1$, each server stores the polynomial evaluated at a secret point, and any $k$
+shares rebuild the secret by Lagrange interpolation. When the evaluation points
+and the prime are the same for all secrets, the shares are additively
+homomorphic, so servers can answer sum queries directly on shares.
+\citet{hadavi2015} made such shares searchable by partitioning the domain of the random
+coefficients, so that equal values need not produce equal shares while the owner
+can still locate the partition of a value. \citet{rahmani2022} introduced two new attacks on existing SSDO schemes
+and proposed a scheme that first maps each value to a wider integer through a
+secret mapping and a range-expansion technique, preserving the homomorphism of
+the shares. \citet{rahmani2023srsose} observed that most SSDO schemes leak the
+order of the secret values and proposed SRSOSE, which generates searchable seed
+shares through a nondeterministic order-shuffling encryption and random residual
+shares from the seed and the secret.
+
+A distinct step was taken by \citet{rahmani2023a}, who argued that encryption-
+and secret-sharing-based outsourcing protect the confidentiality of sensitive
+attributes but not their secrecy, since ciphertexts and shares attract the
+attention of interceptors. Their scheme embeds one or more secret attributes into
+cover attributes of the same relation, constructing share and index columns that
+appear to belong only to the cover attributes, and supports range queries through
+an order-preserving index.
+
+Taken together, these studies show a steady progression from protecting values
+against curious servers towards hiding their order and, most recently, their
+existence. Two limitations remain. Schemes with secret parameters shared across
+rows inherit the weaknesses discussed below, while schemes with per-row
+randomness pay with several extra share columns per attribute and produce
+uniformly random columns that are easy to single out. The secrecy of
+\citet{rahmani2023a} depends on a cover attribute and an order-preserving index,
+and, as far as we could determine, it is not evaluated against an attacker who
+actively searches for the hidden attribute.
+
+\subsection{Attacks on Outsourced and Encrypted Databases}\label{sec:lr-attacks}
+
+A parallel line of work has repeatedly broken the schemes above, revealing which
+design choices are fatal. \citet{dautrich2012} examined three Shamir-based
+outsourcing schemes that claimed to remain secure even when $k$ or more servers
+collude, provided that the prime and the evaluation points stay secret. Their
+attack requires only $k+2$ known secrets and the ability to align shares across
+servers, which sorted shares or observed range queries provide, and it recovers
+a 256-bit prime for $k \le 13$ or an 8192-bit prime for $k \le 8$, together with
+every secret, in under 500 seconds. The authors' own mitigation, giving each
+secret its own evaluation points through a keyed hash, removes additive
+homomorphism and with it server-side aggregation, leading them to conclude that
+such schemes are not simultaneously secure and practical. \citet{ghasemi2019}
+showed that even a single server, without collusion, can recover its secret
+point from the randomized shares of \citet{hadavi2015}: after sorting a share
+column, most differences between neighbours are multiples of the secret point,
+which therefore appears as the most frequent pairwise greatest common divisor.
+The
+proposed fix, adding fake records tagged with Paillier encryptions (10\% sufficed in
+their experiments), was later shown to be flawed by \citet{rahmani2022}.
+
+Encrypted databases have fared no better. \citet{cao2021} presented a
+ciphertext-only co-prime attack on SDB, in which the attacker has no known
+plaintexts, no auxiliary data and no ability to issue queries. Exploiting the
+facts that zero cannot be encrypted, that addition ciphertexts are deterministic,
+that key updates can be reversed and that comparison decrypts the compared
+items, it recovered 84.9--99.9\% of plaintexts in columns used for addition and
+comparison and 100\% in columns used for sum, equi-join and group-by on the
+Credit, TPC-C and TPC-H benchmarks. Preventing the attack on comparison was left
+open. \citet{shi2024} then gave a lattice-based attack of much lower cost and
+showed that the countermeasures of \citet{cao2021} either break sum, equi-join
+and group-by or remain vulnerable. \citet{naveed2015} attacked deterministic and
+order-preserving columns in CryptDB-style systems using only the encrypted column
+and public auxiliary data. On real patient records from the 2009 HCUP National Inpatient Sample, their
+optimization attack on deterministic columns recovered the mortality-risk and
+patient-death attributes of every patient in at least 99\% of the 200 largest
+hospitals, and their sorting attack recovers every cell of an order-preserving
+column that contains every possible value of its attribute.
+% Source note: the figures in this paragraph were checked against Naveed's
+% doctoral thesis chapter that reports this work, not against the CCS paper
+% itself; confirm them in the CCS version.
+Before decrypting, their attack runs a \emph{Column Finder} that identifies the
+encrypted column holding a target attribute by matching its number of distinct
+values against the auxiliary data, and returns all candidates when several columns
+fit.
+\citet{cao2023fhope} then showed that frequency-hiding order-preserving encryption
+does not hide frequency: three ciphertext-only attacks recovered over 90\% of the
+hidden plaintext frequency on three real-world datasets, exploiting the
+non-uniform ciphertext distribution and the order in which ciphertexts were
+inserted.
+
+These studies establish three lessons that guide the present work: secret
+parameters shared by all rows fall to a few known values, any preserved order or
+repetition becomes a lever for inference, and leakage during query processing is
+as dangerous as leakage at rest. In every case, however, the attacker's goal is
+to recover values, and locating the sensitive column is treated as an easy
+preliminary step rather than as a property that a defence could deny.
+
+\subsection{Splitting and Fragmentation}\label{sec:lr-split}
+
+Splitting protects data by ensuring that no single location holds enough to
+reveal it. \citet{aggarwal2005} split a relation across two servers that are
+assumed never to communicate, protecting sensitive attributes through vertical
+fragmentation, encryption or XOR-splitting. \citet{ciriani2010} expressed privacy
+requirements as confidentiality constraints and satisfied them by combining
+fragmentation with the encryption of selected attributes, so that sensitive
+associations are not visible within any single fragment.
+\citet{domingo2019} surveyed splitting, encryption and anonymization methods for
+outsourced data, comparing their guarantees, products and open challenges.
+\citet{zhao2023odes} shares each value additively among several servers that are
+assumed not to collude and gives every server an order index, so that the order
+of the values is revealed to each server and only the confidentiality of the
+values themselves rests on non-collusion (a preprint).
+\citet{jurkovic2023multicloud} combine fragmentation with the selective use of
+encryption and hashing: for each column they choose a method that still lets the
+database process the queries and fragment only the columns for which none applies,
+which on TPC-H reduces the number of clouds needed from 61 to 13.
+
+These works show that separating the pieces of a record can protect it without
+heavy cryptography, an idea that the present study retains. Their guarantee,
+however, holds only while the pieces stay in separate, non-colluding locations.
+As \citet{dautrich2012} demonstrated for secret sharing, an attacker who obtains
+all the pieces recovers the data, and the encrypted fragments that remain are
+visibly encrypted.
+
+\subsection{Query-Aware and Format-Preserving Encryption}\label{sec:lr-qe}
+
+Query-aware encryption trades some leakage for the ability to query encrypted
+data. \citet{popa2011cryptdb} built CryptDB, which wraps each value in onions of
+layers, with random encryption on the outside and deterministic, join and
+order-preserving encryption underneath, plus separate onions for homomorphic
+addition and keyword search. Layers are removed only when a query requires them,
+and table and column names are anonymized. The authors note that CryptDB does
+not hide access patterns, and once its deterministic and order-preserving layers
+are exposed, the inference attacks of \citet{naveed2015} apply.
+\citet{bellare2009fpe} gave a general treatment of format-preserving
+encryption, which maps a plaintext to a ciphertext of the same format through a
+rank-then-encipher approach based on unbalanced Feistel networks, with tweaks and
+cycle-walking, and defined a hierarchy of security notions for it.
+
+These systems make encrypted data usable, and format preservation in particular
+makes ciphertexts fit existing schemas. Anonymized names, however, do not hide
+that the values are ciphertexts. Format-preserving encryption keeps the format of
+the data but not its real distribution, it is deterministic so that equal values
+repeat, and it pursues no goal of plausible output under a wrong key.
+
+\subsection{Honey and Deniable Encryption}\label{sec:lr-honey}
+
+Honey encryption addresses the verifiability of guessed keys.
+\citet{juels2014honey} introduced it to protect data under low-entropy keys such
+as passwords: decryption under a wrong key returns a plausible but false
+\emph{honey message}, so that trying every key does not reveal the right one. The
+core tool is a distribution-transforming encoder that maps messages to
+near-uniform seeds according to the message distribution, with concrete schemes
+for RSA secret keys, credit-card numbers and PINs. The authors state its limits
+explicitly: security fails when the attacker has side information about the
+message, when correlated messages are encrypted under one key, and when the
+message distribution is poorly modeled. \citet{jaeger2016} strengthened the goal
+from message recovery to target-distribution semantic security.
+\citet{li2021honey} gave a simple construction with unconditional semantic
+security in the standard model and showed that one key can encrypt $t$ messages
+with a security loss linear in $t$, but only for independently sampled messages.
+\citet{su2026} achieved optimal message recovery, near-optimal key recovery and
+semantic security for any finite joint distribution of message and key, while
+noting that their analysis covers a single ciphertext and that known plaintexts
+and key reuse require separate treatment. Their guarantees are
+information-theoretic, and they caution that replacing the randomness with a
+pseudorandom generator changes the model, and that publishing a seed together
+with the index of the first successful trial also reveals the earlier failed
+trials, which may rule out otherwise compatible inputs. Both cautions apply
+directly to a seed-keyed design such as ours.
+\citet{yin2017honey} implemented honey encryption for Chinese identification
+numbers, mobile phone numbers and debit-card passwords, whose message spaces are
+uniformly distributed, with a distribution-transforming encoder, discussed
+non-uniform message spaces, and proposed an enhancement to reduce its overhead.
+
+The idea has been carried into password vaults and deniable encryption.
+\citet{hou2025vaultguard} analysed the three kinds of weakness that existing
+distinguishing attacks on honey vaults exploit and proposed VaultGuard, measuring
+security by the average rank, the average fraction of online verifications that
+the attacker needs to single out the real vault among the decoys, for which 0.5
+is ideal; VaultGuard forces 1.10--3.98 times more online verifications than
+prior schemes, while the use of personal information by the attacker is left to
+future work. \citet{ahmad2023falsebottom} built false-bottom encryption from
+secret sharing, in which different keys open different plaintexts from the same
+ciphertext and messages can be added, edited or deleted.
+
+These studies provide the principle that the present work extends: an attacker
+who cannot tell a right key from a wrong one gains little from guessing. They also
+reveal a clear boundary. The results we reviewed protect a single message, a set
+of independent messages or a password vault, and to our knowledge none addresses
+a relational table, in which many correlated rows share one key, the attacker may
+know some of them and the data must remain queryable.
+
+\subsection{Deception and Information Hiding in Databases}\label{sec:lr-deception}
+
+Deception techniques make stored data look ordinary or deliberately fake.
+\citet{prabhaker2024honeytokens} proposed a framework that generates honeytokens,
+realistic fake records for multi-table relational databases, using a
+hierarchical modeling algorithm that preserves parent--child relationships
+between tables, and raises an alert when they are accessed. Their realism is
+assessed through human evaluation and correlation and principal-component plots,
+and a comprehensive adversarial analysis with simulated attackers is left to future
+work. \citet{hamer2006stego} used
+relational tables as a carrier for steganography, developing embedding techniques under
+which the mean, minimum, maximum, standard deviation and cluster structure of the
+table do not change, together with chi-squared steganalysis of database tables.
+% Source note: checked against the abstract and table of contents of the
+% dissertation (NDSU, 2006) only; the chapters were not available, so the
+% embedding mechanism (least or most significant bits) is deliberately not stated.
+\citet{zeng2026rdh} embed a reversible message in numerical attributes by ordering
+the tuples and modifying extreme values, for copyright protection and tracing;
+their aim is an additional message with low distortion, not hiding the stored
+attributes.
+
+These studies demonstrate that relational data can be made to look ordinary to a
+human or statistical observer, and the present study adopts the same aim.
+Honeytokens, however, detect breaches without protecting the real values, and
+database steganography hides an additional message rather than the sensitive
+attributes that the table already stores. We found no evaluation of either against
+automated attacker-side detectors.
+
+\subsection{Gap Analysis and Positioning of This Work}\label{sec:lr-gap}
+
+The reviewed literature reveals six persistent gaps (Table~\ref{tab:gaps}):
+\begin{enumerate}
+  \item Column location undefended: attacks locate the target column before
+        decrypting it, anonymized names do not hide that values are ciphertexts,
+        and the one scheme aiming at secrecy does not, as far as we could determine,
+        evaluate an attacker who searches for the hidden attribute
+        \citep{naveed2015,popa2011cryptdb,rahmani2023a}.
+  \item Stealth not measured: cover attributes, steganography, honeytokens and
+        format preservation each provide some disguise, but we found none
+        evaluated against automated detectors with a chance baseline
+        \citep{rahmani2023a,hamer2006stego,prabhaker2024honeytokens,bellare2009fpe}.
+  \item Honey security confined to messages: plausibility under a wrong key is
+        established for single messages, independent messages and vaults, but to
+        our knowledge not for correlated rows under one key
+        \citep{juels2014honey,li2021honey,su2026,hou2025vaultguard}.
+  \item Per-row keying conflicts with aggregation: secrets shared by all rows
+        fall to a few known values, per-secret keying removes server-side sums,
+        and SDB's per-row keys were broken without known values
+        \citep{dautrich2012,cao2021,shi2024}.
+  \item Query support leaks: sorted shares, deterministic and order-preserving
+        columns and intermediate query results all leak, with no per-column
+        choice of allowed queries and stated leakage
+        \citep{ghasemi2019,naveed2015,popa2011cryptdb,cao2021}.
+  \item Security argued case by case: schemes and their fixes are repeatedly
+        broken, and splitting relies on locations that never collude
+        \citep{dautrich2012,ghasemi2019,rahmani2022,shi2024,aggarwal2005,ciriani2010,zhao2023odes}.
+\end{enumerate}
+
+\medskip
+By replacing each sensitive attribute with seed- and row-keyed, ordinary-looking
+columns whose reconstruction under a wrong seed is plausible, and by measuring
+stealth, breach resilience and unverifiability against attacks drawn from the
+literature, this work directly addresses these gaps.
+
+\begin{table}[tbp]
+\caption{Literature gaps and how this work addresses them.}
+\label{tab:gaps}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}
+                              >{\raggedright\arraybackslash}p{2.6cm}
+                              >{\raggedright\arraybackslash}X
+                              >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Gap} & \textbf{Representative references} & \textbf{Limitation} & \textbf{This work} \\
+\midrule
+Column location undefended & \citep{naveed2015,popa2011cryptdb,rahmani2023a} & Protected columns easy to find & Ordinary-looking, context-aware share columns \\
+Stealth not measured & \citep{rahmani2023a,hamer2006stego,prabhaker2024honeytokens} & No detector-based evaluation & Detection game with chance baseline \\
+Honey confined to messages & \citep{juels2014honey,li2021honey,su2026} & No correlated rows under one key & Fitted encoders for table columns, limits under known rows \\
+Per-row keying vs.\ aggregation & \citep{dautrich2012,cao2021,shi2024} & Shared secrets or lost sums & PRF masks per row; telescoping sum family \\
+Query support leaks & \citep{ghasemi2019,naveed2015,cao2021} & Order, repetition, query transcripts & Per-column families with stated leakage \\
+Security argued case by case & \citep{dautrich2012,ghasemi2019,rahmani2022} & Schemes and fixes later broken & Attack-based evaluation with literature attacks \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Threat Model and Problem Statement}\label{sec:model}
+\paragraph{Setting.}
+The owner holds a relation $R$ of $n$ rows with ordinary attributes $O$ and sensitive attributes $S$.
+Splitting replaces every attribute of $S$ by stored share columns, keeps $O$, adds a stored row identifier and
+optionally $K$ cover columns chosen by the administrator. The owner keeps three secrets outside the database: a
+\emph{honey seed} $\sigma$, an \emph{auxiliary key} $\kappa$ used by the equality and sum families, and for each sensitive
+attribute a \emph{value table} $T$ that maps values to intervals of the seed space (Section~\ref{sec:design}).
+
+\paragraph{Adversary.}
+The adversary obtains the entire stored relation (a stolen copy, a backup, an administrator account). It has public
+auxiliary data from the same domain about other entities (in our evaluation: a different half of the customers). It may know the true
+values of $k$ rows, and it may guess $\sigma$ and $\kappa$ offline. It does not hold $\sigma$, $\kappa$ or $T$.
+Observed queries, two snapshots of the database, a compromised client and side channels are out of scope and are stated as limits in
+Section~\ref{sec:analysis}.
+
+\paragraph{Properties.}
+\emph{Unreadable}: without $\sigma$, $\kappa$ and $T$ the stored relation reveals about a sensitive attribute no more than the
+auxiliary data and the ordinary columns already reveal.
+\emph{Unremarkable}: given the stored relation, a detector cannot pick the share columns of a sensitive attribute better than
+chance among the columns that look like shares. We measure this as a detection game: the detector ranks columns, its success is the
+fraction of its top-ranked columns that are shares, and the baseline is the fraction expected by chance. Ordinary columns remain
+separable from the group of share-like columns (Section~\ref{sec:eval}), so the claim is made within that group; we do not claim that a detector that also sees the ordinary columns cannot tell which columns are share-like.
+\emph{Unverifiable}: a guessed seed cannot be confirmed from the stored relation alone, because decoding needs the secret table $T$ (for a single attribute, or for attributes that are independent of each other; Section~\ref{sec:eval} shows where this fails) and the relation decoded with a wrong
+seed is plausible (honey behaviour). We measure it as a distinguishing game between the relation decoded with the true seed and
+with wrong seeds, using only stored columns and public auxiliary data.
+
+\paragraph{Contribution.}
+\ours{} makes two things hard for an attacker who holds a copy of the database.
+First, \emph{stealth}: the stored share columns are, under the security of the PRF, indistinguishable from the cover columns that the administrator adds (Proposition~\ref{prop:stealth}), so inside the group of share-like columns the attacker cannot say which columns carry a secret.
+Second, \emph{key unverifiability}: a guessed seed $\sigma$ cannot be confirmed from the stored columns of a single attribute, because decoding needs a secret value table $T$ held with the seed, the table lists each group's values in a random order, and a wrong seed decodes to values that follow the data distribution. The table therefore acts as a second key. The protection does not extend to two secret attributes that depend on each other, unless the encoder conditions one on the other (Section~\ref{sec:eval}).
+We state precisely, for four attacker classes (Table~\ref{tab:matrix}), which of these properties hold and which numbers support them.
+Honey behaviour matters only for attackers who hold the table, and for them it is measured (Table~\ref{tab:matrix}, third row).
+
+\section{The \ours{} Construction}\label{sec:design}
+\paragraph{Spread family (honey behaviour).}
+An encoder (below) maps a value $v$ to a value $s$ of the seed space $\mathbb{Z}_M$, $M=2^{33}$. The value $s$ is cut into three chunks of
+$11$ bits, and chunk $j$ of row $i$ is stored as $c_{ij}=s_{ij}+k_{ij} \bmod 2^{11}$, where $k_{ij}=\mathrm{PRF}_\sigma(\text{attribute},j,\text{row id})$.
+Reconstruction subtracts the masks, joins the chunks and decodes. A wrong seed produces another uniform $s$, which decodes through the same
+table to a value of the same attribute. Each stored column has at most $2^{11}$ distinct values.
+
+\paragraph{Encoders.}
+The encoder gives each value an interval of $\mathbb{Z}_M$. For a group of $n$ rows we draw $n$ independent uniform points of $\mathbb{Z}_M$, sort them, hand the
+smallest $n_1$ to the first value, the next $n_2$ to the second value, and so on, and place the interval boundaries in the gaps (\emph{exact-rank assignment}).
+The multiset of true seed-space values is then an independent uniform sample, so the distribution of a wrong seed's $s$ cannot be told from it without the table.
+The table lists the values of a group in a secret random order, so the position of an interval in $\mathbb{Z}_M$ does not follow the order of the values; an attacker who fits its own table from auxiliary data cannot use the value order.
+A \emph{conditional} encoder builds one table per group of a conditioning key (Quantity given StockCode; Price given StockCode and Quantity; Customer ID given Country
+and invoice size), falling back to coarser keys when a group has fewer than five rows; under a wrong seed the decoding follows the same chain, so decoded Price
+depends on decoded Quantity as in the data. We choose per attribute: the plain encoder where the plaintext does not predict the attribute, the conditional encoder where
+structure matters.
+
+\paragraph{Context keys.}
+An attribute that is constant within a plaintext context (Customer ID within an invoice) uses masks and encoder draws keyed by the context, so that a wrong seed decodes
+consistently within a context. Such attributes need context covers on the same context.
+
+\paragraph{Equality and sum families.}
+The equality family stores a tag $\mathrm{PRF}_\kappa(\text{attribute},\text{value code},b)$ with $b$ one of four buckets per value, which smooths frequencies while still letting the server match equal values, plus two
+shares of the value. The sum family stores two $64$-bit shares with masks that telescope over row identifiers, $k_i=G(i+1)-G(i)$, so the server's sum over a contiguous range of row identifiers is masked by $G(\mathit{hi})-G(\mathit{lo})$, which the client recomputes with two PRF
+calls. Because the stored columns of these two families let anyone test a guessed key (Section~\ref{sec:eval}), they are keyed by $\kappa$, independent of $\sigma$.
+They have no honey behaviour, and $\kappa$ must have high entropy.
+
+\paragraph{Cover columns.}
+Spreading a secret over three $11$-bit columns leaves each stored column with at most $2048$ distinct values instead of one per row, and the administrator adds $K$ \emph{cover columns} drawn uniformly over the same values (row covers),
+columns constant within invoices (context covers), and covers matching the width of wide shares. Covers cost storage and must look plausible as columns of the table. Stored share and cover columns receive names from a public pool of ordinary-looking names, drawn from operating-system entropy that is never stored and is independent of $\sigma$ and $\kappa$ (a small or default random seed lets an attacker enumerate the draw and recover the column assignment, the exact-rank points and the value order; we tested this and the default now uses fresh entropy); the assignment is recorded only in the administrator's record.
+
+\section{Leakage Analysis}\label{sec:analysis}
+Observed queries, two snapshots, a compromised client and side channels are outside the evaluated model. Two properties are proved under the security of the PRF (Propositions~\ref{prop:stealth} and~\ref{prop:honey}); the rest, stealth against detectors and honey behaviour, is evaluated against the attackers listed in Section~\ref{sec:eval}, and confidentiality relies on the PRF and on the secrecy of $\sigma$, $\kappa$ and $T$.
+
+\paragraph{Provable parts.}
+\begin{proposition}\label{prop:stealth}
+Let $F$ be a PRF with key $\sigma$, let $\mathit{rid}_1,\dots,\mathit{rid}_n$ be the distinct stored row identifiers and let $s_1,\dots,s_n\in\mathbb{Z}_{2^{3w}}$ be seed-space values chosen independently of $\sigma$.
+The stored share column $j$ of an attribute is $c_{ij}=\lfloor s_i/2^{wj}\rfloor \bmod 2^{w} + F_\sigma(a,j,\mathit{rid}_i)\bmod 2^{w}$.
+Any distinguisher given the columns $(c_{ij})_{i\le n,\,j\le q}$ of all spread attributes (and the public row identifiers) cannot tell them from $nq$ independent uniform values of $\mathbb{Z}_{2^{w}}$ with advantage better than $\mathrm{Adv}^{\mathrm{PRF}}_F$ of a distinguisher running in the same time (with $nq$ oracle queries).
+\end{proposition}
+\emph{Proof sketch.} Replace $F_\sigma$ by a uniformly random function; the loss is the PRF advantage. The inputs $(a,j,\mathit{rid}_i)$ are pairwise distinct, so the masks are $nq$ independent uniform values; adding an independent uniform value modulo $2^w$ to any fixed (here: $\sigma$-independent) chunk gives an independent uniform value (one-time pad). Hence the stored columns are exactly uniform and independent in the hybrid world, which is the distribution of a row-level cover. For a context-keyed attribute the mask input is the context identifier instead of $\mathit{rid}_i$ and the chunk is constant within a context, so the same argument shows that the columns are indistinguishable from independent uniform values that are constant within each context, i.e.\ from the context covers of the design.
+
+\emph{What it covers and what it does not.} It explains why every detector that reads only the values of the share columns (entropy, distance from uniform, serial dependence, compressibility, distinct count up to $2^w$) sits at the permutation null. It does not cover the number and widths of the columns, the existence of covers with matching properties, or anything that uses other columns of the relation (ordinary columns remain separable from the group of share-like columns).
+
+\begin{proposition}\label{prop:honey}
+Fix a group of $n$ rows with $m$ distinct values and counts $n_1,\dots,n_m$ (the table is fitted to the group). Draw $n$ independent uniform points of $\mathbb{Z}_M$, sort them, give the $n_k$ smallest unassigned points to the value of rank $k$ in a secret order (a uniformly random permutation of the values), and attribute the points of a value block to the rows holding that value in uniformly random order.
+Then the multiset $\{s_i\}$ of the $n$ true seed-space values of the group has the same distribution as a multiset of $n$ independent uniform points of $\mathbb{Z}_M$, whatever the counts and the order.
+Under a wrong seed (and PRF security) the unmasked values $s'_i$ are independent uniform too.
+Consequently any statistic that depends only on the multiset of seed-space values of a group (Kolmogorov distance from uniform, empirical-distribution tests) has the same distribution for the true seed and for a wrong seed.
+\end{proposition}
+\emph{Proof sketch.} Sorting and re-labelling a sample do not change the multiset; the assignment of points to values and rows is a function of the sorted sample, the counts and independent randomness, so it is a bijection on the sample and leaves its law unchanged. The statement about wrong seeds follows from Proposition~\ref{prop:stealth} applied to $\sigma'\neq\sigma$: the unmasked chunks are chunk plus a uniform mask difference.
+
+\emph{Limits.} The proposition says nothing about joint structure: two rows with the same value in the same group get points in the same interval of the table, so their seed-space values are close (the pair cue: $84\%$ of true equal-value pairs within one attacker interval width against $17\%$ for wrong seeds); and with the table the joint structure of decoded values separates true from wrong seeds (attacker matrix, row~3). Without the table, the dependence between two secret attributes survives in the joint distribution of their seed-space values: the proposition covers one attribute at a time, and Section~\ref{sec:eval} measures what a test of independence on a pair of attributes reveals. The proof needs the random value order: with a sorted order the position of a value's interval follows the value order and the correlation between Quantity and Price shows in seed space (AUC $0.66$).
+
+\paragraph{Spread family.}
+(i) The stored relation shows which columns are share-like (Section~\ref{sec:eval}). (ii) Under a wrong seed the conditional encoder decodes values that the conditioning columns already predict:
+$71$--$82\%$ of prices are decoded correctly, against $5\%$ for the plain encoder, while an attacker who knows the stock code and has auxiliary data already predicts $87.7\%$ of prices
+and $40.6\%$ of quantities; the conditional encoder therefore exposes nothing beyond plaintext inference but does expose it.
+(iii) The secrecy of $T$ carries weight: with the true table, whole-relation structure separates true from wrong decodes (one country per customer AUC $0.92$, invoices per customer $0.98$, one customer per invoice $1.00$); an attacker who fits its own table from auxiliary data stays at the null.
+(iv) Known rows: with the true table, the probability that a wrong seed passes one known row has median $1.6\times10^{-4}$ and falls to about $10^{-8}$ for two rows and $10^{-11}$ for three, so at $30$ bits of seed entropy about $16$ other seeds survive two known rows and fewer than one survives three;
+an empirical check on six rows agreed within sampling noise for five and was about $1.5\times$ higher for one, and a re-run of that row traced the excess to the Customer ID step ($2.5$ standard deviations) without a systematic bias in the other steps. An attacker without the table that fits its own from auxiliary data gets far less: over $20$ random customer splits, with five known rows and a tolerance of $0.10$ of the seed space it keeps the true seed with probability $0.021$ (standard deviation $0.009$) under the random value order ($0.66$ under a sorted order) and leaves about $10^{7}$ plausible seeds at $30$ bits in both cases. Two known rows with equal Quantity in the same group fall within one interval of the attacker's table for $83.5\%$ of true pairs against a false-accept rate of $0.17$ (same $20$ splits), an order-independent cue of about $0.8$ decimal digits per pair. This is one attacker rule, not a bound.
+(v) Remaining dependence: on Retail, with the random value order, the table-free tests of seed-space uniformity (AUC $0.51$, $0.55$, $0.47$ for Quantity, Price, Customer ID) and of the Quantity--Price correlation ($0.47$) are at the null; with a sorted order the correlation test gave $0.66$ and the price-per-stock-code test with the attacker's table $0.74$ on a fresh seed base. Under the random order the attacker's own table cannot decode even the true seed, so the tests that use it check only the rule ``fit a table from auxiliary data'' (price constancy within a stock code: $0.56$, permutation $95$th percentile near $0.60$). These tests concern single attributes and the pair Quantity--Price, which the encoder conditions on each other; for pairs of secrets that it does not condition, the test of independence in Section~\ref{sec:eval} separates the true seed from wrong seeds.
+(vi) Dynamic data: with the table fixed, rows with a value missing from the table of their group cannot be inserted ($31\%$, $34\%$ and $46\%$ of the new rows after $5\%$, $10\%$ and $25\%$ new invoices), and under the random order the seed-space values of Price drift out of the wrong-seed distribution after $10\%$ new rows and those of Quantity after $25\%$ ($5\%$ under a sorted order; $20$ repetitions with the random order), so the table must be refitted after small insert fractions. Updates, deletes, inserts into existing invoices and two-snapshot attackers are not covered.
+\begin{table}[tbp]
+\caption{Attacker matrix for the spread family (random value order, conditional encoder, 18 row covers, 3 context covers). Within-group stealth refers to shares versus covers.}
+\label{tab:matrix}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Attacker holds} & \textbf{Within-group stealth} & \textbf{Can it verify a guessed $\sigma$?} & \textbf{Known rows} \\
+\midrule
+Snapshot only & AUC $0.505/0.487$ (LR/GB), null $0.45$--$0.56$; Column Finder at class chance on the share columns & No: decoding needs $T$ & Not applicable (no table, no decode) \\
+Snapshot + auxiliary data, no table & as above & Single-attribute and adjacent-row tests at the null: uniformity $0.47$--$0.55$, Quantity--Price correlation $0.47$, adjacent cues $0.45$--$0.57$ (null p95 $\approx 0.60$); for two dependent secrets that are not conditioned on each other: yes, by a test of independence (Table~\ref{tab:joint}), given the column assignment & $5$ known rows: true seed kept with probability $0.02$, about $10^{7}$ seeds left at $30$ bits; equal-value pairs: $84\%$ vs $17\%$ false accept \\
+Snapshot + leaked table $T$ & as above & Yes, by structure: one country per customer AUC $0.92$, invoices per customer $0.98$, one customer per invoice $1.00$; marginals $0.61$ & $\log_{10}$ false accept $-3.8$, $-7.8$, $-11.1$ for $1$, $2$, $3$ rows: about $16$ seeds left after two rows, fewer than one after three \\
+Snapshot + $\sigma$ guesses only (no $T$, no rows, no aux) & as above & No (column names, tag and sum columns checked: at the null) & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Equality family.}
+The tag reveals which rows hold equal values and the per-value bucket counts (stated leakage). Its frequency profile is a deterministic function of the plaintext profile and the public bucket count $b$, so a column finder with auxiliary data that knows $b$ identifies the tag column ($5$ of $5$ runs with $b=4$, on both Online Retail~II and TPC-H). A simpler finder that ignored $b$ was at chance on Retail only because a cover column with a similar distinct count lay nearer; we withdraw that result. We therefore treat the tag column as identifiable; the stealth claim covers the share columns, not the tag. The tag confirms a guessed $\kappa$ ($1.0$ against about $10^{-4}$ for wrong keys), so $\kappa$ must be high-entropy.
+\paragraph{Sum family.}
+Exact range sums are preserved. A wrong key decodes the shares outside the plausible range in every row, so the family has no honey behaviour and $\kappa$ is verifiable. An encoder placed before the masks cannot give exact sums (a two-value counterexample, and a $17\%$ error on a range of $149{,}000$ rows),
+and per-piece sums with the piece tag stored reveal $2.97$ bits per row, cost one byte per row and $149{,}000$ client PRF calls per range, and still verify the key. Exact sums need a modulus above the largest range sum ($45$ bits here), while plausible values need a modulus near the value range.
+
+\section{Evaluation}\label{sec:eval}
+\paragraph{Data and setup.}
+UCI Online Retail II after cleaning (no customer identifier, cancelled invoices, non-positive quantity or price): $805{,}549$ invoice lines, $5{,}878$ customers, $36{,}969$ invoices.
+Quantity, Price and Customer ID are spread (Customer ID keyed by invoice), StockCode is in the equality family and the amount (quantity times price, in thousandths) in the sum family.
+We add $18$ row covers, $3$ context covers and $2+2$ wide covers. Each repetition uses a fresh seed, fresh covers and a fresh split; unless stated we use $40$ repetitions,
+and detector accuracy is compared with a label-permutation null that reruns the whole pipeline on permuted labels. The encoder configuration was tuned on one seed base (with a first check on a second base before the final conditional levels were added), then frozen and evaluated on two further bases, one with a sorted and one with a random value order; the figures below use the random order unless stated.
+\paragraph{Stealth within the group of share-like columns.}
+Seven column features (entropy, distinct count, distance from uniform, lag-1 autocorrelation, compressibility, constancy within an invoice, mutual information with other columns) alone and in logistic regression and gradient boosting trained on other repetitions separate row shares from row covers with AUC $0.505$ for regression (permutation $5$--$95\%$ range $0.45$--$0.54$) and $0.487$ for boosting ($0.44$--$0.56$), and context shares from context covers with $0.42$ and $0.46$ (null ranges $0.37$--$0.58$ and $0.41$--$0.61$), all inside the null; wide $33$-bit shares from covers inside the null. No single feature exceeds $0.54$ (the lag-1 value $0.54$ is not supported by a test on the raw stored values, which shows no serial dependence in the shares). The direct test of the stored values (done with a sorted value order; the stored columns are uniform and row-keyed either way) shows no serial dependence in shares ($z$-scores of lag-1 with mean $0.02$ and standard deviation $0.93$, as for covers). A column finder with auxiliary data \citep{naveed2015} found $100\%$ of the sensitive attributes in plain storage. On the final design ($20$ repetitions, random value order) it identifies the context-keyed Customer ID shares with certainty when no covers are added, because they are the only invoice-constant columns; with $9$, $18$ and $36$ covers (a third of them invoice-constant) its best guess among shares and covers is a share of the right attribute for $0.27$, $0.25$ and $0.02$ of the attribute trials (class-blind chance $0.17$, $0.11$, $0.07$). The guesses concentrate on invoice-constant columns, where the Customer ID hit rate ($0.50$, $0.40$, $0.05$) matches the chance within that class ($0.50$, $0.33$, $0.20$), and Price shares are never chosen ($60$ trials per setting, wide intervals). A finder that knows the public bucket count of the equality tag does pick the tag column (equality family, Section~\ref{sec:analysis}).
+Ordinary columns remain separable from the group, so the best case for the attacker is chance within the group.
+\paragraph{Honey behaviour.}
+On Retail, distinguishers using only stored columns and auxiliary data (marginal distributions, top-frequency customers, one customer per invoice, one country per customer, one price per stock code, invoices per customer, seed-space uniformity, Spearman correlation of Quantity and Price, adjacent-row cues) have
+AUC of at most $0.57$ under the random value order, with the attacker's own table or table-free (permutation $95$th percentile near $0.60$); the Quantity--Price correlation test, $0.66$ under a sorted order, is at $0.47$. With the true table the structural tests separate true and wrong seeds (AUC up to $1.0$). The tests of pairs of secrets on the other datasets are reported under joint structure above.
+\paragraph{Seed verification.}
+A guessed seed can be confirmed from the stored tag column (equality family) or the stored sum columns of the same seed with certainty, without known rows (tag: $1.0$ against $10^{-4}$; sum: $1.0$ against $0$). With a separate key $\kappa$ for these two families the check using $\sigma$ falls to the null ($1.3\times10^{-4}$ against $1.0\times10^{-4}$ for wrong seeds). The names of the stored share columns were first drawn by a PRF keyed with $\sigma$ and also confirmed a guessed $\sigma$ without known rows (true seed: all $11$ names matched; $1{,}000$ wrong seeds: $4\%$); they are now drawn from fresh entropy independent of $\sigma$ and $\kappa$ (true seed: $0$ of $11$; wrong seeds: $4\%$; enumerating $2^{16}$ small random seeds recovered the assignment in $5$ of $5$ test-mode runs and in $0$ of $5$ runs with fresh entropy).
+\paragraph{Literature attacks and cost.}
+The collusion and sorted-share attacks on Shamir-based outsourcing \citep{dautrich2012,ghasemi2019} and the ciphertext-only attacks on SDB \citep{cao2021,shi2024} need structure that \ours{} does not have (several servers, evaluation points shared across rows, stored order by value, SDB ciphertexts); this is an applicability argument, not a security result.
+Storage per row is $62$ bytes for the split attributes without covers ($2.21\times$ the $28$ bytes they replace) and $136$ bytes with all covers ($4.86\times$); client tables take $0.3$--$4$ MB per attribute, the Price table being in effect a catalogue of stock code and quantity;
+splitting takes $0.5$ s and reconstruction $0.1$ s per $100{,}000$ rows (indicative); a sum over $100{,}000$ rows takes $0.11$ ms at the server against $0.01$ ms on plaintext, and an equality scan $1.8$ ms against $0.65$ ms.
+
+\paragraph{Six further datasets.}
+We reran the battery on six further public datasets (Appendix~\ref{app:data}) without changing the design: TPC-H lineitem joined to orders and customers ($600{,}572$ rows; secrets \texttt{l\_quantity}, \texttt{l\_extendedprice} and the context-keyed \texttt{o\_custkey} per order); Diabetes 130-US Hospitals ($101{,}766$ rows; \texttt{num\_lab\_procedures}, \texttt{num\_medications}, \texttt{diag\_1} and the context-keyed \texttt{race} per patient, set to the patient's most frequent value because it varies within a patient in the raw file); Olist ($112{,}650$ order items; \texttt{price}, \texttt{freight\_value} and the customer per order); Instacart ($619{,}808$ order lines of $4{,}000$ users; position in the cart, product and the user per order); Rossmann ($1{,}017{,}209$ store-days; sales, customers and, per store, the competition distance); and Home Credit ($1{,}465{,}325$ bureau records of $263{,}491$ applicants; credit sum, debt and, per applicant, the income).
+The encoder for each attribute was chosen by a decision rule fixed before the last four datasets were run (a conditioning column is kept when it carries at least $0.10$ of the attribute's entropy as permutation-corrected mutual information on an auxiliary half; candidates are columns with at most $100$ distinct values and earlier secrets with a small domain); hyperparameters are those of Retail.
+The rule selected no conditioning on Diabetes, Rossmann and Home Credit and for TPC-H quantity and price (price given quantity scored $0.07$, below the threshold); it conditioned \texttt{o\_custkey} on \texttt{c\_nationkey} and \texttt{c\_mktsegment} on TPC-H, price on the product category on Olist, and the product on its department on Instacart.
+Stealth carries over: on six of the seven datasets both trained detectors (logistic regression and gradient boosting) stay inside their permutation nulls (Table~\ref{tab:datasets}); on TPC-H the gradient-boosting detector for row shares reaches $0.60$ against a $95$th percentile of $0.58$ (one-sided $p=0.03$ with $240$ permutations), which is not significant after correcting for the $28$ detector comparisons of the table (two detectors, two tasks, seven datasets), at which about one exceedance at the $5\%$ level is expected by chance. The tests of single attributes show no consistent cue: over $26$ Kolmogorov tests of seed-space uniformity (true seed against $10$ to $20$ wrong seeds, one value per context for context-keyed attributes) the largest AUC is $0.70$, and the smallest uncorrected $p$-value is $0.003$, which is not significant after a Bonferroni correction ($0.07$); with $20$ true and $200$ wrong seeds the standard error of an AUC is about $0.07$. A repetition on a fresh seed base of the one test that looked off in the first battery (Diabetes \texttt{diag\_1}, AUC $0.69$, two-sided) gave $0.55$ (two-sided), while another attribute of the same dataset reached $0.70$ in that repetition, which is what multiple testing produces.
+
+\begin{table}[tbp]
+\caption{Replication on seven datasets ($20$ repetitions with fresh seeds each, $18$ row covers and $3$ context covers; Retail in this common harness; the paragraphs above report the earlier Retail run with $40$ repetitions and in addition wide covers). Detector columns give the AUC of a logistic-regression (LR) and a gradient-boosting (GB) detector for shares against row covers, with the $5$--$95\%$ range of its label-permutation null in brackets, then context shares against context covers (LR / GB, inside the null in every case). The TPC-H gradient-boosting detector for row shares (0.60) lies above the 95th percentile of its null (0.58; one-sided $p=0.03$). KS: largest AUC over the Kolmogorov tests of seed-space uniformity, true against wrong seeds (two-sided: the larger of the AUC and one minus the AUC). FAR: median $\log_{10}$ false-accept probability of one known row for an attacker who holds the table. Seeds left: seeds surviving two known rows at $30$ bits of seed entropy, same attacker.}
+\label{tab:datasets}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r c c c c r r r@{}}
+\toprule
+\textbf{Dataset} & \textbf{Rows} & \textbf{LR (null)} & \textbf{GB (null)} & \textbf{Context} & \textbf{KS} & \textbf{FAR} & \textbf{Seeds left} & \textbf{B/row} \\
+\midrule
+Online Retail II & 805,549 & 0.54 (0.44--0.56) & 0.53 (0.41--0.56) & 0.42 / 0.45 & 0.65 & $-3.8$ & $24$ & 18 \\
+TPC-H & 600,572 & 0.46 (0.42--0.56) & 0.60 (0.42--0.58) & 0.43 / 0.49 & 0.56 & $-8.6$ & $5.7\cdot10^{-9}$ & 18 \\
+Diabetes 130-US & 101,766 & 0.51 (0.45--0.54) & 0.48 (0.43--0.56) & 0.44 / 0.56 & 0.69 & $-5.6$ & $4.6\cdot10^{-3}$ & 24 \\
+Olist & 112,650 & 0.52 (0.41--0.55) & 0.54 (0.44--0.58) & 0.52 / 0.58 & 0.60 & $-10.7$ & $5.5\cdot10^{-13}$ & 18 \\
+Instacart & 619,808 & 0.46 (0.41--0.58) & 0.50 (0.44--0.59) & 0.50 / 0.53 & 0.60 & $-7.3$ & $2.0\cdot10^{-6}$ & 18 \\
+Rossmann & 1,017,209 & 0.46 (0.43--0.56) & 0.50 (0.42--0.57) & 0.45 / 0.52 & 0.58 & $-9.8$ & $4.1\cdot10^{-11}$ & 18 \\
+Home Credit & 1,465,325 & 0.51 (0.40--0.56) & 0.50 (0.44--0.57) & 0.60 / 0.44 & 0.60 & $-6.6$ & $2.9\cdot10^{-5}$ & 18 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Two harnesses give two sets of figures for Retail: the $40$-repetition run of the paragraphs above (detector AUC $0.505$/$0.487$, about $16$ seeds left after two known rows, $0.5$ s per $100{,}000$ rows) and the common harness of Table~\ref{tab:datasets} ($20$ repetitions; $0.54$/$0.53$, $24$ seeds, $0.68$ s). Both lie inside the permutation null and agree in order of magnitude; they differ in the number of repetitions, in the rows drawn and in the machine load.
+
+An earlier run of the harness, whose files were not kept, counted the seed-space values of a context-keyed attribute once per row instead of once per context, which weights each context by its number of rows and made the Diabetes \texttt{race} column look distinguishable (AUC $0.83$); this was an error in the test, not in the design, and the per-context test used here gives $0.58$ and, on a fresh seed base, $0.47$.
+The known-row results of Table~\ref{tab:datasets} are stronger than on Retail where fewer values are repeated, but they assume the attacker holds the table, so they bound the oracle case only. The encoder was tuned on Retail only; the limit of $100$ distinct values for candidate conditioning columns was set on TPC-H and Diabetes and kept unchanged for the four datasets run afterwards, and no design parameter was changed after the last four datasets had been run.
+
+\paragraph{Joint structure between secret attributes.}
+Proposition~\ref{prop:honey} makes the seed-space values of one attribute uniform under every seed, but a relation has several secrets, and two secrets that depend on each other in the data leave a dependence in the joint distribution of their seed-space values: the true seed yields dependent values and a wrong seed yields independent ones. We test this with a chi-square test of independence on a $16\times16$ grid of the two seed-space values (true seed against $20$ wrong seeds per repetition; $225$ degrees of freedom under independence). The attacker needs the column assignment, which \ours{} keeps only in the administrator's record, so the test grants it; without it the attacker must also search over assignments of the stored columns, about $2^{30}$ ordered pairs of triples for two attributes among $33$ columns, which the very small $p$-values below survive.
+On all six datasets with a dependent pair of secrets the statistic of the true seed is far above that of wrong seeds, whose median is close to $225$ (Table~\ref{tab:joint}); the AUC is $1.00$ and the number of seeds that pass the test at $30$ bits of seed entropy is below one. The sign of a rank correlation does not show the cue (AUC of the signed Spearman coefficient between $0.40$ and $0.60$), because the random value order randomises the sign; the absolute value and the chi-square statistic do.
+On Retail the statistic of the true seed is at the null ($231$ against $223$), because the encoder conditions Price on the exact Quantity within a stock code, which makes the seed-space value of Price independent of that of Quantity. The decision rule cannot do this for high-cardinality pairs such as price and freight, where groups would fall below the minimum support. As a post hoc ablation (not part of the pre-registered rule) we conditioned the second secret on the first in quarter-octave buckets: this removes the cue on Diabetes ($258$ against $223$; $8\times10^{7}$ seeds left at $30$ bits) but not on TPC-H, Olist or Home Credit (last column of Table~\ref{tab:joint}). We therefore report this as a limit of the design: a guessed seed can be confirmed without the table whenever two strongly dependent secrets are stored and the attacker knows which columns belong together.
+
+\begin{table}[tbp]
+\caption{Joint structure of two secret attributes under a table-free attacker who knows the column assignment: median chi-square statistic of the $16\times16$ test of independence for the true seed and for $20$ wrong seeds (null: about $225$), AUC of the statistic, median number of seeds that pass the test at $30$ bits, and the same statistic when the second secret is conditioned on the first in quarter-octave buckets (post hoc).}
+\label{tab:joint}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X r c c r c@{}}
+\toprule
+\textbf{Dataset} & \textbf{Pair} & \textbf{Reps} & \textbf{True / wrong} & \textbf{AUC} & \textbf{Seeds left} & \textbf{Bucketed} \\
+\midrule
+Online Retail II & Quantity / Price & 5 & 231 / 223 & 0.55 & $4\cdot10^8$ & --- \\
+TPC-H & l\_quantity / l\_extendedprice & 10 & 1232 / 223 & 1.00 & $<10^{-9}$ & 848 / 225 \\
+Diabetes 130-US & num\_lab\_procedures / num\_medications & 10 & 518 / 220 & 1.00 & $<10^{-9}$ & 258 / 223 \\
+Olist & price / freight\_value & 10 & 1087 / 224 & 1.00 & $<10^{-9}$ & 938 / 224 \\
+Instacart & add\_to\_cart\_order / product\_id & 6 & 1066 / 226 & 1.00 & $<10^{-9}$ & --- \\
+Rossmann & Sales / Customers & 6 & 776707 / 226 & 1.00 & $<10^{-9}$ & --- \\
+Home Credit & AMT\_CREDIT\_SUM / AMT\_CREDIT\_SUM\_DEBT & 5 & 9529 / 231 & 1.00 & $<10^{-9}$ & 3506 / 217 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Threats to validity.}
+\emph{Construct.} Stealth is measured against specific detectors (seven column features with logistic regression and gradient boosting, a Column Finder, Kolmogorov and dependence tests); failing to detect a difference is not a proof of its absence, and Proposition~\ref{prop:honey} holds for one attribute at a time and under the assumption that the PRF is secure. The attacker models are those of Section~\ref{sec:model}; an adaptive attacker with a better detector, one that trains a classifier on the whole relation, or one that uses the column assignment may do better, and we did not evaluate queries or workloads beyond the equality and sum operations.
+\emph{Internal.} The encoder was designed and its hyperparameters were chosen on Retail; the limit on the candidate conditioning columns was chosen on TPC-H and Diabetes, and kept for the four datasets run afterwards. Each result has $20$ to $40$ repetitions, so single AUCs carry a standard error of about $0.07$; we therefore report permutation nulls and a multiplicity correction rather than single thresholds; with $28$ detector comparisons a single exceedance of a $95$th percentile is expected by chance (one occurs, on TPC-H). The results were regenerated in a rebuilt harness (Appendix~\ref{app:repro}).
+\emph{External.} The seven datasets come from retail, benchmark, clinical, logistics and credit settings, but they are public or generated, not production databases; the schema scan covers teaching and machine-learning collections. Row counts, domain sizes and dependency structures in a production schema may differ, and the insert experiment concerns one dataset whose values depend on dates.
+
+\paragraph{Schema realism.}
+We scanned the columns of tables with at least $1{,}000$ rows for share-like behaviour (between $100$ and $5{,}000$ distinct values, normalised entropy at least $0.98$, distance of the frequency distribution from uniform at most $0.005$, lag-1 autocorrelation at most $0.02$ on the first $100{,}000$ rows). The $35$ UCI tables ($1{,}137$ columns) contain none; the sample databases Chinook and Northwind ($5$ tables, $35$ columns) contain none, and their only high-cardinality columns without serial structure are text or date strings rather than integer codes. Share-like columns therefore do not occur naturally in these schemas, so the group of share-like columns is itself conspicuous; the stealth claim concerns the inside of that group. The scan covers ML-curated and teaching schemas and says nothing about production schemas.
+
+\paragraph{Baseline: PRF mask or format-preserving encryption plus covers.}
+We compare \ours{} with the obvious alternative of keeping one stored column per sensitive attribute: a deterministic format-preserving permutation of the value domain (B1) or the value code plus a PRF mask modulo the domain size (B2), with the same number of covers (domain-matched, the best case for the defender).
+Stealth is not an advantage of \ours{}. A column finder with auxiliary data picks the deterministic column in $100\%$ of the trials for $9$, $18$ and $36$ covers (it preserves the frequency profile), and the masked column near chance ($0.28$, $0.12$, $0.05$ against $0.25$, $0.14$, $0.08$; $20$ repetitions), as it does for \ours{}.
+The advantage is that, for a single attribute, a guessed key cannot be confirmed. Under a wrong key the masked column decodes to values that follow the uniform distribution of the domain, so the total variation from the attacker's auxiliary marginal is $0.89$ (Price) and $0.92$ (Quantity) on average against $0.03$ for the true key, and no wrong key was as close as the true key in $200$ trials; with the secret table of \ours{} the table-free tests of single attributes stay at the null (Table~\ref{tab:matrix}), but not the test of two dependent secrets (Table~\ref{tab:joint}).
+A single known row confirms a baseline key with false-accept probability $10^{-9.2}$ (the product of $1/D$ over the three attributes) against $10^{-3.8}$ for \ours{} with the conditional encoder.
+The price is storage and a second secret: $6$ bytes per row for the baseline against $18$ for \ours{} without covers, and the table that \ours{} needs must be stored with the seed and refitted when data is inserted. (For Customer ID the auxiliary half contains different customers, so the marginal-distance test is uninformative and is not reported.)
+\emph{Reading of the comparison.} If the seed has high entropy, the masked column is cheaper and as stealthy; \ours{} is worth its cost when the seed may be weak or guessable, because there the table-free attacker has nothing to test a guess against for a single attribute or for independent attributes, and, if the table leaks, wrong decodes cost an attacker five orders of magnitude fewer false rejections per known row than for the baseline. But the secret table then is itself a high-entropy key: the claim is a second key, not a way to make a weak seed safe on its own.
+
+\emph{Evaluation numbers.} \citet{rahmani2023a} also use Online Retail~II (modified, $1{,}067{,}371$ tuples, CustomerID as the secret attribute): share generation takes $667$ ms against $72$--$1{,}990$ ms for other schemes, and server-side query times are about $42$ ms for a $10{,}000$-tuple query set (SQL Server, C\#, $3.6$ GHz, three to five machines). \ours{} splits at $0.5$ s per $100{,}000$ rows for all five attributes on one cloud core, with sums in $0.11$ ms at the server; the two sets of numbers differ in hardware, language, number of attributes and query workload and are not a ranking. Table~\ref{tab:schemes} lists the properties of the schemes of Section~\ref{sec:lr} next to those measured here, and Section~\ref{sec:measures} defines the measures on which a comparison can rest.
+
+\begin{table}[tbp]
+\caption{Qualitative properties of published schemes and of \ours{}. The published schemes were not run, so no numeric comparison with them is made; Table~\ref{tab:scorecard} compares the schemes measured here.}
+\label{tab:schemes}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Scheme} & \textbf{Hides which attributes are secret} & \textbf{Wrong-key honey} & \textbf{Servers} & \textbf{Order / equality leakage, queries} \\
+\midrule
+Hadavi et al.\ 2015 & not claimed (R) & not claimed (R) & several, secret sharing (A) & partitioning limits inference; equality, range, aggregates (A) \\
+Rahmani et al.\ 2022 & not claimed (R) & not claimed (R) & several (A) & studies share-range and value--share attacks; range expansion and mapping as defences (A) \\
+Rahmani et al.\ 2023 (OSE) & not claimed (R) & not claimed (R) & several (A) & non-deterministic OSE does not leak order; broad query support (A) \\
+Rahmani et al.\ 2023 (IET, data hiding) & yes: secret shares disguised as shares of a cover attribute (A) & not claimed (R) & three to five servers in the evaluation (A) & one-to-many OPE index column (order); simple and aggregate queries (A) \\
+Yin et al.\ 2017 (honey encryption) & --- (messages) & yes, for messages (A) & --- & not a database scheme (A) \\
+PRF mask / FPE + covers (baseline of this paper) & within-group yes (mask), no (FPE) (M) & no (M) & one & mask: none, no queries; FPE: equality (M) \\
+\ours{} (this paper) & within group, under PRF security (M) & per column: table-free tests of single attributes at the null, not of dependent pairs (M) & one & equality tag (stated leakage), sums; no range queries (M) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip{\scriptsize\noindent A: stated by the authors of the scheme in the cited paper; R: our reading, the property is neither claimed nor tested by the authors; M: measured in this paper or following from the construction; ---: not applicable.\par}
+
+\end{table}
+
+\subsection{Measures for Comparing Schemes}\label{sec:measures}
+\paragraph{Classical measures do not apply.}
+$k$-anonymity \citep{sweeney2002}, $\ell$-diversity \citep{machanavajjhala2007}, differential privacy \citep{dwork2006} and information-loss metrics describe how well a \emph{released} table hides the individuals in it, how much one record can change a published output, and how much utility the release gives up. \ours{} releases no modified table. It stores all values under a key, an authorised client decodes them exactly (there is no information loss), and the adversary holds a stolen copy and guesses keys. What is at stake is therefore not re-identification through quasi-identifiers but three questions about the copy: does it reveal which columns are secret, can a guessed key be recognised as right, and what does a wrong key reveal. The second is what honey-encryption work measures by the average rank \citep{hou2025vaultguard}. We know of no scheme-independent score for these questions, so we define four axes as transforms of measurements reported above; no further experiments were run for them.
+
+\paragraph{Four axes.}
+\emph{(1) Stealth.} For a trained detector with area under the ROC curve $\mathrm{AUC}$ the advantage is $a=2\,|\mathrm{AUC}-0.5|\in[0,1]$, reported next to the half-width of the $90\%$ band of its permutation null, $a_{90}=2\max\{\mathrm{AUC}_{95}-0.5,\;0.5-\mathrm{AUC}_{5}\}$: an advantage below $a_{90}$ cannot be told from noise. For a column finder with hit rate $h$ and chance rate $c$ we use $a=\max\{0,(h-c)/(1-c)\}$.
+\emph{(2) Key verification.} With known rows and the table, the bits removed per known row, $b=-\log_2\mathrm{FAR}$, where FAR is the probability that a wrong seed passes one row; a seed of $H$ bits is pinned after about $H/b$ rows, and a smaller $b$ is better for the defender. Without the table, the advantage $2|\mathrm{AUC}-0.5|$ of the best test that ranks the true seed among wrong seeds. This corresponds to the average rank $\bar r$ of \citet{hou2025vaultguard}: if the true seed is ranked among $W$ wrong ones, the expected fraction of wrong seeds ranked ahead of it is $1-\mathrm{AUC}$ (ties counted half), so $\bar r=1-\mathrm{AUC}$ for a test used in its better direction, the ideal $\bar r=0.5$ is advantage $0$, and $\bar r=0$ is advantage $1$. The correspondence is one of definitions; their attacker verifies candidate vaults online, ours ranks seeds by a test statistic.
+\emph{(3) Plaintext exposure.} The fraction of values that a wrong seed decodes correctly, set against the fraction an attacker with auxiliary data predicts without any key; the excess, if positive, is what the scheme adds.
+\emph{(4) Cost.} Stored bytes per row and the expansion over the replaced columns; time is indicative only.
+
+\paragraph{Scorecard.}
+Table~\ref{tab:scorecard} reports the axes for the four schemes measured in this paper: plain storage, the deterministic permutation (B1), the PRF mask (B2) and the spread family of \ours{}. We do not combine the axes into one index, because their weights depend on the threat model. Three readings follow.
+First, plain storage is the anchor: the column finder finds every secret column and nothing has to be guessed. B1 is found as easily, so a deterministic permutation adds nothing to stealth.
+Second, B2 and \ours{} both sit near the noise level of the stealth axis: the column finder reaches an advantage of at most $0.04$ on B2; on \ours{} it reaches $0.12$ and $0.16$ for $9$ and $18$ covers against class-blind chance ($60$ trials per setting), which comes from the finder choosing invoice-constant columns, within which class the advantage is $0$, $0.10$ and $0$; the trained detectors have an advantage of $0.01$ and $0.03$ against null half-widths of $0.10$ and $0.12$ on Retail (on TPC-H one detector reaches $0.19$ against $0.16$, which is not significant after correction, Section~\ref{sec:eval}). B2 is cheaper ($6$ against $18$ bytes per row for three attributes). B2 and \ours{} differ on verification: for a single attribute the wrong keys of B2 are recognised from the auxiliary marginal (advantage $1.00$; $200$ of $200$ wrong keys were farther from it than the true key, so $\bar r\approx0$), while the table-free tests of single attributes on \ours{} stay at most at $0.40$ (the largest of $26$ tests, none significant after correction, so $\bar r\ge0.30$); and one known row removes $30.7$ bits of the baseline key against $12.6$ bits of the \ours{} seed on Retail, so that three rows are needed for a $30$-bit seed instead of one. These advantages do not extend to dependent attributes: for a pair of strongly dependent secrets that the encoder does not condition on each other, the independence test confirms the true seed without the table (advantage $1.00$ on six datasets), and on the other six datasets the bits per known row are $18.6$ to $35.5$ (Table~\ref{tab:datasets}), so the known-row advantage over the baseline is shown on Retail only, where the baseline was run.
+Third, the conditional encoder decodes $71$--$82\%$ of the prices correctly under a wrong seed ($80$--$82\%$ for the frozen configuration, in the earlier run with a sorted value order), against $5\%$ for the plain encoder; an attacker with auxiliary data predicts $87.7\%$ without any key, so the excess is zero, but the exposure is real, and B2 has none (its wrong keys decode to uniform values).
+The scorecard therefore agrees with the reading of the baseline comparison above: \ours{} buys table-free unverifiability for single attributes and fewer bits per known row at three times the storage of the baseline, and loses the first benefit when secrets depend on each other. The axes cover this paper's four schemes only; Table~\ref{tab:schemes} is qualitative because the published schemes have no common benchmark and were not run.
+
+\begin{table}[tbp]
+\caption{Scorecard of the schemes measured in this paper (Online Retail~II, $20$ repetitions for the baselines and $40$ for \ours{} unless stated; \ours{}: spread family, random value order, conditional encoder, $18$ row covers and $3$ context covers). Stealth: column-finder advantage for $K=9/18/36$ covers (the baselines count a hit on any share column of a secret attribute against chance $0.25/0.14/0.08$; for \ours{} the hit is a share of the targeted attribute against class-blind chance $0.17/0.11/0.07$, $60$ trials per setting), then detector advantage with the half-width of the $90\%$ band of its permutation null in brackets. Verification: bits removed per known row for an attacker who holds the table (baselines: one analytic value for B1 and B2, the product of $1/D$ over the three attributes), then advantages of table-free tests. Exposure: fraction of prices decoded correctly under a wrong key, from the run with a sorted value order (frozen encoder; attacker's table and true table). Cost: bytes per row. n.m.: not measured; ---: not applicable.}
+\label{tab:scorecard}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Measure} & \textbf{Plain storage} & \textbf{B1 permutation} & \textbf{B2 PRF mask} & \textbf{\ours{} (spread)} \\
+\midrule
+Column-finder advantage, $K=9/18/36$ & $1.00$ (no covers) & $1.00$ for all $K$ & $0.04/0/0$ & $0.12/0.16/0$; within the invoice-constant class $0/0.10/0$ \\
+Detector advantage LR/GB (null band) & --- & n.m. & n.m. & $0.01/0.03$ ($0.10/0.12$) \\
+Known row, oracle table: bits per row & --- & \multicolumn{2}{c}{$30.7$ (analytic)} & $12.6$ (seven datasets: $12.6$--$35.5$) \\
+Table-free, single attribute: advantage & --- & n.m. & $1.00$ & $\le0.40$, none significant \\
+Table-free, two dependent secrets: advantage & --- & n.m. & as above & $1.00$ on six datasets; $0.10$ on Retail (conditioned) \\
+Prices decoded under a wrong key & --- & n.m. & uniform values & $0.80$ / $0.82$ with the attacker's / true table (auxiliary data alone: $0.877$) \\
+Stored bytes per row, three attributes & --- & \multicolumn{2}{c}{$6$} & $18$ \\
+Stored bytes per row, five attributes (Retail) & $28$ & n.m. & n.m. & $62$ ($2.21\times$); $136$ with all covers ($4.86\times$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}\label{sec:concl}
+\ours{} spreads each sensitive attribute over decoy-looking share columns keyed by a secret seed.
+Inside the group of share-like columns the shares cannot be told from covers under the security of the PRF, and on seven datasets trained detectors stay inside their permutation nulls, apart from one marginal exceedance on TPC-H that is not significant after correcting for multiple comparisons.
+A guessed seed cannot be confirmed from the stored columns of a single attribute by an attacker who lacks the secret value table, which then acts as a second key; this protection does not extend to two secret attributes that depend on each other, whose joint seed-space distribution separates the true seed from wrong seeds unless the encoder conditions one on the other, and with the table, wrong decodes follow the data per column and for the dependencies tested, but whole-relation structure separates them (Table~\ref{tab:matrix}).
+It does not hide which columns are share-like from a detector that also sees ordinary columns, it is no stealthier than a PRF-masked column with matching covers and costs three times the storage per row, its honey behaviour does not extend to the equality and sum families or to untested dependencies, it relies on a secret value table and column record that must be refitted when data is inserted, and its security rests on the entropy of three secrets.
+Four measures define the comparison (stealth advantage, key verification, plaintext exposure and cost, Section~\ref{sec:measures}); on them the PRF-masked baseline is cheaper and as stealthy, and \ours{} is better only on the verification of a single attribute and, on Online Retail~II, on bits removed per known row.
+Handling dependent secrets without leaking their joint structure, and keeping the value table current under inserts, are the open design problems that follow from these results. A joint encoder for dependent pairs, of which the bucketed conditioning of Table~\ref{tab:joint} is only a coarse approximation, is the natural direction; we have not built or evaluated one.
+
+
+\section*{Data and Code Availability}
+All datasets are public; their sources are listed in Appendix~\ref{app:data}, and the raw data are not redistributed. The code (prototype, tests, experiment scripts), the result files and the scripts that generate the tables are available in the supplementary archive, with the provenance of every reported number in Appendix~\ref{app:index}. The repository is at \url{https://github.com/abdallahsrayeldine/Splitting-for-Relational-Databases}.
+
+\section*{Use of AI Assistance}
+Large-language-model assistance was used to write the prototype/experiment scripts and to edit the manuscript. The authors are responsible for the content.
+
+% Bibliography style: abbrvnat is kept so that \citet and \citep work. The LNCS
+% style splncs04 is numeric and has no \citet; switch to the style required by the
+% final venue (the venue and its template are still undecided).
+\bibliographystyle{apalike_doi}
+\bibliography{references}
+
+\appendix
+\section{Datasets, Preparation and Sources}\label{app:data}
+All datasets are public. The paper reproduces no raw data; Table~\ref{tab:appdata} gives the source of each dataset and the number of rows after the preparation described below. Licence terms are those stated on the source page at the time of download and should be checked again before redistribution. Competition datasets (Kaggle) require an account and acceptance of the competition rules by the person downloading them; we did not redistribute them.
+
+\begin{table}[tbp]
+\caption{Datasets used in the evaluation. Rows are after preparation; ``entities'' are the units over which half-splits are drawn (customers, patients, stores, applicants, users).}
+\label{tab:appdata}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Source} & \textbf{Rows / entities} & \textbf{Secret attributes (context key)} \\
+\midrule
+Online Retail~II & UCI Machine Learning Repository, \url{https://archive.ics.uci.edu/dataset/502/online+retail+ii} & 805,549 / 5,878 customers & Quantity, Price, Customer ID (invoice) \\
+TPC-H & TPC benchmark \url{https://www.tpc.org/tpch/}; generated with the DuckDB \texttt{dbgen} function at scale factor 0.1 & 600,572 / 10,000 customers & l\_quantity, l\_extendedprice, o\_custkey (order) \\
+Diabetes 130-US Hospitals & UCI repository, \url{https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008} & 101,766 / 71,518 patients & num\_lab\_procedures, num\_medications, diag\_1, race (patient) \\
+Olist & Kaggle, \url{https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce} & 112,650 / 95,420 customers & price, freight\_value, customer (order) \\
+Instacart & Kaggle competition, \url{https://www.kaggle.com/c/instacart-market-basket-analysis} & 619,808 / 4,000 users & add\_to\_cart\_order, product\_id, user\_id (order) \\
+Rossmann & Kaggle competition, \url{https://www.kaggle.com/c/rossmann-store-sales} & 1,017,209 / 1,115 stores & Sales, Customers, CompetitionDistance (store) \\
+Home Credit & Kaggle competition, \url{https://www.kaggle.com/c/home-credit-default-risk} & 1,465,325 / 263,491 applicants & AMT\_CREDIT\_SUM, AMT\_CREDIT\_SUM\_DEBT, AMT\_INCOME\_TOTAL (applicant) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Preparation.}
+\emph{Online Retail~II:} lines without a customer identifier, cancelled invoices and lines with non-positive quantity or price are removed; prices are handled in thousandths. \emph{TPC-H:} \texttt{lineitem} joined to \texttt{orders} and \texttt{customer}; decimal columns are scaled to integers (price and tax in hundredths) and categorical columns are coded as integers. \emph{Diabetes:} the patient's most frequent race replaces the per-encounter value, because race varies within a patient in the raw file; missing values are coded $-1$ and text columns are coded as integers. \emph{Olist:} order items joined to orders, customers and products; the customer is identified by the unique customer identifier; money in hundredths. \emph{Instacart:} 4,000 users drawn at random (fixed seed) with all their prior order lines joined to the product table. \emph{Rossmann:} the training file joined to the store file; missing values coded $-1$. \emph{Home Credit:} the bureau table joined to the application table on the applicant; missing credit amounts are coded as $0$ and amounts are in hundredths. Every dataset is converted to a table of integers before splitting, because the encoder works on integer value codes. The preparation scripts are \texttt{experiments/data\_prep.py} and \texttt{experiments/g\_prep.py} in the code archive.
+
+\section{Software, Hardware and Parameters}\label{app:params}
+All experiments ran in a cloud container with two CPU cores and 8~GB of memory, using Python 3.13, NumPy 2.5, pandas 3.0, SciPy 1.18, scikit-learn 1.9 and DuckDB 2.0; the pseudorandom function is AES-based (Section~\ref{sec:design}). Timings in the paper are indicative for this machine.
+The seed space has $M=2^{33}$ and is cut into $q=3$ chunks of $w=11$ bits. The encoder uses exact-rank assignment with a secret random value order in every group. The conditional encoder uses a minimum group support of $5$ and a minimum of $1$ distinct value. The equality family uses $b=4$ buckets. Each repetition of an experiment uses a fresh seed, fresh covers and a fresh split; the number of repetitions is stated with each result. The detectors are a logistic regression and a gradient-boosting classifier on seven column features, evaluated by leave-one-repetition-out cross-validation and compared with a label-permutation null of $60$ permutations. The decision rule for conditioning columns (threshold $0.10$ of the attribute's entropy as permutation-corrected mutual information on an auxiliary half, candidates limited to columns with at most $100$ distinct values) was fixed before the four last datasets were prepared; the limit of $100$ distinct values was chosen so that the rule reproduces the outcomes obtained on TPC-H and Diabetes before the loss of the earlier result files (Section~\ref{app:repro}).
+
+\section{Experiment Index and Provenance of the Reported Numbers}\label{app:index}
+Table~\ref{tab:index} maps each group of reported results to the script that produced it, the result files in the archive and the date of the run. Results marked ``26 Nov'' were regenerated in a rebuilt harness after the earlier files were lost (Appendix~\ref{app:repro}); results marked ``20 Nov'' come from the earlier harness and are included as they were produced. All scripts are in \texttt{experiments/}, all outputs in \texttt{results/}. Tables~\ref{tab:datasets} and~\ref{tab:joint} are generated from the result files by \texttt{build\_tables.py}.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.35cm}>{\raggedright\arraybackslash}p{1.3cm}@{}}
+\caption{Provenance of the reported numbers.}\label{tab:index}\\
+\toprule
+\textbf{Result} & \textbf{Script} & \textbf{Result files (\texttt{results/})} & \textbf{Run} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Result} & \textbf{Script} & \textbf{Result files (\texttt{results/})} & \textbf{Run} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Table~\ref{tab:datasets}: detectors, table-free KS tests, known rows (oracle table), cost, seven datasets & \texttt{g\_prep.py}, \texttt{g\_run.py}, \texttt{build\_tables.py} & \texttt{g\_<dataset>\_stealth, \_t2\_*, \_t3, \_cost, \_d13\_scores, \_features}.csv & 26 Nov \\
+Table~\ref{tab:joint}: joint structure and bucketed ablation & \texttt{e16\_joint.py} & \texttt{e16\_<dataset>\_summary, \_raw, \_bin\_*}.csv & 26 Nov \\
+Multiplicity of the KS tests; fresh-seed repetition on Diabetes & \texttt{e17\_ks\_check.py} & \texttt{e17\_diabetes\_*}.csv & 26 Nov \\
+Known rows with a table fitted on auxiliary data (Retail, 20 splits); order-free pair check & \texttt{e14.py known} & \texttt{e14\_retail\_known\_*, e14\_retail\_pairs\_raw}.csv & 26 Nov \\
+Inserts with a fixed table (Retail, 20 repetitions) & \texttt{e14.py inserts} & \texttt{e14\_retail\_inserts*}.csv & 26 Nov \\
+Baseline: PRF mask / FPE plus covers & \texttt{e12\_baseline.py} & \texttt{e12\_*}.csv & 26 Nov \\
+Equality tag: informed Column Finder, matched covers & \texttt{e15\_tag\_finder.py} & \texttt{e15\_tag\_finder\_*}.csv & 26 Nov \\
+Spread design and cover columns & \texttt{e1b\_variants.py}, \texttt{e1d\_cover\_independent.py} & \texttt{d5\_variants, d6\_cover\_independent}.csv & 20 Nov \\
+Within-group stealth on Retail (40 repetitions, final design), single-feature nulls & \texttt{e1h\_final\_stealth.py}, \texttt{e1h\_analysis.py}, \texttt{e1i\_followup.py}, \texttt{e1j\_lag1\_check.py} & \texttt{e1h\_*, e1i\_*, e1j\_*}.csv & 20 Nov \\
+Column Finder on the final design & \texttt{e5b\_column\_finder\_final.py} & \texttt{e5b\_*}.csv & 20 Nov \\
+Table-free tests with the attacker's own table, seed-space uniformity, joint tests, exposure & \texttt{e6c\_attacker\_dte.py}, \texttt{e6d\_seedspace\_ks.py}, \texttt{e6e\_joint\_tablefree.py}, \texttt{e6f\_exposure.py} & \texttt{e6c\_*, e6d\_*, e6f\_exposure}.csv & 20 Nov \\
+Table~\ref{tab:scorecard}: scorecard (transforms of the numbers above; no new runs) & --- & \texttt{e5b\_*, e12\_*, e6f\_exposure, e16\_*, g\_*}.csv & 26 Nov \\
+Known rows, analytic false-accept rate, validation, random order & \texttt{e7b}--\texttt{e7f} & \texttt{e7*}.csv & 20 Nov \\
+Cost on Retail & \texttt{e8\_cost.py} & \texttt{e8\_*}.csv, \texttt{g\_retail\_cost}.csv & 20/26 Nov \\
+Sum and equality families, verifiers under the auxiliary key & \texttt{e9\_design\_check.py}, \texttt{e9b\_per\_piece\_sum.py}, \texttt{e9c\_family\_verifiers.py} & \texttt{e9*}.csv & 20 Nov \\
+Name verifier and random-number-generator checks & \texttt{e11*.py} & \texttt{e11*}.csv & 20 Nov \\
+Schema scan of the UCI tables & \texttt{p2\_corpus*.py} & \texttt{p2\_corpus*}.csv & 20 Nov \\
+\end{longtable}}
+
+\section{Reproducibility and Reconstruction Notes}\label{app:repro}
+\paragraph{Running the code.} Each experiment is a script that takes the dataset name and the number of repetitions, for example \texttt{PYTHONPATH=. python3 experiments/g\_run.py tpch 20}; \texttt{g\_prep.py} converts the downloaded files to integer tables. The unit tests (\texttt{tests/test\_core.py}) check the round trip of every family, the random value order and the key separation. With an integer \texttt{rng\_seed} the split is deterministic (test mode); in all experiments the randomness other than the PRF is drawn from the operating system, so repeated runs agree in distribution and not in digits.
+
+\paragraph{Provenance of the results.} All battery experiments on the seven datasets, the joint-structure test, the baseline, the tag finder and the Retail known-row and insert experiments were run on 26 November 2026; the other Retail experiments listed in Table~\ref{tab:index} were run on 20 November 2026 with an earlier version of the same code, and are reported as they were produced. The schema scan of the sample databases Chinook and Northwind was run once; its script and output are not part of the archive and it was not repeated, so its numbers are as originally obtained.
+
+\paragraph{Reconstructed choices.} The candidate rule of the conditioning decision (columns with at most $100$ distinct values) had to be reconstructed. With a limit of $1{,}000$ the rule conditions the Diabetes attribute \texttt{diag\_1} on \texttt{diag\_2} (mutual information $0.147$), which the original decisions did not; the limit of $100$ reproduces them on TPC-H and Diabetes and was kept for the other datasets. No design parameter was changed after the results of the last four datasets had been seen.
+
+\section{Tools and Sources}\label{app:tools}
+\paragraph{Software.} Python 3.13; NumPy~2.5, pandas~3.0, SciPy~1.18, scikit-learn~1.9 (logistic regression, gradient boosting, cross-validation); DuckDB~2.0 (TPC-H generation); the \texttt{cryptography} package (AES-128, with keys derived by HMAC-SHA-256); pdfLaTeX with BibTeX for the manuscript.
+\paragraph{Literature.} The works cited are listed in the bibliography, with a DOI or URL where one exists. The literature review followed the PRISMA~2020 guidelines. Three definitional references on classical anonymisation measures (k-anonymity, l-diversity, differential privacy; Section~\ref{sec:measures}) were added outside the systematic search and their records checked against Crossref. Industry figures are taken from the primary reports (IBM Cost of a Data Breach 2025 and 2026; Verizon DBIR 2025 and 2026).
+
+\end{document}

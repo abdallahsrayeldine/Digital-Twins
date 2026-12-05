@@ -1,0 +1,9 @@
+column,ks_from_uniform
+seq_id(share),0.001320446485963328
+unit_adj(share),0.0014642209100438064
+doc_tag(share),0.0016737907964687326
+ref_no(share),0.002319268208415326
+region_ix(share),0.00242771610693171
+adj_amount(share),0.003049542137989525
+InvoiceDate(real),0.7070379341972202
+InvoiceNo(real),0.7259883020628737
