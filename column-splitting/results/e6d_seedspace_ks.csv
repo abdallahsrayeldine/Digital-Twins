@@ -1,0 +1,4 @@
+col,n,sqrtn_D_true,sqrtn_D_wrong,AUC_small_D_is_true
+Quantity,387543,0.4541,0.8725,0.945
+Price,387543,0.3521,0.8612,0.992
+Customer ID,17740,3.736,0.8868,0.0

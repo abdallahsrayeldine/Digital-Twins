@@ -1,0 +1,33 @@
+dataset,column,max_abs_spearman,n_numeric_cols
+Adult,fnlwgt,0.081,6
+Census Income,fnlwgt,0.081,6
+Census-Income (KDD),MARSUPWRT,0.042,13
+Default of Credit Card Clients,X12,0.913,25
+Default of Credit Card Clients,X13,0.913,25
+Default of Credit Card Clients,X14,0.907,25
+Default of Credit Card Clients,X15,0.904,25
+Default of Credit Card Clients,X16,0.903,25
+Default of Credit Card Clients,X17,0.903,25
+HTRU2,Profile_stdev,0.876,9
+HTRU2,Profile_skewness,0.88,9
+HTRU2,Profile_kurtosis,0.876,9
+MAGIC Gamma Telescope,fLength,0.834,10
+MAGIC Gamma Telescope,fWidth,0.854,10
+MAGIC Gamma Telescope,fAsym,0.328,10
+MAGIC Gamma Telescope,fM3Long,0.328,10
+MAGIC Gamma Telescope,fM3Trans,0.013,10
+MAGIC Gamma Telescope,fDist,0.481,10
+Online News Popularity, n_unique_tokens,0.88,60
+Online News Popularity, n_non_stop_unique_tokens,0.88,60
+Online News Popularity, average_token_length,0.272,60
+Online News Popularity, LDA_01,0.478,60
+Online News Popularity, LDA_03,0.469,60
+Online News Popularity, global_subjectivity,0.448,60
+Online News Popularity, global_sentiment_polarity,0.802,60
+Online News Popularity, avg_positive_polarity,0.588,60
+Online Shoppers Purchasing Intention Dataset,ProductRelated_Duration,0.883,14
+Taiwanese Bankruptcy Prediction, Cash Turnover Rate,0.375,96
+Taiwanese Bankruptcy Prediction, Cash Flow to Sales,0.971,96
+Taiwanese Bankruptcy Prediction, Cash Flow to Total Assets,0.988,96
+Taiwanese Bankruptcy Prediction, Cash Flow to Liability,0.985,96
+Taiwanese Bankruptcy Prediction, Cash Flow to Equity,0.988,96

@@ -1,0 +1,5 @@
+dataset,layout,secret,reps,wrong_seeds,candidates,reps_confirmed,reps_confirmed_and_column_found,true_score_mean,wrong_score_max,best_readable
+tpch,spread3,l_quantity,3,20,43,0,0,2.7,3.8,l_discount
+tpch,spread3,l_extendedprice,3,20,43,3,3,8.7,4.2,l_partkey
+tpch,spread1,l_quantity,3,20,37,0,0,3.0,4.0,l_partkey
+tpch,spread1,l_extendedprice,3,20,37,3,3,8.7,3.7,l_partkey

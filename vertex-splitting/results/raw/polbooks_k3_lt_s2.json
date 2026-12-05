@@ -1,0 +1,40 @@
+{
+ "graph": "polbooks",
+ "k": 3,
+ "algo": "lt",
+ "seed": 2,
+ "success": true,
+ "time": 0.01089024543762207,
+ "metadata": {
+  "noise": 10,
+  "seed": 2,
+  "edges_added": 22,
+  "edges_removed": 18
+ },
+ "n0": 105,
+ "m0": 441,
+ "nodes_added": 0,
+ "components_before": 1,
+ "components_after": 1,
+ "anonymous": true,
+ "measures": {
+  "largest_eigenvalue": 11.823633818876257,
+  "algebraic_connectivity": 0.5880165465925468,
+  "avg_shortest_path": 2.7622710622710622,
+  "harmonic_mean_dist": 2.3723658483597654,
+  "modularity": 0.49305390733493254,
+  "transitivity": 0.3227141083988415,
+  "subgraph_centrality": 2041.908575884074
+ },
+ "errors": {
+  "largest_eigenvalue": 0.009134648819383542,
+  "algebraic_connectivity": 0.8170681552791574,
+  "avg_shortest_path": 0.10279595478547736,
+  "harmonic_mean_dist": 0.05799633778982019,
+  "modularity": 0.01777098010488536,
+  "transitivity": 0.0737336721816856,
+  "subgraph_centrality": 0.19093014755113297
+ },
+ "avg_error": 0.18134712807307748,
+ "precision_error": 0.22743011262164226
+}

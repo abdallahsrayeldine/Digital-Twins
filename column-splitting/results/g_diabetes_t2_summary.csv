@@ -1,0 +1,6 @@
+test,AUC,mean_true,mean_wrong
+ks:diag_1,0.692,0.7217,0.8851
+ks:num_lab_procedures,0.558,0.7999,0.8621
+ks:num_medications,0.577,0.9285,0.8427
+ks:race,0.584,0.9176,0.8534
+rho:num_lab_procedures|num_medications,0.469,0.0024,0.0025

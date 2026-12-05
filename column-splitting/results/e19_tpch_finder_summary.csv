@@ -1,0 +1,5 @@
+dataset,layout,level,hit,chance,chance_within_level
+tpch,spread1,ctx,0.3,0.042,0.25
+tpch,spread1,row,0.0,0.042,0.05
+tpch,spread3,ctx,0.0,0.1,0.5
+tpch,spread3,row,0.1,0.1,0.125

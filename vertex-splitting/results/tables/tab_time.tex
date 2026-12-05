@@ -1,0 +1,27 @@
+\begin{table}[htb!]
+  \centering
+  \caption{Execution time (seconds) per run; Liu and Terzi: mean over seeds.}
+  \label{tab:time}
+  \small
+  \begin{tabular}{llrrr}
+    \toprule
+    \textbf{Dataset} & $k$ & \textbf{Lexicographic} & \textbf{Greedy} & \textbf{Liu \& Terzi} \\
+    \midrule
+    Football & 2 & 0.043 & 0.005 & 0.017 \\
+    Football & 3 & 0.059 & 0.001 & 0.018 \\
+    Football & 5 & 0.081 & 0.001 & 0.013 \\
+    \addlinespace
+    Polbooks & 2 & 0.038 & 0.005 & 0.009 \\
+    Polbooks & 3 & 0.177 & 0.001 & 0.010 \\
+    Polbooks & 5 & 0.534 & 0.006 & 0.014 \\
+    \addlinespace
+    Polblogs & 2 & 34.397 & 0.036 & 0.322 \\
+    Polblogs & 3 & 87.389 & 0.062 & 0.311 \\
+    Polblogs & 5 & 202.149 & 0.195 & 1.234 \\
+    \addlinespace
+    Erd\H{o}s & 2 & 30.457 & 0.201 & 4.351 \\
+    Erd\H{o}s & 3 & 57.015 & 0.462 & 5.199 \\
+    Erd\H{o}s & 5 & 88.598 & 0.413 & 238.122 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

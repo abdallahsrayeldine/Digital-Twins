@@ -1,0 +1,5 @@
+test,AUC,mean_true,mean_wrong
+ks:Customer ID,0.52,0.8732,0.882
+ks:Price,0.532,0.9237,0.8846
+ks:Quantity,0.594,0.7916,0.8742
+rho:Quantity|Price,0.489,0.0008,0.0008

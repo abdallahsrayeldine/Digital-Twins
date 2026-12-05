@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 The SKAS authors
+# SPDX-License-Identifier: Apache-2.0
+__pycache__/
+*.pyc
+*.pkl
+.venv/
+build/
+data/
+demo/out/
+logs/
+.pytest_cache/
+results/*.tex

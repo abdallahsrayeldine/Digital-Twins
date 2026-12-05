@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Abdallah Srayeldine and co-authors
+# SPDX-License-Identifier: Apache-2.0
+__pycache__/
+*.pyc
+.venv/
+build/

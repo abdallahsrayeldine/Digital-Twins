@@ -1,0 +1,16 @@
+attr,cand,mi_over_H
+price,order_item_id,0.0009759613655825881
+price,product_category,0.1199446048264853
+price,customer_state,0.007799478532589705
+price,order_status,0.0014680524081058669
+price,product_photos_qty,0.03851503880913475
+freight_value,order_item_id,0.0009799646103107853
+freight_value,product_category,0.05731625723953718
+freight_value,customer_state,0.061205401411220994
+freight_value,order_status,0.0009530503686254527
+freight_value,product_photos_qty,0.017230009767480164
+customer_idx,order_item_id,0.0
+customer_idx,product_category,0.001810660836921305
+customer_idx,customer_state,0.003283789929982938
+customer_idx,order_status,3.784953118238715e-05
+customer_idx,product_photos_qty,0.0007796297407716182

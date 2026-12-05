@@ -1,0 +1,164 @@
+dataset,column,dtype,distinct_frac,value_rank_lag1
+Adult,fnlwgt,int64,0.584,0.003
+Census Income,fnlwgt,int64,0.584,0.003
+Census-Income (KDD),MARSUPWRT,float64,0.647,0.003
+Statlog (German Credit Data),Attribute5,int64,0.921,0.052
+MAGIC Gamma Telescope,fLength,float64,0.98,0.039
+MAGIC Gamma Telescope,fWidth,float64,0.957,-0.001
+MAGIC Gamma Telescope,fAsym,float64,0.983,0.018
+MAGIC Gamma Telescope,fM3Long,float64,0.983,0.028
+MAGIC Gamma Telescope,fM3Trans,float64,0.967,0.01
+MAGIC Gamma Telescope,fAlpha,float64,0.945,0.24
+MAGIC Gamma Telescope,fDist,float64,0.969,0.014
+Communities and Crime,communityname,str,0.917,0.003
+Bike Sharing,instant,int64,1.0,1.0
+Diabetes 130-US Hospitals for Years 1999-2008,encounter_id,int64,1.0,1.0
+Diabetes 130-US Hospitals for Years 1999-2008,patient_nbr,int64,0.705,0.353
+Online News Popularity,url,str,1.0,1.0
+Online News Popularity, n_unique_tokens,float64,0.688,0.041
+Online News Popularity, n_non_stop_unique_tokens,float64,0.578,0.041
+Online News Popularity, average_token_length,float64,0.76,0.027
+Online News Popularity, kw_avg_max,float64,0.778,0.364
+Online News Popularity, kw_avg_avg,float64,0.991,0.136
+Online News Popularity, LDA_00,float64,0.992,0.056
+Online News Popularity, LDA_01,float64,0.986,0.042
+Online News Popularity, LDA_02,float64,0.997,0.078
+Online News Popularity, LDA_03,float64,0.983,0.045
+Online News Popularity, LDA_04,float64,0.993,0.072
+Online News Popularity, global_subjectivity,float64,0.87,0.033
+Online News Popularity, global_sentiment_polarity,float64,0.875,0.049
+Online News Popularity, avg_positive_polarity,float64,0.689,0.045
+Default of Credit Card Clients,ID,int64,1.0,1.0
+Default of Credit Card Clients,X12,int64,0.757,0.013
+Default of Credit Card Clients,X13,int64,0.745,0.01
+Default of Credit Card Clients,X14,int64,0.734,0.011
+Default of Credit Card Clients,X15,int64,0.718,0.003
+Default of Credit Card Clients,X16,int64,0.7,-0.002
+Default of Credit Card Clients,X17,int64,0.687,-0.002
+Occupancy Detection ,date,str,1.0,0.999
+Air Quality,AH,float64,0.714,0.988
+HTRU2,Profile_stdev,float64,0.998,0.031
+HTRU2,Profile_skewness,float64,1.0,0.037
+HTRU2,Profile_kurtosis,float64,1.0,0.038
+HTRU2,DM_mean,float64,0.503,0.107
+HTRU2,DM_stdev,float64,1.0,0.12
+HTRU2,DM_skewness,float64,1.0,0.109
+HTRU2,DM_kurtosis,float64,1.0,0.113
+Beijing PM2.5,No,int64,1.0,1.0
+Superconductivty Data,wtd_mean_atomic_mass,float64,0.713,0.745
+Superconductivty Data,wtd_gmean_atomic_mass,float64,0.713,0.775
+Superconductivty Data,wtd_entropy_atomic_mass,float64,0.711,0.875
+Superconductivty Data,wtd_range_atomic_mass,float64,0.595,0.648
+Superconductivty Data,wtd_std_atomic_mass,float64,0.707,0.753
+Superconductivty Data,wtd_mean_fie,float64,0.703,0.809
+Superconductivty Data,wtd_gmean_fie,float64,0.71,0.794
+Superconductivty Data,wtd_entropy_fie,float64,0.708,0.79
+Superconductivty Data,wtd_range_fie,float64,0.577,0.754
+Superconductivty Data,wtd_std_fie,float64,0.702,0.883
+Superconductivty Data,wtd_mean_atomic_radius,float64,0.584,0.806
+Superconductivty Data,wtd_gmean_atomic_radius,float64,0.704,0.833
+Superconductivty Data,wtd_entropy_atomic_radius,float64,0.703,0.884
+Superconductivty Data,wtd_range_atomic_radius,float64,0.536,0.652
+Superconductivty Data,wtd_std_atomic_radius,float64,0.673,0.892
+Superconductivty Data,wtd_mean_Density,float64,0.706,0.813
+Superconductivty Data,wtd_gmean_Density,float64,0.709,0.869
+Superconductivty Data,wtd_entropy_Density,float64,0.71,0.782
+Superconductivty Data,wtd_std_Density,float64,0.703,0.718
+Superconductivty Data,wtd_mean_ElectronAffinity,float64,0.636,0.733
+Superconductivty Data,wtd_gmean_ElectronAffinity,float64,0.647,0.713
+Superconductivty Data,wtd_entropy_ElectronAffinity,float64,0.662,0.738
+Superconductivty Data,wtd_range_ElectronAffinity,float64,0.514,0.714
+Superconductivty Data,wtd_std_ElectronAffinity,float64,0.639,0.745
+Superconductivty Data,wtd_mean_FusionHeat,float64,0.668,0.856
+Superconductivty Data,wtd_gmean_FusionHeat,float64,0.694,0.866
+Superconductivty Data,wtd_entropy_FusionHeat,float64,0.7,0.849
+Superconductivty Data,wtd_std_FusionHeat,float64,0.681,0.73
+Superconductivty Data,wtd_mean_ThermalConductivity,float64,0.618,0.749
+Superconductivty Data,wtd_gmean_ThermalConductivity,float64,0.666,0.826
+Superconductivty Data,wtd_entropy_ThermalConductivity,float64,0.671,0.733
+Superconductivty Data,wtd_std_ThermalConductivity,float64,0.649,0.886
+Superconductivty Data,wtd_entropy_Valence,float64,0.507,0.866
+Online Shoppers Purchasing Intention Dataset,ProductRelated_Duration,float64,0.775,0.027
+Metro Interstate Traffic Volume,date_time,str,0.842,1.0
+Estimation of Obesity Levels Based On Eating Habits and Physical Condition ,Age,float64,0.664,0.484
+Estimation of Obesity Levels Based On Eating Habits and Physical Condition ,Height,float64,0.746,0.428
+Estimation of Obesity Levels Based On Eating Habits and Physical Condition ,Weight,float64,0.722,0.845
+Estimation of Obesity Levels Based On Eating Habits and Physical Condition ,CH2O,float64,0.601,0.321
+Estimation of Obesity Levels Based On Eating Habits and Physical Condition ,FAF,float64,0.564,0.281
+Estimation of Obesity Levels Based On Eating Habits and Physical Condition ,TUE,float64,0.535,0.242
+Iranian Churn,Seconds of Use,int64,0.557,0.211
+Iranian Churn,Customer Value,float64,0.843,0.279
+Taiwanese Bankruptcy Prediction, Operating Gross Margin,float64,0.554,0.21
+Taiwanese Bankruptcy Prediction, Realized Sales Gross Margin,float64,0.556,0.208
+Taiwanese Bankruptcy Prediction, Pre-tax net Interest Rate,float64,0.556,0.173
+Taiwanese Bankruptcy Prediction, After-tax net Interest Rate,float64,0.529,0.166
+Taiwanese Bankruptcy Prediction, Continuous interest rate (after tax),float64,0.53,0.185
+Taiwanese Bankruptcy Prediction, Cash flow rate,float64,0.815,0.128
+Taiwanese Bankruptcy Prediction, Revenue Per Share (Yuan ¥),float64,0.558,0.177
+Taiwanese Bankruptcy Prediction, Realized Sales Gross Profit Growth Rate,float64,0.819,0.144
+Taiwanese Bankruptcy Prediction, Operating Profit Growth Rate,float64,0.916,0.108
+Taiwanese Bankruptcy Prediction, After-tax Net Profit Growth Rate,float64,0.916,0.121
+Taiwanese Bankruptcy Prediction, Regular Net Profit Growth Rate,float64,0.917,0.123
+Taiwanese Bankruptcy Prediction, Continuous Net Profit Growth Rate,float64,0.919,0.119
+Taiwanese Bankruptcy Prediction, Net Value Growth Rate,float64,0.66,0.28
+Taiwanese Bankruptcy Prediction, Cash Reinvestment %,float64,0.528,0.057
+Taiwanese Bankruptcy Prediction, Current Ratio,float64,0.899,0.144
+Taiwanese Bankruptcy Prediction, Quick Ratio,float64,0.894,0.24
+Taiwanese Bankruptcy Prediction, Interest Expense Ratio,float64,0.556,0.09
+Taiwanese Bankruptcy Prediction, Total debt/Total net worth,float64,0.809,0.17
+Taiwanese Bankruptcy Prediction, Debt ratio %,float64,0.617,0.173
+Taiwanese Bankruptcy Prediction, Net worth/Assets,float64,0.617,0.173
+Taiwanese Bankruptcy Prediction, Long-term fund suitability ratio (A),float64,0.957,0.236
+Taiwanese Bankruptcy Prediction, Borrowing dependency,float64,0.636,0.192
+Taiwanese Bankruptcy Prediction, Operating profit/Paid-in capital,float64,0.649,0.189
+Taiwanese Bankruptcy Prediction, Net profit before tax/Paid-in capital,float64,0.702,0.2
+Taiwanese Bankruptcy Prediction, Inventory and accounts receivable/Net value,float64,0.776,0.236
+Taiwanese Bankruptcy Prediction, Average Collection Days,float64,0.799,0.236
+Taiwanese Bankruptcy Prediction, Revenue per person,float64,0.831,0.207
+Taiwanese Bankruptcy Prediction, Allocation rate per person,float64,0.993,0.218
+Taiwanese Bankruptcy Prediction, Working Capital to Total Assets,float64,1.0,0.198
+Taiwanese Bankruptcy Prediction, Quick Assets/Total Assets,float64,1.0,0.296
+Taiwanese Bankruptcy Prediction, Current Assets/Total Assets,float64,1.0,0.281
+Taiwanese Bankruptcy Prediction, Cash/Total Assets,float64,1.0,0.29
+Taiwanese Bankruptcy Prediction, Quick Assets/Current Liability,float64,1.0,0.234
+Taiwanese Bankruptcy Prediction, Cash/Current Liability,float64,1.0,0.226
+Taiwanese Bankruptcy Prediction, Current Liability to Assets,float64,1.0,0.201
+Taiwanese Bankruptcy Prediction, Operating Funds to Liability,float64,1.0,0.12
+Taiwanese Bankruptcy Prediction, Inventory/Working Capital,float64,0.967,0.157
+Taiwanese Bankruptcy Prediction, Inventory/Current Liability,float64,0.966,0.128
+Taiwanese Bankruptcy Prediction, Current Liabilities/Liability,float64,0.972,0.182
+Taiwanese Bankruptcy Prediction, Working Capital/Equity,float64,1.0,0.213
+Taiwanese Bankruptcy Prediction, Current Liabilities/Equity,float64,1.0,0.193
+Taiwanese Bankruptcy Prediction, Long-term Liability to Current Assets,float64,0.623,0.097
+Taiwanese Bankruptcy Prediction, Retained Earnings to Total Assets,float64,1.0,0.185
+Taiwanese Bankruptcy Prediction, Total income/Total expense,float64,1.0,0.175
+Taiwanese Bankruptcy Prediction, Total expense/Assets,float64,1.0,0.254
+Taiwanese Bankruptcy Prediction, Current Asset Turnover Rate,float64,0.918,0.057
+Taiwanese Bankruptcy Prediction, Quick Asset Turnover Rate,float64,0.789,0.086
+Taiwanese Bankruptcy Prediction, Working capitcal Turnover Rate,float64,1.0,0.177
+Taiwanese Bankruptcy Prediction, Cash Turnover Rate,float64,0.59,0.039
+Taiwanese Bankruptcy Prediction, Cash Flow to Sales,float64,1.0,0.039
+Taiwanese Bankruptcy Prediction, Fixed Assets to Assets,float64,0.999,0.228
+Taiwanese Bankruptcy Prediction, Current Liability to Liability,float64,0.972,0.182
+Taiwanese Bankruptcy Prediction, Current Liability to Equity,float64,1.0,0.193
+Taiwanese Bankruptcy Prediction, Equity to Long-term Liability,float64,0.623,0.082
+Taiwanese Bankruptcy Prediction, Cash Flow to Total Assets,float64,1.0,0.038
+Taiwanese Bankruptcy Prediction, Cash Flow to Liability,float64,1.0,0.037
+Taiwanese Bankruptcy Prediction, CFO to Assets,float64,1.0,0.102
+Taiwanese Bankruptcy Prediction, Cash Flow to Equity,float64,1.0,0.038
+Taiwanese Bankruptcy Prediction, Current Liability to Current Assets,float64,1.0,0.145
+Taiwanese Bankruptcy Prediction, Net Income to Total Assets,float64,1.0,0.199
+Taiwanese Bankruptcy Prediction, Total assets to GNP price,float64,1.0,0.423
+Taiwanese Bankruptcy Prediction, No-credit Interval,float64,1.0,0.1
+Taiwanese Bankruptcy Prediction, Gross Profit to Sales,float64,1.0,0.21
+Taiwanese Bankruptcy Prediction, Net Income to Stockholder's Equity,float64,1.0,0.199
+Taiwanese Bankruptcy Prediction, Liability to Equity,float64,1.0,0.169
+Taiwanese Bankruptcy Prediction, Degree of Financial Leverage (DFL),float64,0.915,0.066
+Taiwanese Bankruptcy Prediction, Interest Coverage Ratio (Interest expense to EBIT),float64,0.915,0.077
+Taiwanese Bankruptcy Prediction, Equity to Liability,float64,1.0,0.173
+AI4I 2020 Predictive Maintenance Dataset,UID,int64,1.0,1.0
+AI4I 2020 Predictive Maintenance Dataset,Product ID,str,1.0,0.221
+Power Consumption of Tetouan City,DateTime,str,1.0,1.0
+Power Consumption of Tetouan City,Zone 1 Power Consumption,float64,0.529,0.996
+Power Consumption of Tetouan City,Zone 2  Power Consumption,float64,0.565,0.997
+CDC Diabetes Health Indicators,ID,int64,1.0,1.0

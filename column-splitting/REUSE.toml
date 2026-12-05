@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 The SKAS authors
+# SPDX-License-Identifier: Apache-2.0
+version = 1
+
+[[annotations]]
+path = ["results/**", "demo/sample/**"]
+SPDX-FileCopyrightText = "2026 The SKAS authors"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = "results/e7d_diagnose_far.csv"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 The SKAS authors; quoted rows 2012 Daqing Chen (Online Retail II)"
+SPDX-License-Identifier = "CC-BY-4.0"

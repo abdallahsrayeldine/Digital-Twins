@@ -1,0 +1,7 @@
+dataset,layout,secret,reps,wrong_seeds,candidates,reps_confirmed,reps_confirmed_and_column_found,true_score_mean,wrong_score_max,best_readable
+diabetes,spread3,num_lab_procedures,3,20,78,3,3,58.1,4.5,admission_source_id
+diabetes,spread3,num_medications,3,20,78,3,3,67.4,4.3,time_in_hospital
+diabetes,spread3,diag_1,3,20,78,3,3,138.4,4.2,diag_2
+diabetes,spread1,num_lab_procedures,3,20,70,3,3,58.1,4.9,admission_source_id
+diabetes,spread1,num_medications,3,20,70,3,3,67.4,4.0,time_in_hospital
+diabetes,spread1,diag_1,3,20,70,3,3,138.4,5.0,diag_2

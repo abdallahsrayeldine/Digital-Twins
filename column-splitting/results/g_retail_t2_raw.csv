@@ -1,0 +1,881 @@
+rep,seed,test,value
+0,true,ks:Quantity,0.7524012479548752
+0,true,ks:Price,1.0644186838659049
+0,true,ks:Customer ID,0.8487041967855139
+0,true,rho:Quantity|Price,0.0004231377762164809
+0,wrong,ks:Quantity,0.8599462369417924
+0,wrong,ks:Price,0.714727238357021
+0,wrong,ks:Customer ID,0.910082859505775
+0,wrong,rho:Quantity|Price,0.00027285639718452456
+0,wrong,ks:Quantity,0.7827760668904579
+0,wrong,ks:Price,0.8914941295183744
+0,wrong,ks:Customer ID,1.5828998723670167
+0,wrong,rho:Quantity|Price,0.002690914594136963
+0,wrong,ks:Quantity,0.716480347369951
+0,wrong,ks:Price,0.5561564769514354
+0,wrong,ks:Customer ID,0.9814220843788448
+0,wrong,rho:Quantity|Price,0.00025282907341516093
+0,wrong,ks:Quantity,0.54292289765858
+0,wrong,ks:Price,1.0435578088217148
+0,wrong,ks:Customer ID,0.5945572511133352
+0,wrong,rho:Quantity|Price,0.0014913499338254717
+0,wrong,ks:Quantity,1.0096323781020466
+0,wrong,ks:Price,0.9431576556424058
+0,wrong,ks:Customer ID,1.0659263829878154
+0,wrong,rho:Quantity|Price,0.0012772019071696623
+0,wrong,ks:Quantity,1.2462666704382515
+0,wrong,ks:Price,0.715407301385073
+0,wrong,ks:Customer ID,1.0435160876398544
+0,wrong,rho:Quantity|Price,0.0011153447901720648
+0,wrong,ks:Quantity,0.8744009569507042
+0,wrong,ks:Price,0.9254747836894008
+0,wrong,ks:Customer ID,1.2358491240633598
+0,wrong,rho:Quantity|Price,0.0016005178424883864
+0,wrong,ks:Quantity,0.6788208773626223
+0,wrong,ks:Price,0.6247118484491793
+0,wrong,ks:Customer ID,1.0149464856840162
+0,wrong,rho:Quantity|Price,0.0005136453772132392
+0,wrong,ks:Quantity,0.6142784095193137
+0,wrong,ks:Price,0.5713385232824202
+0,wrong,ks:Customer ID,0.8427400725571075
+0,wrong,rho:Quantity|Price,0.00041013870799088423
+0,wrong,ks:Quantity,0.6651977140169651
+0,wrong,ks:Price,0.6151857199919966
+0,wrong,ks:Customer ID,0.6450815731435028
+0,wrong,rho:Quantity|Price,0.0015771995569805043
+1,true,ks:Quantity,0.5860716359269058
+1,true,ks:Price,1.0637726372189342
+1,true,ks:Customer ID,0.45699642136847396
+1,true,rho:Quantity|Price,0.00020805329910204707
+1,wrong,ks:Quantity,0.706899662203222
+1,wrong,ks:Price,0.707720821448698
+1,wrong,ks:Customer ID,0.6579106446903182
+1,wrong,rho:Quantity|Price,0.0009587823508488432
+1,wrong,ks:Quantity,0.6763183814490611
+1,wrong,ks:Price,0.6283527217026429
+1,wrong,ks:Customer ID,0.5995490894635728
+1,wrong,rho:Quantity|Price,0.0011124477863968163
+1,wrong,ks:Quantity,0.7214599745340107
+1,wrong,ks:Price,0.6454300529441142
+1,wrong,ks:Customer ID,0.8621646769233574
+1,wrong,rho:Quantity|Price,0.0018856180922444258
+1,wrong,ks:Quantity,0.9982709879550673
+1,wrong,ks:Price,1.6074369355106373
+1,wrong,ks:Customer ID,1.0978713283449588
+1,wrong,rho:Quantity|Price,0.0013603499258758632
+1,wrong,ks:Quantity,0.6624624914612871
+1,wrong,ks:Price,0.8025866728894943
+1,wrong,ks:Customer ID,1.1497528488218993
+1,wrong,rho:Quantity|Price,0.002305694155720826
+1,wrong,ks:Quantity,0.9808493195359008
+1,wrong,ks:Price,0.7862807966160505
+1,wrong,ks:Customer ID,0.6865237323708417
+1,wrong,rho:Quantity|Price,0.0006760623602706017
+1,wrong,ks:Quantity,0.8786786043485837
+1,wrong,ks:Price,0.8827735136034043
+1,wrong,ks:Customer ID,0.935330782716077
+1,wrong,rho:Quantity|Price,0.0016811573173589672
+1,wrong,ks:Quantity,0.9930904896798501
+1,wrong,ks:Price,0.6119211364773354
+1,wrong,ks:Customer ID,0.8638074608924425
+1,wrong,rho:Quantity|Price,0.0008180920072692297
+1,wrong,ks:Quantity,1.0027034500895065
+1,wrong,ks:Price,1.405760693939181
+1,wrong,ks:Customer ID,0.6145478984101328
+1,wrong,rho:Quantity|Price,0.0014370754350102614
+1,wrong,ks:Quantity,1.4585276542297505
+1,wrong,ks:Price,0.4609202531726858
+1,wrong,ks:Customer ID,0.5493335067147176
+1,wrong,rho:Quantity|Price,0.0008384761163170971
+2,true,ks:Quantity,0.7435574021282723
+2,true,ks:Price,0.7077322214641458
+2,true,ks:Customer ID,1.3056837071740885
+2,true,rho:Quantity|Price,0.00010785754217387633
+2,wrong,ks:Quantity,0.903260195847847
+2,wrong,ks:Price,0.8212403768911661
+2,wrong,ks:Customer ID,0.8672534072275561
+2,wrong,rho:Quantity|Price,0.0006890260011800648
+2,wrong,ks:Quantity,1.2423683720412801
+2,wrong,ks:Price,0.8389407771885282
+2,wrong,ks:Customer ID,1.0909804757654438
+2,wrong,rho:Quantity|Price,0.0007780433516553293
+2,wrong,ks:Quantity,0.554708109111286
+2,wrong,ks:Price,0.651397427204815
+2,wrong,ks:Customer ID,0.7577929149160827
+2,wrong,rho:Quantity|Price,0.0019525172393033614
+2,wrong,ks:Quantity,1.4061616732758548
+2,wrong,ks:Price,1.0590778307945987
+2,wrong,ks:Customer ID,0.6538430552198479
+2,wrong,rho:Quantity|Price,0.0029400011676129403
+2,wrong,ks:Quantity,1.1237981567900626
+2,wrong,ks:Price,0.6240238248002407
+2,wrong,ks:Customer ID,0.5348704563021284
+2,wrong,rho:Quantity|Price,0.00043373659474320786
+2,wrong,ks:Quantity,0.9298788655715325
+2,wrong,ks:Price,0.8218332200553589
+2,wrong,ks:Customer ID,0.7324610913033841
+2,wrong,rho:Quantity|Price,0.0004834231754111541
+2,wrong,ks:Quantity,0.7287355144970422
+2,wrong,ks:Price,0.6398256653086893
+2,wrong,ks:Customer ID,0.787704803725329
+2,wrong,rho:Quantity|Price,0.00036992220187736163
+2,wrong,ks:Quantity,0.6104614436523517
+2,wrong,ks:Price,0.9948722771763271
+2,wrong,ks:Customer ID,1.0662715519469206
+2,wrong,rho:Quantity|Price,0.0005644935256179524
+2,wrong,ks:Quantity,1.0272688555263807
+2,wrong,ks:Price,0.9953213418113397
+2,wrong,ks:Customer ID,0.6813102215093146
+2,wrong,rho:Quantity|Price,0.00017117775383467297
+2,wrong,ks:Quantity,0.7112016210186035
+2,wrong,ks:Price,0.5175169465131152
+2,wrong,ks:Customer ID,0.8814066441923597
+2,wrong,rho:Quantity|Price,0.0008337362142444432
+3,true,ks:Quantity,0.8122379186333598
+3,true,ks:Price,1.3808764376735656
+3,true,ks:Customer ID,1.647147805959774
+3,true,rho:Quantity|Price,0.0010924398767886356
+3,wrong,ks:Quantity,1.2945596539173607
+3,wrong,ks:Price,0.8533187408811941
+3,wrong,ks:Customer ID,0.734411692503936
+3,wrong,rho:Quantity|Price,0.001686879713187574
+3,wrong,ks:Quantity,1.1044076079172607
+3,wrong,ks:Price,0.9631107675527035
+3,wrong,ks:Customer ID,0.9909332779185509
+3,wrong,rho:Quantity|Price,0.0011409296897124546
+3,wrong,ks:Quantity,0.8231848382483723
+3,wrong,ks:Price,0.5166917323450919
+3,wrong,ks:Customer ID,0.7657771973126623
+3,wrong,rho:Quantity|Price,0.0014678738691348025
+3,wrong,ks:Quantity,0.8598275914547341
+3,wrong,ks:Price,0.721849868538241
+3,wrong,ks:Customer ID,1.2792497435578418
+3,wrong,rho:Quantity|Price,0.0006118764024108399
+3,wrong,ks:Quantity,0.9035610049935209
+3,wrong,ks:Price,0.6437037587476812
+3,wrong,ks:Customer ID,0.7306900668226585
+3,wrong,rho:Quantity|Price,0.00017945378023555405
+3,wrong,ks:Quantity,0.45831795229020766
+3,wrong,ks:Price,0.8850816045634736
+3,wrong,ks:Customer ID,1.037452640995179
+3,wrong,rho:Quantity|Price,0.0006802095431012044
+3,wrong,ks:Quantity,1.0734035613388713
+3,wrong,ks:Price,0.4976052547044496
+3,wrong,ks:Customer ID,0.4616656289337312
+3,wrong,rho:Quantity|Price,0.0004589272119410083
+3,wrong,ks:Quantity,0.6991796288463489
+3,wrong,ks:Price,0.7142776191304757
+3,wrong,ks:Customer ID,1.0425195642885985
+3,wrong,rho:Quantity|Price,0.0013721041834121816
+3,wrong,ks:Quantity,0.9341936070123458
+3,wrong,ks:Price,0.7155767735277133
+3,wrong,ks:Customer ID,0.5278979242699795
+3,wrong,rho:Quantity|Price,0.0011092665261077106
+3,wrong,ks:Quantity,1.5554292068298896
+3,wrong,ks:Price,0.7084697936261709
+3,wrong,ks:Customer ID,0.5900286852168607
+3,wrong,rho:Quantity|Price,0.00274678806467311
+4,true,ks:Quantity,0.7289195440756598
+4,true,ks:Price,1.0314273930774511
+4,true,ks:Customer ID,0.708370795012306
+4,true,rho:Quantity|Price,0.001761884664914561
+4,wrong,ks:Quantity,0.9759332896701505
+4,wrong,ks:Price,0.5300797441066494
+4,wrong,ks:Customer ID,0.6606699615347921
+4,wrong,rho:Quantity|Price,0.0009400176083800742
+4,wrong,ks:Quantity,0.7056543341595007
+4,wrong,ks:Price,0.9971640090571259
+4,wrong,ks:Customer ID,0.5518746125921874
+4,wrong,rho:Quantity|Price,0.0005227663368785551
+4,wrong,ks:Quantity,1.0389280825670137
+4,wrong,ks:Price,0.904990110913629
+4,wrong,ks:Customer ID,0.9403817683928781
+4,wrong,rho:Quantity|Price,0.0003361197971518325
+4,wrong,ks:Quantity,0.799120007608082
+4,wrong,ks:Price,0.7123967581952306
+4,wrong,ks:Customer ID,0.6506333866533468
+4,wrong,rho:Quantity|Price,0.00015986510173781842
+4,wrong,ks:Quantity,0.7073474207292285
+4,wrong,ks:Price,0.9036079674666243
+4,wrong,ks:Customer ID,0.8875861840715649
+4,wrong,rho:Quantity|Price,0.0008811269054063069
+4,wrong,ks:Quantity,1.4660924724952895
+4,wrong,ks:Price,0.7707394868544801
+4,wrong,ks:Customer ID,1.0870658610209116
+4,wrong,rho:Quantity|Price,0.000761166137114289
+4,wrong,ks:Quantity,0.8924166662352382
+4,wrong,ks:Price,0.5503819740673902
+4,wrong,ks:Customer ID,1.215279648790839
+4,wrong,rho:Quantity|Price,0.001987841994198825
+4,wrong,ks:Quantity,0.9453840544189779
+4,wrong,ks:Price,0.726024174060735
+4,wrong,ks:Customer ID,0.7345969286997044
+4,wrong,rho:Quantity|Price,0.0005907422871144096
+4,wrong,ks:Quantity,0.7075347515012957
+4,wrong,ks:Price,0.8569121209869339
+4,wrong,ks:Customer ID,0.9550947700141613
+4,wrong,rho:Quantity|Price,0.0004077160346565179
+4,wrong,ks:Quantity,0.6215800738042395
+4,wrong,ks:Price,0.9490925249999315
+4,wrong,ks:Customer ID,1.102357520024231
+4,wrong,rho:Quantity|Price,0.0003560709989379534
+5,true,ks:Quantity,0.9225325597585472
+5,true,ks:Price,0.5010462475223859
+5,true,ks:Customer ID,0.9461226073142426
+5,true,rho:Quantity|Price,0.00017411600778628527
+5,wrong,ks:Quantity,1.1592764793362076
+5,wrong,ks:Price,0.9534777196713954
+5,wrong,ks:Customer ID,0.9563312798370732
+5,wrong,rho:Quantity|Price,0.001083447012338796
+5,wrong,ks:Quantity,0.781392457822823
+5,wrong,ks:Price,0.9025041600219412
+5,wrong,ks:Customer ID,1.2548382293386313
+5,wrong,rho:Quantity|Price,0.0008792654521147789
+5,wrong,ks:Quantity,0.7781224870001795
+5,wrong,ks:Price,0.6684129682277793
+5,wrong,ks:Customer ID,0.48425039165938005
+5,wrong,rho:Quantity|Price,0.0011090263839936842
+5,wrong,ks:Quantity,1.1793647691608864
+5,wrong,ks:Price,1.3881118107710781
+5,wrong,ks:Customer ID,1.0164355144636001
+5,wrong,rho:Quantity|Price,0.0006928831212454441
+5,wrong,ks:Quantity,1.0549594325538223
+5,wrong,ks:Price,1.2203145334622083
+5,wrong,ks:Customer ID,0.9981892926664486
+5,wrong,rho:Quantity|Price,0.002259533032248196
+5,wrong,ks:Quantity,0.4663250808651682
+5,wrong,ks:Price,1.1319497894032435
+5,wrong,ks:Customer ID,0.9783552672630565
+5,wrong,rho:Quantity|Price,0.003969573031092595
+5,wrong,ks:Quantity,0.9307205133528585
+5,wrong,ks:Price,1.317125299722468
+5,wrong,ks:Customer ID,1.255638781186872
+5,wrong,rho:Quantity|Price,0.0020018128917325306
+5,wrong,ks:Quantity,0.6872342453994409
+5,wrong,ks:Price,1.2833171443321316
+5,wrong,ks:Customer ID,1.0208422119700429
+5,wrong,rho:Quantity|Price,0.00039233839495956266
+5,wrong,ks:Quantity,1.6777554595011985
+5,wrong,ks:Price,0.7871481245524624
+5,wrong,ks:Customer ID,0.8161679477902312
+5,wrong,rho:Quantity|Price,0.0004205631202930838
+5,wrong,ks:Quantity,0.729777833000268
+5,wrong,ks:Price,1.419555099012034
+5,wrong,ks:Customer ID,0.7565279099112239
+5,wrong,rho:Quantity|Price,8.209059940094545e-06
+6,true,ks:Quantity,0.7916670519830993
+6,true,ks:Price,0.7242434400302337
+6,true,ks:Customer ID,0.599879191651476
+6,true,rho:Quantity|Price,0.0007307902129627227
+6,wrong,ks:Quantity,0.8943045100098796
+6,wrong,ks:Price,0.9312978724831175
+6,wrong,ks:Customer ID,0.8624809756166438
+6,wrong,rho:Quantity|Price,0.0002635959140919301
+6,wrong,ks:Quantity,0.8320196096096226
+6,wrong,ks:Price,0.842579747696981
+6,wrong,ks:Customer ID,0.9929183209941169
+6,wrong,rho:Quantity|Price,0.0005745849529587533
+6,wrong,ks:Quantity,1.1366285770495852
+6,wrong,ks:Price,0.9721198712368443
+6,wrong,ks:Customer ID,1.2504876795061088
+6,wrong,rho:Quantity|Price,0.00041591526948199026
+6,wrong,ks:Quantity,0.49416948557813833
+6,wrong,ks:Price,1.0843970652190473
+6,wrong,ks:Customer ID,0.6678772807057043
+6,wrong,rho:Quantity|Price,1.3871300160834303e-05
+6,wrong,ks:Quantity,1.234777605065289
+6,wrong,ks:Price,0.9530008024487951
+6,wrong,ks:Customer ID,0.7531781746587392
+6,wrong,rho:Quantity|Price,0.0006404684107086125
+6,wrong,ks:Quantity,0.8734122237146607
+6,wrong,ks:Price,0.6748092014500857
+6,wrong,ks:Customer ID,0.8197334234399848
+6,wrong,rho:Quantity|Price,0.0016494457152898022
+6,wrong,ks:Quantity,1.2782390431636497
+6,wrong,ks:Price,0.5951123392857679
+6,wrong,ks:Customer ID,0.6825166203259703
+6,wrong,rho:Quantity|Price,0.0005366247426189973
+6,wrong,ks:Quantity,1.211217474383929
+6,wrong,ks:Price,0.6155206452019767
+6,wrong,ks:Customer ID,1.5408271503912525
+6,wrong,rho:Quantity|Price,0.0005445808251216504
+6,wrong,ks:Quantity,0.8938935606755708
+6,wrong,ks:Price,0.6485405512268027
+6,wrong,ks:Customer ID,0.7123092062959528
+6,wrong,rho:Quantity|Price,0.0005152659978257361
+6,wrong,ks:Quantity,0.8820822876374639
+6,wrong,ks:Price,1.0095309762733458
+6,wrong,ks:Customer ID,0.7595604514855937
+6,wrong,rho:Quantity|Price,0.00040516907031641446
+7,true,ks:Quantity,0.7868403315107549
+7,true,ks:Price,0.7900531711862528
+7,true,ks:Customer ID,0.6075179033408792
+7,true,rho:Quantity|Price,0.0009283645647619358
+7,wrong,ks:Quantity,0.7074197450694012
+7,wrong,ks:Price,0.6200523041598575
+7,wrong,ks:Customer ID,0.75721339418251
+7,wrong,rho:Quantity|Price,0.002062088455519959
+7,wrong,ks:Quantity,0.4994975332086341
+7,wrong,ks:Price,0.8459904878197111
+7,wrong,ks:Customer ID,0.5495195376328239
+7,wrong,rho:Quantity|Price,0.0017960539014680165
+7,wrong,ks:Quantity,0.9543085534781142
+7,wrong,ks:Price,0.5694765157149335
+7,wrong,ks:Customer ID,0.999045150793169
+7,wrong,rho:Quantity|Price,0.002315102094698796
+7,wrong,ks:Quantity,0.629841567288713
+7,wrong,ks:Price,0.8635630640552739
+7,wrong,ks:Customer ID,0.637515531353801
+7,wrong,rho:Quantity|Price,0.00015720969922147852
+7,wrong,ks:Quantity,0.6518480584585505
+7,wrong,ks:Price,1.0057201737807702
+7,wrong,ks:Customer ID,1.1664357034603297
+7,wrong,rho:Quantity|Price,0.0002955390919448809
+7,wrong,ks:Quantity,1.0374196509118134
+7,wrong,ks:Price,1.1489480794773619
+7,wrong,ks:Customer ID,0.7559492252068399
+7,wrong,rho:Quantity|Price,0.002197902621015442
+7,wrong,ks:Quantity,0.6017689886321032
+7,wrong,ks:Price,0.6467577515404397
+7,wrong,ks:Customer ID,0.8129256938750791
+7,wrong,rho:Quantity|Price,0.0007289197463928377
+7,wrong,ks:Quantity,1.0709654408906681
+7,wrong,ks:Price,1.0842022445032478
+7,wrong,ks:Customer ID,1.1339899431393736
+7,wrong,rho:Quantity|Price,4.852780598323336e-05
+7,wrong,ks:Quantity,0.8383122751711225
+7,wrong,ks:Price,0.655695685968842
+7,wrong,ks:Customer ID,0.6151529480972983
+7,wrong,rho:Quantity|Price,0.0016382586969403412
+7,wrong,ks:Quantity,0.6059443969102009
+7,wrong,ks:Price,0.9631289949930585
+7,wrong,ks:Customer ID,0.9237991705370192
+7,wrong,rho:Quantity|Price,0.00010666189821350534
+8,true,ks:Quantity,0.5967765543107205
+8,true,ks:Price,0.5143266984875142
+8,true,ks:Customer ID,0.6925517752193509
+8,true,rho:Quantity|Price,0.0007163195327173776
+8,wrong,ks:Quantity,0.9178574164886202
+8,wrong,ks:Price,1.1728602934274577
+8,wrong,ks:Customer ID,1.8720397817510002
+8,wrong,rho:Quantity|Price,0.00042375883072939217
+8,wrong,ks:Quantity,0.8214072458190833
+8,wrong,ks:Price,0.4928143493130367
+8,wrong,ks:Customer ID,1.258209993111808
+8,wrong,rho:Quantity|Price,0.0010305491185615004
+8,wrong,ks:Quantity,1.1292409798664511
+8,wrong,ks:Price,0.5365929748589395
+8,wrong,ks:Customer ID,1.18014506665027
+8,wrong,rho:Quantity|Price,0.001532328953443642
+8,wrong,ks:Quantity,1.1049609789311323
+8,wrong,ks:Price,0.8365489816893461
+8,wrong,ks:Customer ID,0.6374173474216754
+8,wrong,rho:Quantity|Price,0.0005312898962092294
+8,wrong,ks:Quantity,0.7254598759356017
+8,wrong,ks:Price,1.2694198223984534
+8,wrong,ks:Customer ID,0.7704215680864241
+8,wrong,rho:Quantity|Price,0.0004384681380989247
+8,wrong,ks:Quantity,0.8633510551580118
+8,wrong,ks:Price,1.0512525650006381
+8,wrong,ks:Customer ID,0.7777049360688448
+8,wrong,rho:Quantity|Price,0.0003778685756769166
+8,wrong,ks:Quantity,0.8978968343086802
+8,wrong,ks:Price,0.6115441273599806
+8,wrong,ks:Customer ID,0.6159424450691748
+8,wrong,rho:Quantity|Price,0.001170312016264772
+8,wrong,ks:Quantity,0.9840142090611685
+8,wrong,ks:Price,0.9909095260765428
+8,wrong,ks:Customer ID,0.9259956860649707
+8,wrong,rho:Quantity|Price,0.0014577714138452656
+8,wrong,ks:Quantity,0.8957424633160765
+8,wrong,ks:Price,0.6499588339242363
+8,wrong,ks:Customer ID,0.6725859199614613
+8,wrong,rho:Quantity|Price,0.0007125269679301307
+8,wrong,ks:Quantity,1.1007710178862802
+8,wrong,ks:Price,1.1785408805667044
+8,wrong,ks:Customer ID,0.6415319014387464
+8,wrong,rho:Quantity|Price,0.00015477798834760708
+9,true,ks:Quantity,0.564222632165512
+9,true,ks:Price,0.8570464473173317
+9,true,ks:Customer ID,1.2299705512762784
+9,true,rho:Quantity|Price,0.00116443196582273
+9,wrong,ks:Quantity,1.4636941819162095
+9,wrong,ks:Price,0.5584683576127881
+9,wrong,ks:Customer ID,0.5891668848932794
+9,wrong,rho:Quantity|Price,0.0021654410029610174
+9,wrong,ks:Quantity,1.0978318433734062
+9,wrong,ks:Price,0.8288403397093332
+9,wrong,ks:Customer ID,0.6092037679825274
+9,wrong,rho:Quantity|Price,0.00044583093324151074
+9,wrong,ks:Quantity,0.9532274951208382
+9,wrong,ks:Price,0.8491477414042212
+9,wrong,ks:Customer ID,0.6823442571946805
+9,wrong,rho:Quantity|Price,0.0022982686118733007
+9,wrong,ks:Quantity,1.3037453411835644
+9,wrong,ks:Price,0.8006138682654244
+9,wrong,ks:Customer ID,0.6646935995447855
+9,wrong,rho:Quantity|Price,0.0024912012081914183
+9,wrong,ks:Quantity,1.240316594271885
+9,wrong,ks:Price,0.42674047908609103
+9,wrong,ks:Customer ID,0.8008853563188677
+9,wrong,rho:Quantity|Price,0.0016358674675829071
+9,wrong,ks:Quantity,0.9026401532980446
+9,wrong,ks:Price,0.6594269990936017
+9,wrong,ks:Customer ID,0.6762823202841916
+9,wrong,rho:Quantity|Price,0.0014852214137889722
+9,wrong,ks:Quantity,0.8833154854292815
+9,wrong,ks:Price,0.6837470620718408
+9,wrong,ks:Customer ID,0.586841446933078
+9,wrong,rho:Quantity|Price,0.00016280414384135206
+9,wrong,ks:Quantity,1.5598775180867712
+9,wrong,ks:Price,0.578012258342957
+9,wrong,ks:Customer ID,0.5171708366747286
+9,wrong,rho:Quantity|Price,0.0007330995105503987
+9,wrong,ks:Quantity,1.0508240762470353
+9,wrong,ks:Price,1.5849833676358576
+9,wrong,ks:Customer ID,0.6598739272211372
+9,wrong,rho:Quantity|Price,0.000268988470556224
+9,wrong,ks:Quantity,1.0031295025625784
+9,wrong,ks:Price,0.7143033490712234
+9,wrong,ks:Customer ID,0.854220027938059
+9,wrong,rho:Quantity|Price,0.0010442578933201167
+10,true,ks:Quantity,1.3593331735149377
+10,true,ks:Price,0.9904949378278689
+10,true,ks:Customer ID,1.056695293507573
+10,true,rho:Quantity|Price,0.0014295101269459964
+10,wrong,ks:Quantity,0.7976992901874966
+10,wrong,ks:Price,0.9079679286924563
+10,wrong,ks:Customer ID,1.1064130687587965
+10,wrong,rho:Quantity|Price,0.0014619513429779633
+10,wrong,ks:Quantity,0.7306716252079043
+10,wrong,ks:Price,0.6933379077169968
+10,wrong,ks:Customer ID,1.1597533465018897
+10,wrong,rho:Quantity|Price,0.0010513886579385941
+10,wrong,ks:Quantity,1.4226944102749477
+10,wrong,ks:Price,0.6631517934162641
+10,wrong,ks:Customer ID,1.1901431028153044
+10,wrong,rho:Quantity|Price,0.0003274098224342805
+10,wrong,ks:Quantity,1.4742984022116827
+10,wrong,ks:Price,0.676896848259836
+10,wrong,ks:Customer ID,0.8277916001139334
+10,wrong,rho:Quantity|Price,0.00047583750851820937
+10,wrong,ks:Quantity,0.6929542201011286
+10,wrong,ks:Price,0.5612832333232817
+10,wrong,ks:Customer ID,0.9927689295914653
+10,wrong,rho:Quantity|Price,0.0007237335622371519
+10,wrong,ks:Quantity,0.7009716377335922
+10,wrong,ks:Price,0.8225058638179411
+10,wrong,ks:Customer ID,1.007545105988003
+10,wrong,rho:Quantity|Price,0.00028833275204033097
+10,wrong,ks:Quantity,0.9594553318335922
+10,wrong,ks:Price,0.3758026088920994
+10,wrong,ks:Customer ID,0.7919672992632202
+10,wrong,rho:Quantity|Price,0.0016369469458694344
+10,wrong,ks:Quantity,0.8374835626933492
+10,wrong,ks:Price,1.0586886448727655
+10,wrong,ks:Customer ID,1.0121927830034665
+10,wrong,rho:Quantity|Price,0.00013690905314096925
+10,wrong,ks:Quantity,0.7073554753761356
+10,wrong,ks:Price,0.6974656891300859
+10,wrong,ks:Customer ID,1.4974787499440922
+10,wrong,rho:Quantity|Price,0.0013941757589069229
+10,wrong,ks:Quantity,0.8465234865330153
+10,wrong,ks:Price,1.5409917204920007
+10,wrong,ks:Customer ID,1.0959961582724569
+10,wrong,rho:Quantity|Price,0.0009701020065631619
+11,true,ks:Quantity,0.5497125325479227
+11,true,ks:Price,0.8752121615902848
+11,true,ks:Customer ID,0.6019208097627816
+11,true,rho:Quantity|Price,0.0006898238658841646
+11,wrong,ks:Quantity,0.9150416588654445
+11,wrong,ks:Price,1.2205804607498407
+11,wrong,ks:Customer ID,0.9662693290734865
+11,wrong,rho:Quantity|Price,0.0007662391633572609
+11,wrong,ks:Quantity,1.1212977476378307
+11,wrong,ks:Price,1.1270715758896868
+11,wrong,ks:Customer ID,1.1100929468145944
+11,wrong,rho:Quantity|Price,0.0003136996035169721
+11,wrong,ks:Quantity,0.7688135040000629
+11,wrong,ks:Price,1.2650742764717522
+11,wrong,ks:Customer ID,0.8358903284642557
+11,wrong,rho:Quantity|Price,0.0006630506550709418
+11,wrong,ks:Quantity,0.6805369584413284
+11,wrong,ks:Price,0.740505884446543
+11,wrong,ks:Customer ID,0.5218280947311804
+11,wrong,rho:Quantity|Price,0.0008352469249039501
+11,wrong,ks:Quantity,0.6537825929976582
+11,wrong,ks:Price,0.7065032793450482
+11,wrong,ks:Customer ID,0.9681733459426521
+11,wrong,rho:Quantity|Price,0.002434595663581503
+11,wrong,ks:Quantity,0.8941987246008419
+11,wrong,ks:Price,0.7487380854430579
+11,wrong,ks:Customer ID,0.6001928598884438
+11,wrong,rho:Quantity|Price,0.0004469580668219856
+11,wrong,ks:Quantity,0.9324787100024594
+11,wrong,ks:Price,0.889747046195628
+11,wrong,ks:Customer ID,0.5187441836024805
+11,wrong,rho:Quantity|Price,0.002270162572059529
+11,wrong,ks:Quantity,0.7953755865402318
+11,wrong,ks:Price,1.2630695035592807
+11,wrong,ks:Customer ID,0.6064983040871536
+11,wrong,rho:Quantity|Price,0.0004534491194469803
+11,wrong,ks:Quantity,0.8344924009979277
+11,wrong,ks:Price,1.1270234940661243
+11,wrong,ks:Customer ID,0.7114983587993243
+11,wrong,rho:Quantity|Price,0.0020985861136051517
+11,wrong,ks:Quantity,0.6075723337524417
+11,wrong,ks:Price,1.4791175086669237
+11,wrong,ks:Customer ID,0.8807847932579163
+11,wrong,rho:Quantity|Price,0.001179176444289525
+12,true,ks:Quantity,1.1124669477055011
+12,true,ks:Price,0.667390563412604
+12,true,ks:Customer ID,0.442027459711073
+12,true,rho:Quantity|Price,6.349389717557747e-05
+12,wrong,ks:Quantity,0.8509897968538821
+12,wrong,ks:Price,0.9323588690800328
+12,wrong,ks:Customer ID,1.4327598344935775
+12,wrong,rho:Quantity|Price,0.0008846897199024015
+12,wrong,ks:Quantity,0.7075921229077082
+12,wrong,ks:Price,1.0753195215410085
+12,wrong,ks:Customer ID,0.967115411870556
+12,wrong,rho:Quantity|Price,0.0011071962522413525
+12,wrong,ks:Quantity,0.7425329378285344
+12,wrong,ks:Price,0.862849465151596
+12,wrong,ks:Customer ID,0.6552447322240155
+12,wrong,rho:Quantity|Price,0.0007222578815673188
+12,wrong,ks:Quantity,0.8371987807219573
+12,wrong,ks:Price,0.9852704746910623
+12,wrong,ks:Customer ID,0.5716877476060218
+12,wrong,rho:Quantity|Price,0.0009601396818274772
+12,wrong,ks:Quantity,1.3821677536075594
+12,wrong,ks:Price,0.711201173830504
+12,wrong,ks:Customer ID,1.5229045304385607
+12,wrong,rho:Quantity|Price,0.0011650197884347832
+12,wrong,ks:Quantity,0.626765942299141
+12,wrong,ks:Price,0.9594883909978019
+12,wrong,ks:Customer ID,0.6385384005713924
+12,wrong,rho:Quantity|Price,0.0003248574787806572
+12,wrong,ks:Quantity,0.5086471849862101
+12,wrong,ks:Price,1.0364274602258043
+12,wrong,ks:Customer ID,0.5718340197191859
+12,wrong,rho:Quantity|Price,0.00031315728589935535
+12,wrong,ks:Quantity,0.8706690316985987
+12,wrong,ks:Price,1.0006930146542508
+12,wrong,ks:Customer ID,0.7965418950463274
+12,wrong,rho:Quantity|Price,0.0009356451342523409
+12,wrong,ks:Quantity,1.3062780756925916
+12,wrong,ks:Price,0.8030159004822682
+12,wrong,ks:Customer ID,0.8113312137880822
+12,wrong,rho:Quantity|Price,9.88128053044188e-05
+12,wrong,ks:Quantity,1.0121431342772644
+12,wrong,ks:Price,0.6632458424171584
+12,wrong,ks:Customer ID,1.0741146916716122
+12,wrong,rho:Quantity|Price,0.00032432798081258335
+13,true,ks:Quantity,0.7867893452935268
+13,true,ks:Price,0.8654662461682257
+13,true,ks:Customer ID,0.5064701773258201
+13,true,rho:Quantity|Price,0.0004880762660899562
+13,wrong,ks:Quantity,0.9011313901045621
+13,wrong,ks:Price,1.1162872473317698
+13,wrong,ks:Customer ID,0.8802122822850355
+13,wrong,rho:Quantity|Price,0.0010333689279593558
+13,wrong,ks:Quantity,1.0920454474730044
+13,wrong,ks:Price,0.8221182842399186
+13,wrong,ks:Customer ID,0.9882241041189063
+13,wrong,rho:Quantity|Price,0.0004551936638311789
+13,wrong,ks:Quantity,0.9754677234879997
+13,wrong,ks:Price,0.6550706565688649
+13,wrong,ks:Customer ID,0.8983858418301676
+13,wrong,rho:Quantity|Price,0.0015869277174947545
+13,wrong,ks:Quantity,0.7071369637943312
+13,wrong,ks:Price,0.8206148312417191
+13,wrong,ks:Customer ID,0.6808447619260067
+13,wrong,rho:Quantity|Price,0.0006938803781022122
+13,wrong,ks:Quantity,1.0255173941869353
+13,wrong,ks:Price,0.9192488095677034
+13,wrong,ks:Customer ID,0.7724907101506627
+13,wrong,rho:Quantity|Price,0.0014088448864284049
+13,wrong,ks:Quantity,0.692115410609367
+13,wrong,ks:Price,1.1587035648649326
+13,wrong,ks:Customer ID,0.9487866551905613
+13,wrong,rho:Quantity|Price,0.0015478295371602541
+13,wrong,ks:Quantity,0.7401843529961272
+13,wrong,ks:Price,0.7858157815469693
+13,wrong,ks:Customer ID,0.8979954425153949
+13,wrong,rho:Quantity|Price,0.0011868507434462758
+13,wrong,ks:Quantity,1.3833574863054
+13,wrong,ks:Price,1.0649476284424637
+13,wrong,ks:Customer ID,0.769406145389433
+13,wrong,rho:Quantity|Price,0.0017976991003602462
+13,wrong,ks:Quantity,0.6769317732685168
+13,wrong,ks:Price,0.9905014528545106
+13,wrong,ks:Customer ID,0.88563121827526
+13,wrong,rho:Quantity|Price,0.0007219651340514075
+13,wrong,ks:Quantity,0.811568409104177
+13,wrong,ks:Price,0.8172498019857508
+13,wrong,ks:Customer ID,0.5659962216290433
+13,wrong,rho:Quantity|Price,0.0016274656010453917
+14,true,ks:Quantity,0.958235886277345
+14,true,ks:Price,0.9626338978663503
+14,true,ks:Customer ID,0.7938264196269608
+14,true,rho:Quantity|Price,0.002065494554843213
+14,wrong,ks:Quantity,1.1207874472295711
+14,wrong,ks:Price,0.9315288793232266
+14,wrong,ks:Customer ID,1.0151257678193752
+14,wrong,rho:Quantity|Price,0.0002346094883654141
+14,wrong,ks:Quantity,0.46452353438662797
+14,wrong,ks:Price,0.7745751765589616
+14,wrong,ks:Customer ID,1.04392020376257
+14,wrong,rho:Quantity|Price,0.0010568843573170025
+14,wrong,ks:Quantity,0.9676287088096848
+14,wrong,ks:Price,1.0744559786422123
+14,wrong,ks:Customer ID,0.9703080884334003
+14,wrong,rho:Quantity|Price,0.0012020284178210212
+14,wrong,ks:Quantity,1.2954547196284623
+14,wrong,ks:Price,0.49367346951852825
+14,wrong,ks:Customer ID,0.5288474809506545
+14,wrong,rho:Quantity|Price,0.00010156867613486324
+14,wrong,ks:Quantity,0.7775080690944483
+14,wrong,ks:Price,0.6576938007395093
+14,wrong,ks:Customer ID,0.8386188749900568
+14,wrong,rho:Quantity|Price,0.0014508851009734046
+14,wrong,ks:Quantity,0.6362557150873178
+14,wrong,ks:Price,0.9481817795899647
+14,wrong,ks:Customer ID,1.222576755962326
+14,wrong,rho:Quantity|Price,0.0008003194257485193
+14,wrong,ks:Quantity,0.7206990778392071
+14,wrong,ks:Price,0.8375215203959022
+14,wrong,ks:Customer ID,0.8072363595680123
+14,wrong,rho:Quantity|Price,0.00036914869747615227
+14,wrong,ks:Quantity,0.5778846922886602
+14,wrong,ks:Price,1.0372216708606035
+14,wrong,ks:Customer ID,0.9865385302890467
+14,wrong,rho:Quantity|Price,0.0017119663542479436
+14,wrong,ks:Quantity,1.1221957954996031
+14,wrong,ks:Price,0.7840743276320803
+14,wrong,ks:Customer ID,0.8656001715204041
+14,wrong,rho:Quantity|Price,0.0013413551597661211
+14,wrong,ks:Quantity,1.1711230050161834
+14,wrong,ks:Price,0.7874187490004139
+14,wrong,ks:Customer ID,0.7421356790386775
+14,wrong,rho:Quantity|Price,0.0008216611181262561
+15,true,ks:Quantity,1.3103268390202139
+15,true,ks:Price,0.7471248446533516
+15,true,ks:Customer ID,0.9083054879534515
+15,true,rho:Quantity|Price,0.0002346715159132065
+15,wrong,ks:Quantity,1.347724923214481
+15,wrong,ks:Price,1.3854438955694381
+15,wrong,ks:Customer ID,1.2428280456207081
+15,wrong,rho:Quantity|Price,0.0018389352580877622
+15,wrong,ks:Quantity,0.6131649694221493
+15,wrong,ks:Price,0.859100313803991
+15,wrong,ks:Customer ID,0.6303006161558583
+15,wrong,rho:Quantity|Price,0.0005023437595718845
+15,wrong,ks:Quantity,1.6867904145971249
+15,wrong,ks:Price,0.8295683440559403
+15,wrong,ks:Customer ID,1.2617632273844168
+15,wrong,rho:Quantity|Price,0.00013433595202225578
+15,wrong,ks:Quantity,0.4738215398167928
+15,wrong,ks:Price,1.2364959720652848
+15,wrong,ks:Customer ID,1.0012579507553259
+15,wrong,rho:Quantity|Price,0.0016090070387197548
+15,wrong,ks:Quantity,0.4311525326182343
+15,wrong,ks:Price,0.7268244819825593
+15,wrong,ks:Customer ID,0.7198205906661845
+15,wrong,rho:Quantity|Price,0.001045794090220914
+15,wrong,ks:Quantity,1.2179236421281419
+15,wrong,ks:Price,1.5063019715523343
+15,wrong,ks:Customer ID,0.7877980642860557
+15,wrong,rho:Quantity|Price,0.001026791358195741
+15,wrong,ks:Quantity,0.8257593259320981
+15,wrong,ks:Price,1.3137308457395982
+15,wrong,ks:Customer ID,0.695844695613181
+15,wrong,rho:Quantity|Price,0.0007543961542981607
+15,wrong,ks:Quantity,0.8675001122790821
+15,wrong,ks:Price,0.4799299530000339
+15,wrong,ks:Customer ID,1.279156753402204
+15,wrong,rho:Quantity|Price,0.0023798271005412343
+15,wrong,ks:Quantity,0.7630115011933047
+15,wrong,ks:Price,0.5818453111928579
+15,wrong,ks:Customer ID,0.7739950964405786
+15,wrong,rho:Quantity|Price,0.001689538059265136
+15,wrong,ks:Quantity,1.2053950736670747
+15,wrong,ks:Price,1.0403632516599288
+15,wrong,ks:Customer ID,1.1249605457734209
+15,wrong,rho:Quantity|Price,3.70510179780613e-05
+16,true,ks:Quantity,0.5958867489482074
+16,true,ks:Price,0.5919380926538916
+16,true,ks:Customer ID,1.0243840990953106
+16,true,rho:Quantity|Price,0.0015539600990366138
+16,wrong,ks:Quantity,1.0889579744291393
+16,wrong,ks:Price,0.9444212987237705
+16,wrong,ks:Customer ID,0.6618573732152639
+16,wrong,rho:Quantity|Price,0.0011389693007311304
+16,wrong,ks:Quantity,1.1019113765412905
+16,wrong,ks:Price,0.618079790258814
+16,wrong,ks:Customer ID,1.1769769033966777
+16,wrong,rho:Quantity|Price,0.00020283379373366086
+16,wrong,ks:Quantity,1.0258644718427359
+16,wrong,ks:Price,1.4752278582073342
+16,wrong,ks:Customer ID,1.2872120179863333
+16,wrong,rho:Quantity|Price,0.0008375794394275616
+16,wrong,ks:Quantity,0.6731952299842145
+16,wrong,ks:Price,0.7010354444779827
+16,wrong,ks:Customer ID,0.9930383787528545
+16,wrong,rho:Quantity|Price,0.00020306416412900827
+16,wrong,ks:Quantity,0.7956408443376392
+16,wrong,ks:Price,0.7732017564742606
+16,wrong,ks:Customer ID,1.0928024946778838
+16,wrong,rho:Quantity|Price,0.0007578075112479244
+16,wrong,ks:Quantity,1.2443454053077259
+16,wrong,ks:Price,0.8308237065400637
+16,wrong,ks:Customer ID,0.8744913018435971
+16,wrong,rho:Quantity|Price,0.0008003670820690086
+16,wrong,ks:Quantity,0.8106688058847805
+16,wrong,ks:Price,1.2591404330680738
+16,wrong,ks:Customer ID,0.6958948469396015
+16,wrong,rho:Quantity|Price,0.0007329289966530057
+16,wrong,ks:Quantity,1.1626853706143794
+16,wrong,ks:Price,1.0048800730371708
+16,wrong,ks:Customer ID,1.4424959516178186
+16,wrong,rho:Quantity|Price,9.303105276616314e-05
+16,wrong,ks:Quantity,1.1851935278696628
+16,wrong,ks:Price,1.5935642071425233
+16,wrong,ks:Customer ID,0.5544982321599168
+16,wrong,rho:Quantity|Price,0.0010815849227618851
+16,wrong,ks:Quantity,0.7866512587292115
+16,wrong,ks:Price,0.8745650243250889
+16,wrong,ks:Customer ID,0.8058448387644354
+16,wrong,rho:Quantity|Price,0.0011269880516736558
+17,true,ks:Quantity,0.5793693885104116
+17,true,ks:Price,1.598034154692008
+17,true,ks:Customer ID,1.150035156478388
+17,true,rho:Quantity|Price,0.0003737491834963715
+17,wrong,ks:Quantity,0.6481604618067247
+17,wrong,ks:Price,0.6023819082243742
+17,wrong,ks:Customer ID,0.8377520738417651
+17,wrong,rho:Quantity|Price,0.0006582960738861032
+17,wrong,ks:Quantity,0.8009629789842257
+17,wrong,ks:Price,0.7275312273406717
+17,wrong,ks:Customer ID,0.7120203961453968
+17,wrong,rho:Quantity|Price,0.0009341743923207919
+17,wrong,ks:Quantity,0.6267042756703086
+17,wrong,ks:Price,1.2767069181746324
+17,wrong,ks:Customer ID,0.8562797228321261
+17,wrong,rho:Quantity|Price,0.00031398052320439176
+17,wrong,ks:Quantity,0.8883990486430039
+17,wrong,ks:Price,0.7521607854943183
+17,wrong,ks:Customer ID,0.7533902977538417
+17,wrong,rho:Quantity|Price,0.00020036028758679223
+17,wrong,ks:Quantity,0.78531878981096
+17,wrong,ks:Price,1.2318602265701324
+17,wrong,ks:Customer ID,0.8394005476304337
+17,wrong,rho:Quantity|Price,4.59271545579373e-06
+17,wrong,ks:Quantity,1.3105913843636914
+17,wrong,ks:Price,0.7169154774331481
+17,wrong,ks:Customer ID,1.057676517003007
+17,wrong,rho:Quantity|Price,0.0003354402387538542
+17,wrong,ks:Quantity,0.613890035093319
+17,wrong,ks:Price,0.822263002821344
+17,wrong,ks:Customer ID,0.7438499203933343
+17,wrong,rho:Quantity|Price,0.0017329596639995436
+17,wrong,ks:Quantity,0.9780342468884556
+17,wrong,ks:Price,0.6094769130683363
+17,wrong,ks:Customer ID,0.6060858059774052
+17,wrong,rho:Quantity|Price,0.00035177540837149924
+17,wrong,ks:Quantity,0.6429355490961391
+17,wrong,ks:Price,1.2052741817488761
+17,wrong,ks:Customer ID,0.5524711731813837
+17,wrong,rho:Quantity|Price,0.0010346930178479405
+17,wrong,ks:Quantity,1.005366788206858
+17,wrong,ks:Price,0.7196331572204833
+17,wrong,ks:Customer ID,0.726169929839434
+17,wrong,rho:Quantity|Price,0.0008228961250545609
+18,true,ks:Quantity,0.6430690888657538
+18,true,ks:Price,1.2808364463898312
+18,true,ks:Customer ID,1.107122595669587
+18,true,rho:Quantity|Price,0.0007872084355571568
+18,wrong,ks:Quantity,1.1202086788477001
+18,wrong,ks:Price,0.8619581513212826
+18,wrong,ks:Customer ID,1.100445654975388
+18,wrong,rho:Quantity|Price,0.00032413400270153215
+18,wrong,ks:Quantity,1.3984263811841013
+18,wrong,ks:Price,0.6599567778885832
+18,wrong,ks:Customer ID,0.8018856394807332
+18,wrong,rho:Quantity|Price,0.001929437857683247
+18,wrong,ks:Quantity,1.2423141346984592
+18,wrong,ks:Price,1.200712041330828
+18,wrong,ks:Customer ID,1.2876799164231447
+18,wrong,rho:Quantity|Price,0.0002994234369662104
+18,wrong,ks:Quantity,0.6739204709146307
+18,wrong,ks:Price,0.840847992752264
+18,wrong,ks:Customer ID,0.8061924404303066
+18,wrong,rho:Quantity|Price,0.0010581087021906016
+18,wrong,ks:Quantity,0.663021949850505
+18,wrong,ks:Price,0.9879664360606942
+18,wrong,ks:Customer ID,0.7583270233174837
+18,wrong,rho:Quantity|Price,0.0005504829273460571
+18,wrong,ks:Quantity,1.0918755933068365
+18,wrong,ks:Price,0.5193331079191039
+18,wrong,ks:Customer ID,0.9366983034330586
+18,wrong,rho:Quantity|Price,0.0002688464403313467
+18,wrong,ks:Quantity,0.6487418902632639
+18,wrong,ks:Price,0.9013514513936617
+18,wrong,ks:Customer ID,0.5928338728097828
+18,wrong,rho:Quantity|Price,0.0010836607451350968
+18,wrong,ks:Quantity,1.0770111468395673
+18,wrong,ks:Price,0.9570059438938194
+18,wrong,ks:Customer ID,0.9382917715448461
+18,wrong,rho:Quantity|Price,0.00026793538445721223
+18,wrong,ks:Quantity,0.6121928304556565
+18,wrong,ks:Price,1.0807180334097315
+18,wrong,ks:Customer ID,1.1951814095400972
+18,wrong,rho:Quantity|Price,0.0009937758259007071
+18,wrong,ks:Quantity,0.7820358982585413
+18,wrong,ks:Price,1.1178178986787213
+18,wrong,ks:Customer ID,0.8843999975767506
+18,wrong,rho:Quantity|Price,0.0005288647133493225
+19,true,ks:Quantity,0.6512875082360592
+19,true,ks:Price,1.2598361497174038
+19,true,ks:Customer ID,0.8292967266152845
+19,true,rho:Quantity|Price,0.0006616973635449245
+19,wrong,ks:Quantity,0.4290592352156671
+19,wrong,ks:Price,0.5236898236965764
+19,wrong,ks:Customer ID,1.1524703409006192
+19,wrong,rho:Quantity|Price,0.0006471188025009888
+19,wrong,ks:Quantity,0.8122709636958861
+19,wrong,ks:Price,1.0062393376027685
+19,wrong,ks:Customer ID,0.8903231417516065
+19,wrong,rho:Quantity|Price,9.072623080520337e-05
+19,wrong,ks:Quantity,0.958335860279081
+19,wrong,ks:Price,0.5131929380031673
+19,wrong,ks:Customer ID,0.747246585132195
+19,wrong,rho:Quantity|Price,0.00114151551272404
+19,wrong,ks:Quantity,0.6949870521201177
+19,wrong,ks:Price,0.8110829643371721
+19,wrong,ks:Customer ID,0.6501585099831656
+19,wrong,rho:Quantity|Price,0.0013529298404038295
+19,wrong,ks:Quantity,1.3482541334903264
+19,wrong,ks:Price,0.6051737522327603
+19,wrong,ks:Customer ID,0.7770858073354856
+19,wrong,rho:Quantity|Price,1.3947950334361217e-05
+19,wrong,ks:Quantity,1.6295462172498276
+19,wrong,ks:Price,0.6815781582449525
+19,wrong,ks:Customer ID,0.6617321564363035
+19,wrong,rho:Quantity|Price,0.0014507626356650288
+19,wrong,ks:Quantity,0.52244319802988
+19,wrong,ks:Price,0.8833615713666554
+19,wrong,ks:Customer ID,0.6699172227698086
+19,wrong,rho:Quantity|Price,0.0005965379154088021
+19,wrong,ks:Quantity,0.4994932968052705
+19,wrong,ks:Price,0.8692710645013504
+19,wrong,ks:Customer ID,1.2440785106576655
+19,wrong,rho:Quantity|Price,0.001596049143819325
+19,wrong,ks:Quantity,0.9070924812490561
+19,wrong,ks:Price,1.0032302666148702
+19,wrong,ks:Customer ID,1.1962367572412256
+19,wrong,rho:Quantity|Price,0.00014073157274417268
+19,wrong,ks:Quantity,1.0168394509251977
+19,wrong,ks:Price,0.6496166772191803
+19,wrong,ks:Customer ID,0.7404191185969458
+19,wrong,rho:Quantity|Price,0.0006133679531703708

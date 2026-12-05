@@ -1,0 +1,5 @@
+test,AUC,mean_true,mean_wrong
+ks:customer_idx,0.537,0.8688,0.8414
+ks:freight_value,0.528,0.8553,0.8855
+ks:price,0.599,0.802,0.9091
+rho:price|freight_value,0.895,0.0097,0.0022

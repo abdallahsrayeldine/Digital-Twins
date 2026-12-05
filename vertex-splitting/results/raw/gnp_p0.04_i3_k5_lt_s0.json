@@ -1,0 +1,40 @@
+{
+ "graph": "gnp_p0.04_i3",
+ "k": 5,
+ "algo": "lt",
+ "seed": 0,
+ "success": true,
+ "time": 0.01549530029296875,
+ "metadata": {
+  "noise": 10,
+  "seed": 0,
+  "edges_added": 56,
+  "edges_removed": 28
+ },
+ "n0": 100,
+ "m0": 204,
+ "nodes_added": 0,
+ "components_before": 1,
+ "components_after": 1,
+ "anonymous": true,
+ "measures": {
+  "largest_eigenvalue": 4.952374155062876,
+  "algebraic_connectivity": 0.893837837164592,
+  "avg_shortest_path": 3.158989898989899,
+  "harmonic_mean_dist": 2.7901209052392266,
+  "modularity": 0.4263525564803805,
+  "transitivity": 0.04671857619577308,
+  "subgraph_centrality": 6.599615461991109
+ },
+ "errors": {
+  "largest_eigenvalue": 0.0001283713692891983,
+  "algebraic_connectivity": 1.9602718067774678,
+  "avg_shortest_path": 0.06706043791938462,
+  "harmonic_mean_dist": 0.05459994175320192,
+  "modularity": 0.05832247156723106,
+  "transitivity": 0.34618712049548506,
+  "subgraph_centrality": 0.1231683626676427
+ },
+ "avg_error": 0.3728197875071003,
+ "precision_error": 0.8972263176667596
+}

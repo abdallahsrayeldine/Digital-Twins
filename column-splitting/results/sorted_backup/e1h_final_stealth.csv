@@ -1,0 +1,37 @@
+task,detector,AUC,perm_mean,perm_p05,perm_p95
+T1 row shares vs row covers,single: entropy,0.503,,,
+T1 row shares vs row covers,single: distinct,0.5,,,
+T1 row shares vs row covers,single: ks_uniform,0.527,,,
+T1 row shares vs row covers,single: lag1,0.572,,,
+T1 row shares vs row covers,single: zlib,0.542,,,
+T1 row shares vs row covers,single: inv_const,0.5,,,
+T1 row shares vs row covers,single: max_nmi,0.518,,,
+T1 row shares vs row covers,logistic regression LORO-CV,0.553,0.5,0.453,0.547
+T1 row shares vs row covers,gradient boosting LORO-CV,0.552,0.508,0.462,0.569
+T2 context shares vs context covers,single: entropy,0.533,,,
+T2 context shares vs context covers,single: distinct,0.5,,,
+T2 context shares vs context covers,single: ks_uniform,0.519,,,
+T2 context shares vs context covers,single: lag1,0.524,,,
+T2 context shares vs context covers,single: zlib,0.506,,,
+T2 context shares vs context covers,single: inv_const,0.5,,,
+T2 context shares vs context covers,single: max_nmi,0.504,,,
+T2 context shares vs context covers,logistic regression LORO-CV,0.472,0.501,0.382,0.589
+T2 context shares vs context covers,gradient boosting LORO-CV,0.436,0.496,0.39,0.589
+T3a eq wide shares vs 33-bit covers,single: entropy,0.521,,,
+T3a eq wide shares vs 33-bit covers,single: distinct,0.522,,,
+T3a eq wide shares vs 33-bit covers,single: ks_uniform,0.512,,,
+T3a eq wide shares vs 33-bit covers,single: lag1,0.521,,,
+T3a eq wide shares vs 33-bit covers,single: zlib,0.516,,,
+T3a eq wide shares vs 33-bit covers,single: inv_const,0.5,,,
+T3a eq wide shares vs 33-bit covers,single: max_nmi,0.513,,,
+T3a eq wide shares vs 33-bit covers,logistic regression LORO-CV,0.487,0.501,0.355,0.594
+T3a eq wide shares vs 33-bit covers,gradient boosting LORO-CV,0.556,0.492,0.35,0.607
+T3b sum shares vs 64-bit covers,single: entropy,0.5,,,
+T3b sum shares vs 64-bit covers,single: distinct,0.5,,,
+T3b sum shares vs 64-bit covers,single: ks_uniform,0.5,,,
+T3b sum shares vs 64-bit covers,single: lag1,0.5,,,
+T3b sum shares vs 64-bit covers,single: zlib,0.5,,,
+T3b sum shares vs 64-bit covers,single: inv_const,0.5,,,
+T3b sum shares vs 64-bit covers,single: max_nmi,0.5,,,
+T3b sum shares vs 64-bit covers,logistic regression LORO-CV,0.5,0.5,0.5,0.5
+T3b sum shares vs 64-bit covers,gradient boosting LORO-CV,0.5,0.5,0.5,0.5

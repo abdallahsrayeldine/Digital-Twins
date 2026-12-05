@@ -1,0 +1,5 @@
+attr,key,tv
+Price,true,0.029
+Price,wrong,0.885
+Quantity,true,0.037
+Quantity,wrong,0.922

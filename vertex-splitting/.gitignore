@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The vertex-splitting authors
+# SPDX-License-Identifier: Apache-2.0
+__pycache__/
+*.pyc
+.venv/
+build/
+code/datasets/
+code/Liu_Terzi.py

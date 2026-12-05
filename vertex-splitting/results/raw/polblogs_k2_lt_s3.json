@@ -1,0 +1,40 @@
+{
+ "graph": "polblogs",
+ "k": 2,
+ "algo": "lt",
+ "seed": 3,
+ "success": true,
+ "time": 0.3921811580657959,
+ "metadata": {
+  "noise": 10,
+  "seed": 3,
+  "edges_added": 133,
+  "edges_removed": 163
+ },
+ "n0": 1224,
+ "m0": 16715,
+ "nodes_added": 0,
+ "components_before": 2,
+ "components_after": 2,
+ "anonymous": true,
+ "measures": {
+  "largest_eigenvalue": 73.87619780355409,
+  "algebraic_connectivity": 0.0,
+  "avg_shortest_path": 2.7278263235710045,
+  "harmonic_mean_dist": 2.50674456633871,
+  "modularity": 0.4232972235186186,
+  "transitivity": 0.22632985425283264,
+  "subgraph_centrality": 9.913884931039648e+28
+ },
+ "errors": {
+  "largest_eigenvalue": 0.00277828701648543,
+  "algebraic_connectivity": 0.0,
+  "avg_shortest_path": 0.0035445643646349824,
+  "harmonic_mean_dist": 0.0018809163321973296,
+  "modularity": 0.00850560869886675,
+  "transitivity": 0.0016433852462510873,
+  "subgraph_centrality": 0.1860214601921145
+ },
+ "avg_error": 0.02919631740722144,
+ "precision_error": 0.029932336026902817
+}

@@ -1,0 +1,37 @@
+{
+ "graph": "football",
+ "k": 2,
+ "algo": "greedy",
+ "seed": null,
+ "success": true,
+ "time": 0.0005812644958496094,
+ "metadata": {
+  "splits": 2
+ },
+ "n0": 115,
+ "m0": 613,
+ "nodes_added": 2,
+ "components_before": 1,
+ "components_after": 1,
+ "anonymous": true,
+ "measures": {
+  "largest_eigenvalue": 10.761815292214107,
+  "algebraic_connectivity": 0.8621510026097224,
+  "avg_shortest_path": 2.5455349248452697,
+  "harmonic_mean_dist": 2.2475656340391708,
+  "modularity": 0.5742158081161565,
+  "transitivity": 0.40524193548387094,
+  "subgraph_centrality": 682.9290748327396
+ },
+ "errors": {
+  "largest_eigenvalue": 0.0017394795303770046,
+  "algebraic_connectivity": 0.4090814244330597,
+  "avg_shortest_path": 0.014900640614985389,
+  "harmonic_mean_dist": 0.012290303619326105,
+  "modularity": 0.010513868235262144,
+  "transitivity": 0.004905913977290006,
+  "subgraph_centrality": 0.030422577341014032
+ },
+ "avg_error": 0.0691220296787592,
+ "precision_error": 0.018836408140228467
+}

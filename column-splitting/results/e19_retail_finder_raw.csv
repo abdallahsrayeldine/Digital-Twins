@@ -1,0 +1,61 @@
+dataset,rep,layout,attr,level,hit,chance,chance_within_level
+retail,0,spread3,Quantity,row,False,0.1,0.125
+retail,0,spread3,Price,row,False,0.1,0.125
+retail,0,spread3,Customer ID,ctx,False,0.1,0.5
+retail,0,spread1,Quantity,row,False,0.041666666666666664,0.05
+retail,0,spread1,Price,row,False,0.041666666666666664,0.05
+retail,0,spread1,Customer ID,ctx,False,0.041666666666666664,0.25
+retail,1,spread3,Quantity,row,False,0.1,0.125
+retail,1,spread3,Price,row,False,0.1,0.125
+retail,1,spread3,Customer ID,ctx,True,0.1,0.5
+retail,1,spread1,Quantity,row,False,0.041666666666666664,0.05
+retail,1,spread1,Price,row,False,0.041666666666666664,0.05
+retail,1,spread1,Customer ID,ctx,False,0.041666666666666664,0.25
+retail,2,spread3,Quantity,row,False,0.1,0.125
+retail,2,spread3,Price,row,False,0.1,0.125
+retail,2,spread3,Customer ID,ctx,True,0.1,0.5
+retail,2,spread1,Quantity,row,False,0.041666666666666664,0.05
+retail,2,spread1,Price,row,False,0.041666666666666664,0.05
+retail,2,spread1,Customer ID,ctx,True,0.041666666666666664,0.25
+retail,3,spread3,Quantity,row,False,0.1,0.125
+retail,3,spread3,Price,row,False,0.1,0.125
+retail,3,spread3,Customer ID,ctx,False,0.1,0.5
+retail,3,spread1,Quantity,row,False,0.041666666666666664,0.05
+retail,3,spread1,Price,row,False,0.041666666666666664,0.05
+retail,3,spread1,Customer ID,ctx,True,0.041666666666666664,0.25
+retail,4,spread3,Quantity,row,False,0.1,0.125
+retail,4,spread3,Price,row,False,0.1,0.125
+retail,4,spread3,Customer ID,ctx,False,0.1,0.5
+retail,4,spread1,Quantity,row,False,0.041666666666666664,0.05
+retail,4,spread1,Price,row,False,0.041666666666666664,0.05
+retail,4,spread1,Customer ID,ctx,False,0.041666666666666664,0.25
+retail,5,spread3,Quantity,row,False,0.1,0.125
+retail,5,spread3,Price,row,False,0.1,0.125
+retail,5,spread3,Customer ID,ctx,True,0.1,0.5
+retail,5,spread1,Quantity,row,False,0.041666666666666664,0.05
+retail,5,spread1,Price,row,False,0.041666666666666664,0.05
+retail,5,spread1,Customer ID,ctx,True,0.041666666666666664,0.25
+retail,6,spread3,Quantity,row,False,0.1,0.125
+retail,6,spread3,Price,row,False,0.1,0.125
+retail,6,spread3,Customer ID,ctx,True,0.1,0.5
+retail,6,spread1,Quantity,row,False,0.041666666666666664,0.05
+retail,6,spread1,Price,row,False,0.041666666666666664,0.05
+retail,6,spread1,Customer ID,ctx,False,0.041666666666666664,0.25
+retail,7,spread3,Quantity,row,False,0.1,0.125
+retail,7,spread3,Price,row,False,0.1,0.125
+retail,7,spread3,Customer ID,ctx,True,0.1,0.5
+retail,7,spread1,Quantity,row,False,0.041666666666666664,0.05
+retail,7,spread1,Price,row,False,0.041666666666666664,0.05
+retail,7,spread1,Customer ID,ctx,False,0.041666666666666664,0.25
+retail,8,spread3,Quantity,row,False,0.1,0.125
+retail,8,spread3,Price,row,False,0.1,0.125
+retail,8,spread3,Customer ID,ctx,True,0.1,0.5
+retail,8,spread1,Quantity,row,False,0.041666666666666664,0.05
+retail,8,spread1,Price,row,False,0.041666666666666664,0.05
+retail,8,spread1,Customer ID,ctx,False,0.041666666666666664,0.25
+retail,9,spread3,Quantity,row,False,0.1,0.125
+retail,9,spread3,Price,row,False,0.1,0.125
+retail,9,spread3,Customer ID,ctx,False,0.1,0.5
+retail,9,spread1,Quantity,row,False,0.041666666666666664,0.05
+retail,9,spread1,Price,row,False,0.041666666666666664,0.05
+retail,9,spread1,Customer ID,ctx,True,0.041666666666666664,0.25

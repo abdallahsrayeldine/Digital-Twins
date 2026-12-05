@@ -1,0 +1,44 @@
+{
+ "graph": "gnp_p0.1_i30",
+ "k": 5,
+ "algo": "lex",
+ "seed": null,
+ "success": true,
+ "time": 0.061545610427856445,
+ "metadata": {
+  "splits": 5,
+  "planner": "greedy",
+  "greedy_splits": 5,
+  "lower_bound": 2,
+  "plan_time": 0.02798175811767578,
+  "realize_time": 0.03356194496154785,
+  "forced_greedy_steps": 0,
+  "disconnecting_splits": 0
+ },
+ "n0": 100,
+ "m0": 493,
+ "nodes_added": 5,
+ "components_before": 1,
+ "components_after": 1,
+ "anonymous": true,
+ "measures": {
+  "largest_eigenvalue": 10.146996045400194,
+  "algebraic_connectivity": 3.092748746526313,
+  "avg_shortest_path": 2.307326007326007,
+  "harmonic_mean_dist": 2.0870229980251,
+  "modularity": 0.26760447481783506,
+  "transitivity": 0.08971211783084133,
+  "subgraph_centrality": 259.4591411799533
+ },
+ "errors": {
+  "largest_eigenvalue": 0.05543551112255349,
+  "algebraic_connectivity": 0.08929094263872124,
+  "avg_shortest_path": 0.029128107429204977,
+  "harmonic_mean_dist": 0.028860175944183285,
+  "modularity": 0.0487185481794581,
+  "transitivity": 0.0015747239500761324,
+  "subgraph_centrality": 0.4585053322536047
+ },
+ "avg_error": 0.1016447630739717,
+ "precision_error": 0.6122552693076191
+}

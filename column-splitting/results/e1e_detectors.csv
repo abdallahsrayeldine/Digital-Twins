@@ -1,0 +1,10 @@
+detector,AUC_shares_vs_covers,AUC_shares_vs_ordinary,sd
+single: entropy,0.514,,
+single: distinct,0.5,,
+single: ks_uniform,0.505,,
+single: lag1,0.51,,
+single: zlib,0.528,,
+single: inv_const,0.502,,
+single: max_nmi,0.501,,
+logistic regression (leave-one-repetition-out),0.449,0.229,0.085
+gradient boosting (leave-one-repetition-out),0.387,0.75,0.091

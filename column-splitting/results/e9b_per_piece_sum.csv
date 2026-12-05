@@ -1,0 +1,2 @@
+pieces,exact_sum,tag_entropy_bits,tag_vs_quantity_octile_MI_bits,stored_bytes_per_row_A,stored_bytes_per_row_Bprime,server_secs,client_prf_calls_A,client_prf_calls_Bprime,client_secs_Bprime,right_seed_small_share,wrong_seed_small_share,per_row_false_accept_bound,min_modulus_bits_for_full_sum,per_row_false_accept_at_min_modulus
+8,True,2.973,0.465,8,9,0.0038,2,149000,0.002,1.0,0.0,6.8551468754979306e-12,45,3.594071245061059e-06

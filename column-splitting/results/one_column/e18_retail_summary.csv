@@ -1,0 +1,3 @@
+dataset,secret,reps,wrong_seeds,readable_columns,confirming_columns,strongest_column,true_chi2,wrong_max_chi2
+retail,Quantity,3,20,6,4,inv_size,3888.3,131.4
+retail,Price,3,20,6,4,InvoiceDate,9499.7,265.2

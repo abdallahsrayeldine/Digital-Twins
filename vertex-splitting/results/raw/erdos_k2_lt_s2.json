@@ -1,0 +1,40 @@
+{
+ "graph": "erdos",
+ "k": 2,
+ "algo": "lt",
+ "seed": 2,
+ "success": true,
+ "time": 4.340832471847534,
+ "metadata": {
+  "noise": 10,
+  "seed": 2,
+  "edges_added": 324,
+  "edges_removed": 328
+ },
+ "n0": 6927,
+ "m0": 11850,
+ "nodes_added": 0,
+ "components_before": 1,
+ "components_after": 14,
+ "anonymous": true,
+ "measures": {
+  "largest_eigenvalue": 30.139905065856667,
+  "algebraic_connectivity": 0.0,
+  "avg_shortest_path": 3.921457745747766,
+  "harmonic_mean_dist": 3.7999869953632346,
+  "modularity": 0.666012863773825,
+  "transitivity": 0.03540435859093472,
+  "subgraph_centrality": 1774418902.9848955
+ },
+ "errors": {
+  "largest_eigenvalue": 0.008503310763075611,
+  "algebraic_connectivity": 0.999999995955723,
+  "avg_shortest_path": 0.03840048574350832,
+  "harmonic_mean_dist": 0.027526904264025993,
+  "modularity": 0.008124391344678579,
+  "transitivity": 0.008409250642487855,
+  "subgraph_centrality": 0.2277796589553488
+ },
+ "avg_error": 0.18839199966697828,
+ "precision_error": 0.5966875447632836
+}

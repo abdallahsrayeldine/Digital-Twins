@@ -1,0 +1,5 @@
+dataset,attr,auc_true_larger,mean_true,mean_wrong,p
+diabetes,diag_1,0.452,0.811,0.86,0.47817352515834244
+diabetes,num_lab_procedures,0.501,0.85,0.854,0.9897112986760919
+diabetes,num_medications,0.704,0.985,0.833,0.002627164377569993
+diabetes,race,0.469,0.84,0.862,0.6464457439497397

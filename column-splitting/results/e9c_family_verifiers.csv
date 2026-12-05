@@ -1,0 +1,3 @@
+family,distinct_stored_tags,right_seed_stat,wrong_seed_mean,wrong_seed_max,wrong_seeds,test
+eq tag column,15101.0,1.0,9.595391033706377e-05,0.0003973246804847361,1000,"share of stored tags in the candidate tag set (codes < 100,000)"
+sum columns,,1.0,0.0,0.0,1000,share of decoded Amount values within the plausible range

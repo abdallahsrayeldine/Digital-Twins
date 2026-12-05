@@ -1,0 +1,2 @@
+dataset,n,pair,reps,auc_rho,auc_abs_rho,auc_chi2,true_abs_rho_mean,wrong_abs_rho_mean,median_p_rho_true,median_p_chi2_true,median_seeds_left_30bit_rho,median_seeds_left_30bit_chi2,share_reps_lt1_seed_rho,share_reps_lt1_seed_chi2
+rossmann,1017209,Sales|Customers,6,0.333,1.0,1.0,0.166,0.0008,0.0,0.0,0.0,0.0,1.0,1.0

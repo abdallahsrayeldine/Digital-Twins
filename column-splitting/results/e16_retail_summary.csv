@@ -1,0 +1,2 @@
+dataset,n,pair,reps,auc_rho,auc_abs_rho,auc_chi2,true_abs_rho_mean,wrong_abs_rho_mean,median_p_rho_true,median_p_chi2_true,median_seeds_left_30bit_rho,median_seeds_left_30bit_chi2,share_reps_lt1_seed_rho,share_reps_lt1_seed_chi2
+retail,805549,Quantity|Price,5,0.44,0.38,0.546,0.0007,0.001,0.7041117022751989,0.371648451837085,756034183.500717,399054486.5623278,0.0,0.0

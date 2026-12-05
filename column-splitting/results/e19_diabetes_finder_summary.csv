@@ -1,0 +1,5 @@
+dataset,layout,level,hit,chance,chance_within_level
+diabetes,spread1,ctx,0.1,0.04,0.25
+diabetes,spread1,row,0.0,0.04,0.048
+diabetes,spread3,ctx,0.0,0.091,0.5
+diabetes,spread3,row,0.0,0.091,0.111

@@ -1,0 +1,2 @@
+dataset,n,pair,reps,auc_rho,auc_abs_rho,auc_chi2,true_abs_rho_mean,wrong_abs_rho_mean,median_p_rho_true,median_p_chi2_true,median_seeds_left_30bit_rho,median_seeds_left_30bit_chi2,share_reps_lt1_seed_rho,share_reps_lt1_seed_chi2
+olist_bin,112650,price|freight_value,8,0.503,0.781,1.0,0.0067,0.0025,0.03197065064563768,1.496099751571193e-82,34328224.73871378,1.6064248761379997e-73,0.0,1.0

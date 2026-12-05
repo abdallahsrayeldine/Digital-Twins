@@ -1,0 +1,9 @@
+dataset,layout,task,detector,AUC,perm_p05,perm_p95,perm_p_value
+diabetes,spread3,row shares vs row covers,logistic regression,0.475,0.4,0.589,0.738
+diabetes,spread3,row shares vs row covers,gradient boosting,0.486,0.424,0.591,0.574
+diabetes,spread3,shares and covers vs ordinary columns,logistic regression,1.0,0.448,0.543,0.016
+diabetes,spread3,shares and covers vs ordinary columns,gradient boosting,1.0,0.46,0.548,0.016
+diabetes,spread1,row shares vs row covers,logistic regression,0.532,0.382,0.606,0.426
+diabetes,spread1,row shares vs row covers,gradient boosting,0.612,0.391,0.579,0.033
+diabetes,spread1,shares and covers vs ordinary columns,logistic regression,0.982,0.449,0.545,0.016
+diabetes,spread1,shares and covers vs ordinary columns,gradient boosting,0.99,0.463,0.552,0.016

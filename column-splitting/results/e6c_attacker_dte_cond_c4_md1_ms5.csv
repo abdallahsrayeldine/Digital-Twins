@@ -1,0 +1,17 @@
+decoder,statistic,mean_true,mean_wrong,AUC,ci_lo,ci_hi,perm_p95
+oracle,tv_quantity,0.0311,0.0312,0.512,0.476,0.55,0.596
+oracle,tv_price,0.0282,0.0295,0.62,0.576,0.672,0.589
+oracle,freq_custid,0.0503,0.0551,0.591,0.541,0.652,0.588
+oracle,inv_const,1.0,1.0,0.5,0.5,0.5,0.5
+oracle,cust_country,0.9977,0.996,0.914,0.872,0.962,0.597
+oracle,stock_price,0.3231,0.3175,0.567,0.546,0.614,0.585
+oracle,d_cust_ratio,0.0066,0.0304,1.0,1.0,1.0,0.592
+oracle,d_single_inv,0.0093,0.0823,1.0,1.0,1.0,0.599
+attacker,tv_quantity,0.0097,0.0096,0.529,0.478,0.588,0.596
+attacker,tv_price,0.0168,0.0168,0.501,0.482,0.526,0.589
+attacker,freq_custid,0.0469,0.0466,0.509,0.451,0.559,0.598
+attacker,inv_const,1.0,1.0,0.5,0.5,0.5,0.5
+attacker,cust_country,0.9951,0.995,0.525,0.481,0.588,0.605
+attacker,stock_price,0.318,0.3087,0.599,0.586,0.636,0.6
+attacker,d_cust_ratio,0.0306,0.0308,0.509,0.49,0.53,0.611
+attacker,d_single_inv,0.0821,0.0837,0.551,0.484,0.63,0.595
