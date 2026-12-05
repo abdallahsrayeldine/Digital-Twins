@@ -9,7 +9,7 @@ This code covers two forms of that idea:
 
 | Form | What is split | State | Folder |
 |---|---|---|---|
-| Column splitting | a sensitive value in a table, into several share columns derived from a secret seed | prototype, tested on public and synthetic tables, with known failures | [`column-splitting/`](column-splitting/README.md) |
+| Column splitting | a sensitive value in a table, into one stored masked column and a secret seed and value table kept by the owner (an earlier three-column layout is included) | prototype, tested on public and synthetic tables, with known failures | [`column-splitting/`](column-splitting/README.md) |
 | Vertex splitting | a vertex of a network, into copies that divide its links | heuristics tested on public and synthetic networks, for degree anonymity only | [`vertex-splitting/`](vertex-splitting/README.md) |
 | Row splitting | a patient identifier, into several identities that each hold part of a history | **proposed only: not implemented and not tested** | none |
 
@@ -30,7 +30,7 @@ demo uses one synthetic random graph.
 | Command | Column splitting | Vertex splitting |
 |---|---|---|
 | `bash reproduce.sh demo` | tests and single-patient demo | tests and synthetic example |
-| `bash reproduce.sh` | main experiments on three datasets that download without an account (about two hours on 2 cores) | all tables, downloading four networks (more than an hour) |
+| `bash reproduce.sh` | main experiments on three datasets that download without an account (about three hours on 2 cores) | all tables, downloading four networks (more than an hour) |
 | `bash reproduce.sh all` | all seven datasets (four Kaggle files placed by hand) | as above |
 
 Requirements: Linux (tested; macOS has not been tried), `bash`, Python 3.13 and network access for packages and datasets.

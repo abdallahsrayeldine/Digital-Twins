@@ -9,6 +9,7 @@ from scipy.stats import spearmanr, chi2, norm
 from skas.relation import split_relation
 from skas.attack import seedspace
 from experiments.g_run import DATASETS, choose_conditions, MIN_SUPPORT, MIN_DISTINCT
+from experiments.layout import LAYOUT
 name = sys.argv[1]; R = int(sys.argv[2]) if len(sys.argv) > 2 else 10; W = int(sys.argv[3]) if len(sys.argv) > 3 else 20
 cfg = DATASETS[name]; sens = cfg["sens"]; ctx = cfg["context"]; ent = cfg["entity"]; df = pd.read_pickle(cfg["path"]).reset_index(drop=True); n = len(df)
 rowsens = [c for c in sens if c not in ctx]; a, b = rowsens[0], rowsens[1]
@@ -18,7 +19,7 @@ MODE = sys.argv[4] if len(sys.argv) > 4 else "rule"      # "bin" = post hoc abla
 if MODE == "bin":
     conds = dict(conds); conds[b] = [(a + ":q4",)] + [x for x in conds.get(b, [()]) ]
 TAG = name if MODE == "rule" else name + "_bin"
-schema = {c: "spread3" for c in sens}; KW = dict(bits=33, context=ctx, dte_kind="rank", conditions=conds, min_support=MIN_SUPPORT, min_distinct=MIN_DISTINCT, value_order="random")
+schema = {c: LAYOUT for c in sens}; KW = dict(bits=33, context=ctx, dte_kind="rank", conditions=conds, min_support=MIN_SUPPORT, min_distinct=MIN_DISTINCT, value_order="random")
 def stats(sa, sb, M):
     r = spearmanr(sa, sb)[0]; qa = np.minimum((sa.astype(np.float64) / M * 16).astype(int), 15); qb = np.minimum((sb.astype(np.float64) / M * 16).astype(int), 15)
     T = np.zeros((16, 16)); np.add.at(T, (qa, qb), 1); E = T.sum(1, keepdims=True) * T.sum(0, keepdims=True) / T.sum(); x2 = float(((T - E) ** 2 / np.maximum(E, 1e-9)).sum())

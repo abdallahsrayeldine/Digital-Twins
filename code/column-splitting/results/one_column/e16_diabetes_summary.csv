@@ -1,0 +1,2 @@
+dataset,n,pair,reps,auc_rho,auc_abs_rho,auc_chi2,true_abs_rho_mean,wrong_abs_rho_mean,median_p_rho_true,median_p_chi2_true,median_seeds_left_30bit_rho,median_seeds_left_30bit_chi2,share_reps_lt1_seed_rho,share_reps_lt1_seed_chi2
+diabetes,101766,num_lab_procedures|num_medications,10,0.424,0.342,1.0,0.0017,0.0027,0.7540529869439362,1.4048956746147032e-24,809658229.5938302,1.508495244190502e-15,0.0,0.8

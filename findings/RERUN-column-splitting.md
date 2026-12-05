@@ -39,6 +39,26 @@ three positive columns per repetition and little power. These runs were made dir
 end to end since the `e19` lines were added. A first run of the finder broke ties between identical signatures in favour of the stored columns; the
 script now visits candidates in random order and the saved finder files come from that version.
 
+## Added later on 5 December: the main battery with one column
+
+`SKAS_LAYOUT=spread1` for `g_run` (20 repetitions), `e16` (5 to 10), `e18` (3), `e14` known rows and inserts (20), `e17` (20) and `e8`, on Online Retail II,
+TPC-H and Diabetes 130-US: 15 runs, all finished with exit code 0 (30 minutes, two at a time). Saved in `results/one_column/`. The scripts with the default
+`spread3` reproduced the saved `e16` Retail summary (spot check; the other three-column files were not re-run after the switch was added).
+
+| Question | Three columns (saved) | One column |
+|---|---|---|
+| Detector comparisons above the 95% permutation band (12 per layout) | 1 (TPC-H, gradient boosting, row level) | 0 |
+| Two dependent secrets single out the true seed (`e16`) | TPC-H and Diabetes, not Retail | the same |
+| Same with bucketed conditioning, chi-square AUC | TPC-H 1.0; Diabetes 0.74 (8 repetitions) | TPC-H 1.0; Diabetes 0.76 (10 repetitions) |
+| One secret and a readable column single out the true seed (`e18`) | 6 of 7 row-level attributes | the same 6 of 7 |
+| Known rows, median log10 false-accept probability (Retail, TPC-H, Diabetes) | -3.8, -8.6, -5.6 | the same |
+| Fresh-seed uniformity test on Diabetes (`e17`), smallest p over four attributes | 0.003 (`num_medications`) | 0.066 |
+| New rows not fitting the table after 5% more invoices | 31% | 31% |
+| Five Retail attributes, bytes per row, standard integer types (with covers) | 62 (136) | 68 (268) |
+
+Limits: three datasets; the four Kaggle datasets and the earlier Retail-only experiments (`e1` to `e11`, except the cost run `e8`) have not been run with one
+column. `reproduce.sh` has not been run end to end since this section was added.
+
 ## Rests on saved result files only
 
 - Everything on Olist, Instacart, Rossmann and Home Credit: they need a Kaggle account.

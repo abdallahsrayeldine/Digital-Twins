@@ -14,6 +14,7 @@ import pandas as pd
 from skas.relation import split_relation
 from skas.attack import seedspace
 from experiments.g_run import DATASETS, choose_conditions, MIN_SUPPORT, MIN_DISTINCT
+from experiments.layout import LAYOUT
 
 
 def categories(col):
@@ -50,7 +51,7 @@ def main():
     rows = []
     for r in range(reps):
         seed = f"e18-{name}-{r}".encode()
-        stored, admin = split_relation(df, {c: "spread3" for c in sens}, seed, rng_seed=100 + r, bits=33, context=ctx,
+        stored, admin = split_relation(df, {c: LAYOUT for c in sens}, seed, rng_seed=100 + r, bits=33, context=ctx,
                                        dte_kind="rank", conditions=conds, min_support=MIN_SUPPORT,
                                        min_distinct=MIN_DISTINCT, value_order="random")
         for a in (c for c in sens if c not in ctx):

@@ -1,10 +1,13 @@
 # SPDX-FileCopyrightText: 2026 The SKAS authors
 # SPDX-License-Identifier: Apache-2.0
-"""Demonstration of column splitting on ONE synthetic patient's longitudinal record.
+"""Demonstration of column protection on ONE synthetic patient's longitudinal record.
+
+Each secret attribute is stored as one masked column under a secret seed and a secret value table (--layout spread1,
+the default). --layout spread3 runs the earlier layout with three share columns per attribute.
 
 It shows what works and what does not. Row (identifier) splitting is not implemented here.
 
-Usage:  PYTHONPATH=. python3 demo/run_demo.py [--visits 2000] [--wrong-seeds 200] [--secure]
+Usage:  PYTHONPATH=. python3 demo/run_demo.py [--visits 2000] [--wrong-seeds 200] [--secure] [--layout spread1|spread3]
 """
 import argparse
 import os
@@ -60,8 +63,8 @@ def visit_periods(df, parts=8):
     return (order * parts // len(df)).astype(int)
 
 
-def split(df, seed, test_mode):
-    schema = {c: "spread3" for c in SECRET}
+def split(df, seed, test_mode, layout="spread1"):
+    schema = {c: layout for c in SECRET}
     return split_relation(df, schema, seed, rng_seed=1 if test_mode else None, bits=33, dte_kind="rank",
                           value_order="random")
 
@@ -77,6 +80,8 @@ def main():
     ap.add_argument("--visits", type=int, default=2000)
     ap.add_argument("--wrong-seeds", type=int, default=200)
     ap.add_argument("--covers", type=int, default=9)
+    ap.add_argument("--layout", choices=("spread1", "spread3"), default="spread1",
+                    help="stored columns per secret attribute: one masked column (default) or three share columns")
     ap.add_argument("--secure", action="store_true",
                     help="fresh random secret and operating-system randomness (default: fixed, reproducible TEST MODE)")
     args = ap.parse_args()
@@ -89,24 +94,27 @@ def main():
     print(f"\n[1] Synthetic patient: {len(df)} entries, {df.visit_date.min():%Y} to {df.visit_date.max():%Y}")
     print(df.head(5).to_string(index=False))
 
-    stored, admin = split(df, seed, test_mode)
+    pieces = int(args.layout[6:])
+    high, nbytes = 2 ** (33 // pieces), (2 if pieces == 3 else 8)      # stored range; bytes of the smallest SQL integer
+    stored, admin = split(df, seed, test_mode, args.layout)
     shares = [c for col in SECRET for c in admin.names[col]]
     rng = np.random.default_rng(99 if test_mode else None)
     free = [n for n in NAME_POOL if n not in shares]
     covers = free[: min(args.covers, len(free))]
     for name in covers:
-        stored[name] = rng.integers(0, 2 ** 11, size=len(stored)).astype(np.uint64)
+        stored[name] = rng.integers(0, high, size=len(stored)).astype(np.uint64)
     hidden = list(shares) + covers
     rng.shuffle(hidden)
     host = stored[["row_id", "visit_date", "site"] + hidden]
     host.to_csv(os.path.join(OUT, "host_view.csv"), index=False)
-    print(f"\n[2] What the host stores: {len(shares)} share columns and {len(covers)} cover columns, unlabelled")
+    print(f"\n[2] What the host stores: {len(shares)} masked columns ({pieces} per secret attribute) and "
+          f"{len(covers)} cover columns, unlabelled")
     print(host.iloc[:5, :9].to_string(index=False), "\n    ... (full table: demo/out/host_view.csv)")
-    print("    Readable and left in the clear: row_id, visit_date, site. Share-like columns stand out from these.")
+    print("    Readable and left in the clear: row_id, visit_date, site. Masked and cover columns stand out from these.")
 
     back = reconstruct_relation(stored.drop(columns=covers), admin, seed).sort_values("row_id")
     exact = all((back[c].to_numpy() == df[c].to_numpy()).all() for c in SECRET)
-    print(f"\n[3] Key holder rejoins the record exactly: {exact}")
+    print(f"\n[3] Key holder restores the record exactly: {exact}")
     assert exact
 
     wrong_seed = b"a wrong guess"
@@ -117,10 +125,10 @@ def main():
     print(bad[["row_id"] + SECRET].head(5).to_string(index=False))
     print(f"    diagnosis code correct by chance on {same:.1%} of entries (independent guessing: {float((p ** 2).sum()):.1%})")
 
-    ps = [uniform_p(stored[c].to_numpy(), 2 ** 11, 32) for c in shares]
-    pc = [uniform_p(stored[c].to_numpy(), 2 ** 11, 32) for c in covers]
+    ps = [uniform_p(stored[c].to_numpy(), high, 32) for c in shares]
+    pc = [uniform_p(stored[c].to_numpy(), high, 32) for c in covers]
     print("\n[5] Sanity check, single columns against uniform (not the paper's detector battery)")
-    print(f"    smallest p over {len(ps)} share columns: {min(ps):.3f}; over {len(pc)} covers: {min(pc):.3f}")
+    print(f"    smallest p over {len(ps)} masked columns: {min(ps):.3f}; over {len(pc)} covers: {min(pc):.3f}")
 
     wrong = [f"wrong-{i}".encode() for i in range(args.wrong_seeds)]
     size = admin.dte["dx_code"].M
@@ -137,8 +145,8 @@ def main():
 
     period = visit_periods(df)
     shuffled = np.random.default_rng(4).permutation(period)
-    print("\n[7] KNOWN FAILURE: ONE split attribute and the readable visit date, still without the value table")
-    print("    (as in [8], the thief is given which stored columns form the attribute)")
+    print("\n[7] KNOWN FAILURE: ONE protected attribute and the readable visit date, still without the value table")
+    print("    (as in [8], the thief is given which stored columns hold the attribute)")
     for label, labels in (("visit period", period), ("shuffled period (control)", shuffled)):
         t, worse, med = rank_of_true(stored, admin, seed, wrong,
                                      lambda s: column_stat(sp("dx_code")(s), size, labels))
@@ -146,10 +154,10 @@ def main():
         print(f"    dx_code against {label:26s}: true {t:7.1f}, typical wrong {med:5.1f}, "
               f"{worse}/{len(wrong)} wrong secrets as high -> {verdict}")
 
-    print("\n[8] KNOWN FAILURE: the thief knows which columns belong to two DEPENDENT attributes")
+    print("\n[8] KNOWN FAILURE: the thief knows which columns hold two DEPENDENT attributes")
     for dep in (0.9, 0.0):
         d = generate(n=args.visits, dependence=dep)
-        st, ad = split(d, seed, test_mode)
+        st, ad = split(d, seed, test_mode, args.layout)
 
         def js(s, st=st, ad=ad):
             return joint_stat(seedspace(st, ad, s, "dx_code")[0], seedspace(st, ad, s, "hba1c_x10")[0], size)
@@ -170,10 +178,10 @@ def main():
           f"{int(unseen.sum())} hold a value missing from the value table; they cannot be added without refitting it")
 
     n_values = sum(len(admin.dte[c].values) for c in SECRET)
-    print(f"\n[10] Storage per entry for the three split attributes: {len(shares) * 2} bytes as 16-bit shares, "
-          f"{len(hidden) * 2} with covers, against {len(SECRET) * 2} bytes for the plain values stored the same way")
+    print(f"\n[10] Storage per entry for the three protected attributes: {len(shares) * nbytes} bytes as {nbytes * 8}-bit integers, "
+          f"{len(hidden) * nbytes} with covers, against {len(SECRET) * 2} bytes for the plain values as 16-bit integers")
     print(f"    The person also keeps the secret and a value table over {n_values} distinct values.")
-    print("    Under a strong key, a single keyed mask per column hides values as well and is cheaper.")
+    print("    Under a strong key, a plain keyed mask without a value table hides values as well and needs no table.")
 
 
 if __name__ == "__main__":

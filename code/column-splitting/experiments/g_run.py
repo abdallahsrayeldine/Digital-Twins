@@ -22,6 +22,7 @@ from skas.attack import seedspace
 warnings.filterwarnings("ignore")
 TAU, MIN_SUPPORT, MIN_DISTINCT, CAND_CAP = 0.10, 5, 1, 100
 from experiments.common import COND2
+from experiments.layout import LAYOUT, PIECES, COVER_HIGH, SQL_BYTES, PACKED_BYTES
 DATASETS = {
     "retail": dict(path="data/retail_g.pkl", entity="Customer ID", sens=["Quantity", "Price", "Customer ID"], context={"Customer ID": "Invoice"}, fixed=COND2),
     "tpch": dict(path="data/tpch_li.pkl", entity="o_custkey", sens=["l_quantity", "l_extendedprice", "o_custkey"], context={"o_custkey": "l_orderkey"}),
@@ -90,7 +91,7 @@ def main():
     df = pd.read_pickle(cfg["path"]).reset_index(drop=True); n = len(df); ctxcol = list(ctx.values())[0]; rowsens = [c for c in sens if c not in ctx]; ctxsens = [c for c in sens if c in ctx]
     ents = df[ent].unique(); rg = np.random.default_rng(11); rg.shuffle(ents); half = set(ents[: len(ents) // 2]); conds, scores = ({k: v for k, v in cfg["fixed"].items()}, {}) if cfg.get("fixed") else choose_conditions(df, cfg, df[ent].isin(half).to_numpy())
     pd.DataFrame([dict(attr=a, cand=c, mi_over_H=v) for a, sc in scores.items() for c, v in sc.items()]).to_csv(f"results/g_{name}_d13_scores.csv", index=False)
-    schema = {c: "spread3" for c in sens}; KW = dict(bits=33, context=ctx, dte_kind="rank", conditions=conds, min_support=MIN_SUPPORT, min_distinct=MIN_DISTINCT, value_order="random")
+    schema = {c: LAYOUT for c in sens}; KW = dict(bits=33, context=ctx, dte_kind="rank", conditions=conds, min_support=MIN_SUPPORT, min_distinct=MIN_DISTINCT, value_order="random")
     print(name, n, "rows; secrets", sens, "conditions", {k: v[0] for k, v in conds.items()}, flush=True)
     rows = []; t2 = []; t3 = []; cost = []; t0 = time.time()
     for r in range(R):
@@ -100,10 +101,11 @@ def main():
         cols = {k: st[k].to_numpy() for k in st.columns if k not in sum(sharecols.values(), []) and k != "row_id"}; kind = {k: "ordinary" for k in cols}
         for c in sens:
             for s_ in sharecols[c]: cols[s_] = st[s_].to_numpy(); kind[s_] = "share_ctx" if c in ctx else "share_row"
-        for j in range(K): cols[f"cover_row{j}"] = g.integers(0, 2048, size=n); kind[f"cover_row{j}"] = "cover_row"
-        for j in range(3): cols[f"cover_ctx{j}"] = g.integers(0, 2048, size=nctx)[ctxcodes]; kind[f"cover_ctx{j}"] = "cover_ctx"
+        for j in range(K): cols[f"cover_row{j}"] = g.integers(0, COVER_HIGH, size=n); kind[f"cover_row{j}"] = "cover_row"
+        for j in range(3): cols[f"cover_ctx{j}"] = g.integers(0, COVER_HIGH, size=nctx)[ctxcodes]; kind[f"cover_ctx{j}"] = "cover_ctx"
         f = features(cols, ctxcodes, n, g); rows.append(pd.DataFrame([dict(rep=r, col=k, kind=kind[k], **v) for k, v in f.items()]))
-        cost.append(dict(rep=r, bytes_per_row_shares=2 * sum(len(v) for v in sharecols.values()), split_s_per_100k=tsplit / n * 1e5))
+        ncols = sum(len(v) for v in sharecols.values()); packed = {"bytes_per_row_packed": PACKED_BYTES * ncols} if PIECES == 1 else {}
+        cost.append(dict(rep=r, bytes_per_row_shares=SQL_BYTES * ncols, split_s_per_100k=tsplit / n * 1e5, **packed))
         # T2 table-free
         res = {}
         for tag, s_ in [("true", seed)] + [(f"w{w}", f"wrong-{r}-{w}".encode()) for w in range(W)]:

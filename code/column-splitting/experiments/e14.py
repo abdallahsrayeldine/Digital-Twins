@@ -17,6 +17,7 @@ from skas.relation import split_relation, _keycol, ctx_ids
 from skas.attack import seedspace
 from experiments.common import COND2, add_derived, locate_interval
 from experiments.g_run import DATASETS, choose_conditions, MIN_SUPPORT, MIN_DISTINCT
+from experiments.layout import LAYOUT, PIECES
 warnings.filterwarnings("ignore")
 name, mode = sys.argv[1], sys.argv[2]; R = int(sys.argv[3]) if len(sys.argv) > 3 else 20
 if name == "retail":
@@ -40,7 +41,7 @@ if mode == "known":
     for SPLIT in range(R):
         rng = np.random.default_rng(100 + SPLIT); es = df[ent].unique(); rng.shuffle(es); h = set(es[: len(es) // 2]); m = df[ent].isin(h).to_numpy()
         A = df[m].reset_index(drop=True); B = df[~m].reset_index(drop=True); seed = f"e14k-true-{SPLIT}".encode()
-        st, ad = split_relation(B, {c: "spread3" for c in SENS}, seed, rng_seed=SPLIT, **KW); _, ada = split_relation(A, {c: "spread3" for c in SENS}, f"e14k-att-{SPLIT}".encode(), rng_seed=1000 + SPLIT, **KW)
+        st, ad = split_relation(B, {c: LAYOUT for c in SENS}, seed, rng_seed=SPLIT, **KW); _, ada = split_relation(A, {c: LAYOUT for c in SENS}, f"e14k-att-{SPLIT}".encode(), rng_seed=1000 + SPLIT, **KW)
         ib = ints_of(B); LO, HI, OK, S = {}, {}, {}, {}
         for c in SENS:
             d = ada.dte[c]
@@ -75,12 +76,12 @@ elif mode == "inserts":
     FR = [0.0, 0.05, 0.10, 0.25]; NW = 20; res = []
     def draw(dte, eg, v, rng):
         lo, hi, ok = interval(dte, eg, v); s = lo + (rng.random(len(lo)) * np.maximum(hi - lo, 1)).astype(np.int64); return np.where(ok, s, -1)
-    def shares(s, seed, col, rows, q=3, bits=33):
+    def shares(s, seed, col, rows, q=PIECES, bits=33):
         w = bits // q; m = U64((1 << w) - 1); return [((s.astype(U64) >> U64(w * j)) & m) .__add__(prf.prf64(seed, "spread", f"{col}|{j}", rows) & m) & m for j in range(q)]
     for r in range(R):
         for f in FR:
             k = int(round(len(order) * (1 - f))); old_c = set(order[:k]); is_old = ctxkey.isin(old_c).to_numpy(); old = df[is_old].reset_index(drop=True); new = df[~is_old].reset_index(drop=True); seed = f"e14i-{r}".encode(); rng = np.random.default_rng(900 + r)
-            st, ad = split_relation(old, {c: "spread3" for c in SENS}, seed, rng_seed=r, **KW); n_old = len(old); miss = {c: 0 for c in SENS}; keep = np.ones(len(new), bool)
+            st, ad = split_relation(old, {c: LAYOUT for c in SENS}, seed, rng_seed=r, **KW); n_old = len(old); miss = {c: 0 for c in SENS}; keep = np.ones(len(new), bool)
             if len(new):
                 rid_new = np.arange(n_old, n_old + len(new), dtype=U64); ints = ints_of(new); nst = new.drop(columns=SENS).copy(); nst[ad.row_id] = rid_new.astype(np.int64); known = {}
                 for c in SENS:

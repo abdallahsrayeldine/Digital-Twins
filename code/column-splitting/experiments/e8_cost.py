@@ -9,8 +9,9 @@ import time, numpy as np, pandas as pd
 from skas import prf, families as F
 from skas.relation import split_relation, reconstruct_relation
 from experiments.common import COND2, add_derived
+from experiments.layout import LAYOUT, PIECES, PIECE_BITS, SQL_BYTES
 df = add_derived(pd.read_pickle("data/retail_clean.pkl")).reset_index(drop=True); n = len(df); df["Amount"] = np.round(df.Quantity * df.Price * 1000).astype("int64"); df["StockId"] = pd.factorize(df.StockCode)[0].astype("int64")
-SPREAD = ["Quantity", "Price", "Customer ID"]; schema = {**{c: "spread3" for c in SPREAD}, "StockId": "eq", "Amount": "sum"}
+SPREAD = ["Quantity", "Price", "Customer ID"]; schema = {**{c: LAYOUT for c in SPREAD}, "StockId": "eq", "Amount": "sum"}
 kw = dict(scale={"Price": 1000}, bits=33, context={"Customer ID": "Invoice"}, dte_kind="rank", conditions=COND2, min_support=5, min_distinct=1)
 t0 = time.perf_counter(); st, ad = split_relation(df, schema, b"e8-honey", rng_seed=1, aux_seed=b"e8-aux", **kw); t_split = time.perf_counter() - t0
 t0 = time.perf_counter(); back = reconstruct_relation(st, ad, b"e8-honey", aux_seed=b"e8-aux"); t_rec = time.perf_counter() - t0
@@ -19,10 +20,10 @@ rows = []
 def rec(item, bytes_per_row, note=""): rows.append(dict(item=item, bytes_per_row=bytes_per_row, note=note))
 # plaintext original columns (natural widths): Quantity int32, Price float64, Customer ID int32, StockId int32, Amount int64
 plain = 4 + 8 + 4 + 4 + 8; rec("plaintext columns replaced (Quantity, Price, Customer ID, StockId, Amount)", plain, "int32, float64, int32, int32, int64")
-spread_b = 3 * 3 * 2; rec("spread shares: Quantity, Price, Customer ID (3 columns x 11 bits stored as uint16 each)", spread_b)
+spread_b = len(SPREAD) * PIECES * SQL_BYTES; rec(f"spread shares: Quantity, Price, Customer ID ({PIECES} column(s) x {PIECE_BITS} bits, {SQL_BYTES} bytes each)", spread_b)
 eq_b = 4 + 8 + 8; rec("eq family: tag (uint32) + 2 shares (33-bit in uint64)", eq_b); sum_b = 16; rec("sum family: 2 x uint64", sum_b)
 core = spread_b + eq_b + sum_b + 8; rec("row_id (int64)", 8)
-covers = 18 * 2 + 3 * 2 + 2 * 8 + 2 * 8; rec("covers: 18 row (uint16) + 3 context (uint16) + 2 wide 33-bit + 2 wide 64-bit", covers)
+covers = (18 + 3) * SQL_BYTES + 2 * 8 + 2 * 8; rec(f"covers: 18 row + 3 context ({SQL_BYTES} bytes each) + 2 wide 33-bit + 2 wide 64-bit", covers)
 rec("TOTAL with split, without covers", core, f"{core / plain:.2f}x the replaced plaintext"); rec("TOTAL with split and all covers", core + covers, f"{(core + covers) / plain:.2f}x the replaced plaintext")
 # client-side table sizes
 for c in SPREAD:

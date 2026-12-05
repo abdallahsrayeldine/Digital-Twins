@@ -4,7 +4,7 @@
 #
 # One command to rebuild results.
 #   bash reproduce.sh demo     synthetic data only: tests and the single-patient demo (about a minute)
-#   bash reproduce.sh          main experiments on the three datasets that download without an account (about two hours on 2 CPU cores)
+#   bash reproduce.sh          main experiments on the three datasets that download without an account (about three hours on 2 CPU cores)
 #   bash reproduce.sh all      all seven datasets; first place the Kaggle files as described in SOURCES.md
 # Saved results in results/ are never overwritten: re-runs happen in build/run/ and are compared with them.
 set -euo pipefail
@@ -66,6 +66,22 @@ python experiments/e14.py retail inserts 20
 python experiments/e17_ks_check.py diabetes 20 10 9000
 if [ "$MODE" = all ]; then python experiments/build_tables.py; fi
 
+echo "== one masked column per attribute (SKAS_LAYOUT=spread1)"
+ONE="$RUN/one"; mkdir -p "$ONE/results"; cp -r skas experiments data "$ONE/"
+(
+  cd "$ONE"; export PYTHONPATH="$ONE" SKAS_LAYOUT=spread1
+  for d in $SETS; do python experiments/g_run.py "$d" 20; python experiments/e18_readable_column.py "$d" 3 20; done
+  python experiments/e16_joint.py retail 5 20
+  for d in $SETS; do [ "$d" = retail ] || python experiments/e16_joint.py "$d" 10 20; done
+  python experiments/e16_joint.py tpch 10 20 bin
+  python experiments/e16_joint.py diabetes 10 20 bin
+  python experiments/e14.py retail known 20
+  python experiments/e14.py retail inserts 20
+  python experiments/e17_ks_check.py diabetes 20 10 9000
+  python experiments/e8_cost.py
+)
+
 echo "== comparison with saved results"
 python "$ROOT/tools/compare_results.py" "$ROOT/results" "$RUN/results" > "$ROOT/build/comparison.md"
-echo "written: build/comparison.md"
+python "$ROOT/tools/compare_results.py" "$ROOT/results/one_column" "$ONE/results" > "$ROOT/build/comparison_one_column.md"
+echo "written: build/comparison.md, build/comparison_one_column.md"

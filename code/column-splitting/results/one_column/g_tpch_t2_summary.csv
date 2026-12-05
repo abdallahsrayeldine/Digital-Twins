@@ -1,0 +1,5 @@
+test,AUC,mean_true,mean_wrong
+ks:l_extendedprice,0.511,0.8891,0.8642
+ks:l_quantity,0.504,0.8274,0.8388
+ks:o_custkey,0.514,0.8793,0.8792
+rho:l_quantity|l_extendedprice,0.875,0.0027,0.001

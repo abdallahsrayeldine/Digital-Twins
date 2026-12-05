@@ -1,6 +1,7 @@
 # Column-splitting paper: proposed corrections (for approval)
 
-5 December 2026. **The paper has not been edited.** Line numbers refer to `papers/column-splitting/skas_main.tex`. For Abdallah and Dr. Faisal to approve.
+5 December 2026. **The paper has not been edited, and the decision of 5 December is to leave it as it is.** The merged grant proposal and the code moved to one
+masked column. This list stays as a record for when the paper is next revised. Line numbers refer to `papers/column-splitting/skas_main.tex`.
 
 ## What the evidence now shows
 
@@ -9,8 +10,8 @@
 2. The thief does not need to know which stored columns belong to the attribute: trying every stored column singles out the right one (`e19`).
 3. Under the true seed, one masked column carrying the same value table gives exactly the same seed-space values as the three columns, and guesses
    are confirmed for the same attributes (`e19`). Neither the column finder nor the detectors showed a clear difference (two one-column detector results below
-   p = 0.05 with 60 permutations gave p = 0.072 and 0.052 with 499). Three columns take 6 bytes per attribute in whole-byte columns, one column 5;
-   bit-packed, both take 33 bits.
+   p = 0.05 with 60 permutations gave p = 0.072 and 0.052 with 499). Bit-packed, both take 33 bits per attribute. In whole-byte columns three take
+   6 bytes and one 5, but with standard integer types one column takes 8.
 
 Limits: three datasets; context-level attributes were not guess-tested; the attacker knows the method and the attribute names; the detector and finder
 comparisons have little power for the one-column layout.
@@ -39,7 +40,7 @@ The wording below follows A.
 | 8 | Evaluation, new paragraph after l. 724 | none | Report `e18` and `e19`: method (16 bins of the seed-space value against each readable column; every stored column tried as the top piece), 6 of 7 attributes confirmed, TPC-H `l_quantity` not, identical for one column with the same table. Add both scripts to the experiment index (l. 903). |
 | 9 | Threats to validity, l. 748 | "an adaptive attacker ... or one that uses the column assignment may do better" | "an adaptive attacker may do better. The column assignment is not needed to confirm a guessed seed from a readable column." |
 | 10 | Baseline, l. 758 | "The advantage is that, for a single attribute, a guessed key cannot be confirmed." | "Against this baseline, which has no value table, the difference is that decoded marginals alone do not confirm a guess. That comes from the table, not from using three columns: one masked column with the same table behaves identically, and a dependent readable column confirms the guess in both." |
-| 11 | Baseline, l. 760 | "6 bytes per row for the baseline against 18 for SKAS without covers" | Add: "and 15 for one masked column per attribute carrying the same table." |
+| 11 | Baseline, l. 760 | "6 bytes per row for the baseline against 18 for SKAS without covers" | Add: "and 24 for one masked column per attribute carrying the same table in a standard 8-byte integer (15 if 5-byte columns are allowed)." |
 | 12 | Reading of the comparison, l. 761 | "SKAS is worth its cost when the seed may be weak or guessable, because there the table-free attacker has nothing to test a guess against for a single attribute or for independent attributes, and ..." | "The value table, with one column or three, helps against a weak seed only where no stored column depends on the secret; on the data tried, a dependent column confirmed the seed for six of seven row-level attributes. If the table leaks, one known row narrows the key far less than for the baseline without a table (false-accept probability $10^{-3.8}$ against $10^{-9.2}$)." |
 | 13 | Scorecard text, l. 803 | "SKAS buys table-free unverifiability for single attributes and fewer bits per known row at three times the storage of the baseline, and loses the first benefit when secrets depend on each other." | "The value table buys fewer bits per known row at higher storage. Table-free unverifiability holds only without dependent columns, readable or secret." |
 | 14 | Scorecard table, l. 818 | Row "Table-free, single attribute: advantage" with "≤0.40, none significant" for SKAS. | Rename to "Table-free, one attribute's values alone". Add a row "Table-free, one attribute with readable columns": SKAS "seed confirmed for 6 of 7 attributes (three datasets)". |
